@@ -3056,11 +3056,19 @@ contains
             SDRateBG(i) = SDRateBG(i)/60._rn
         end if
 
+        ! Since the 2014 example revision, the RELATIVE standard uncertainties
+        ! of efficiencies and emission probabilities are stored as fractions
+        ! (0.05 = 5 %), consistent with the main symbol-value table, while the
+        ! flags UnitRadio(2)/(3) remain 1. Hence for these two quantities the
+        ! conversion to absolute SD is multiplication with the value only --
+        ! NO division by 100. (With the division, the eps correlations were
+        ! nullified and the ecorruse switch ineffective in all examples.)
+        ! UnitRadio(4)/(5) (fatt, fcoinsu) keep the per-cent convention.
         IF(UnitRadio(2) == 1) THEN
-            SDEffi(i) = SDEffi(i)*Effi(i) /100._rn
+            SDEffi(i) = SDEffi(i)*Effi(i)
         end if
         IF(UnitRadio(3) == 1) THEN
-            SDPgamm(i) = SDPgamm(i)*Pgamm(i) /100._rn
+            SDPgamm(i) = SDPgamm(i)*Pgamm(i)
         end if
         IF(UnitRadio(4) == 1) SDfatt(i) = SDfatt(i)*fatt(i)/100._rn
         IF(UnitRadio(5) == 1) SDfcoinsu(i) = SDfcoinsu(i)*fcoinsu(i)/100._rn
