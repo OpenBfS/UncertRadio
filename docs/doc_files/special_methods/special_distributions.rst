@@ -49,6 +49,8 @@ application requires two or three specific parameters.
 
 In the following, the probability density functions (pdf) and the
 relation of their parameters to measured data are shortly introduced.
+For completeness, the pdfs of the rectangular and of the triangular
+distribution, which are applied most frequently, are given as well.
 
 The icon |Distrib_24| allow to invoke a dialog for showing the
 distribution-related parameters of an input quantity. This requires that
@@ -60,6 +62,46 @@ highlighted.
    :height: 2ex
    :align: middle
    :class: no-scaled-link
+
+
+The rectangular distribution
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Symmetric rectangular (uniform) distribution, characterized by the value
+:math:`x_0` of the quantity (column "Value") and by its half-width
+:math:`h` (column "Half width", entered as absolute or relative value):
+
+:math:`P_{rect}\left( x \right) = \frac{1}{2h}` for :math:`x_0 - h \le x \le x_0 + h`, and zero otherwise.
+
+Mean :math:`E\lbrack x\rbrack` and variance :math:`Var\lbrack x\rbrack`
+of the probability density are defined by:
+
+:math:`E\lbrack x\rbrack = x_0` ; :math:`Var\lbrack x\rbrack = \frac{h^{2}}{3}`
+
+The standard uncertainty :math:`u` attributed to the quantity is thus
+:math:`u = h/\sqrt{3}`. It is derived internally from the entered
+half-width according to the GUM rules (see also
+:ref:`tab “values, uncertainties”`).
+
+
+The triangular distribution
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Symmetric triangular distribution with its maximum (mode) at the value
+:math:`x_0` of the quantity and with half-width :math:`h` (entered as
+absolute or relative value):
+
+:math:`P_{tri}\left( x \right) = \frac{x - x_0 + h}{h^{2}}` for :math:`x_0 - h \le x \le x_0` and :math:`P_{tri}\left( x \right) = \frac{x_0 + h - x}{h^{2}}` for :math:`x_0 \le x \le x_0 + h`, and zero otherwise.
+
+Mean :math:`E\lbrack x\rbrack` and variance :math:`Var\lbrack x\rbrack`
+of the probability density are defined by:
+
+:math:`E\lbrack x\rbrack = x_0` ; :math:`Var\lbrack x\rbrack = \frac{h^{2}}{6}`
+
+The standard uncertainty :math:`u` attributed to the quantity is thus
+:math:`u = h/\sqrt{6}`. It is derived internally from the entered
+half-width according to the GUM rules (see also
+:ref:`tab “values, uncertainties”`).
 
 
 The gamma distribution

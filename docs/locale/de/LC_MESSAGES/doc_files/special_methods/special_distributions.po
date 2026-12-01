@@ -178,7 +178,7 @@ msgstr "die Betaverteilung und"
 
 #: ../../doc_files/special_methods/special_distributions.rst:45
 msgid "the *t*-distribution."
-msgstr ""
+msgstr "die *t*-Verteilung."
 
 #: ../../doc_files/special_methods/special_distributions.rst:47
 msgid ""
@@ -189,8 +189,10 @@ msgstr "deren Eigenschaften nachfolgend beschrieben werden. Diese können zusät
 #: ../../doc_files/special_methods/special_distributions.rst:50
 msgid ""
 "In the following, the probability density functions (pdf) and the "
-"relation of their parameters to measured data are shortly introduced."
-msgstr "Im Folgenden werden die Wahrscheinlichkeitsdichtefunktionen (pdf) und der Zusammenhang ihrer Parameter zu Messdaten kurz eingeführt."
+"relation of their parameters to measured data are shortly introduced. For "
+"completeness, the pdfs of the rectangular and of the triangular "
+"distribution, which are applied most frequently, are given as well."
+msgstr "Im Folgenden werden die Wahrscheinlichkeitsdichtefunktionen (pdf) und der Zusammenhang ihrer Parameter zu Messdaten kurz eingeführt. Vollständigkeitshalber werden auch die pdf der am häufigsten angewendeten Rechteck- und Dreiecksverteilung angegeben."
 
 #: ../../doc_files/special_methods/special_distributions.rst:53
 msgid ""
@@ -199,13 +201,77 @@ msgid ""
 "the row within the table “Values, uncertainties” needs to be highlighted."
 msgstr "Das Icon |Distrib_24| erlaubt den Aufruf eines Dialogs zur Anzeige der verteilungsbezogenen Parameter einer Eingangsgröße. Dazu muss die Zeile innerhalb der Tabelle „Values, uncertainties” markiert sein."
 
+#: ../../doc_files/special_methods/special_distributions.rst:68
+msgid "The rectangular distribution"
+msgstr "Die Rechteckverteilung"
+
+#: ../../doc_files/special_methods/special_distributions.rst:70
+msgid ""
+"Symmetric rectangular (uniform) distribution, characterized by the value "
+":math:`x_0` of the quantity (column \"Value\") and by its half-width "
+":math:`h` (column \"Half width\", entered as absolute or relative value):"
+msgstr "Symmetrische Rechteckverteilung (Uniformverteilung), charakterisiert durch den Wert :math:`x_0` der Größe (Spalte „Value”) und ihre Halbbreite :math:`h` (Spalte „Half width”, Eingabe als absoluter oder relativer Wert):"
+
+#: ../../doc_files/special_methods/special_distributions.rst:74
+msgid ""
+":math:`P_{rect}\\left( x \\right) = \\frac{1}{2h}` for :math:`x_0 - h "
+"\\le x \\le x_0 + h`, and zero otherwise."
+msgstr ""
+
+#: ../../doc_files/special_methods/special_distributions.rst:79
+msgid ""
+":math:`E\\lbrack x\\rbrack = x_0` ; :math:`Var\\lbrack x\\rbrack = "
+"\\frac{h^{2}}{3}`"
+msgstr ""
+
+#: ../../doc_files/special_methods/special_distributions.rst:81
+msgid ""
+"The standard uncertainty :math:`u` attributed to the quantity is thus "
+":math:`u = h/\\sqrt{3}`. It is derived internally from the entered "
+"half-width according to the GUM rules (see also :ref:`tab “values, "
+"uncertainties”`)."
+msgstr "Die der Größe zugeordnete Standardunsicherheit :math:`u` beträgt somit :math:`u = h/\\sqrt{3}`. Sie wird programmintern aus der eingegebenen Halbbreite nach GUM-Regeln gebildet (siehe auch :ref:`tab “values, uncertainties”`)."
+
+#: ../../doc_files/special_methods/special_distributions.rst:88
+msgid "The triangular distribution"
+msgstr "Die Dreiecksverteilung"
+
+#: ../../doc_files/special_methods/special_distributions.rst:90
+msgid ""
+"Symmetric triangular distribution with its maximum (mode) at the value "
+":math:`x_0` of the quantity and with half-width :math:`h` (entered as "
+"absolute or relative value):"
+msgstr "Symmetrische Dreiecksverteilung mit Maximum (Modus) beim Wert :math:`x_0` der Größe und mit Halbbreite :math:`h` (Eingabe als absoluter oder relativer Wert):"
+
+#: ../../doc_files/special_methods/special_distributions.rst:94
+msgid ""
+":math:`P_{tri}\\left( x \\right) = \\frac{x - x_0 + h}{h^{2}}` for "
+":math:`x_0 - h \\le x \\le x_0` and :math:`P_{tri}\\left( x \\right) = "
+"\\frac{x_0 + h - x}{h^{2}}` for :math:`x_0 \\le x \\le x_0 + h`, and zero "
+"otherwise."
+msgstr ""
+
+#: ../../doc_files/special_methods/special_distributions.rst:99
+msgid ""
+":math:`E\\lbrack x\\rbrack = x_0` ; :math:`Var\\lbrack x\\rbrack = "
+"\\frac{h^{2}}{6}`"
+msgstr ""
+
+#: ../../doc_files/special_methods/special_distributions.rst:101
+msgid ""
+"The standard uncertainty :math:`u` attributed to the quantity is thus "
+":math:`u = h/\\sqrt{6}`. It is derived internally from the entered "
+"half-width according to the GUM rules (see also :ref:`tab “values, "
+"uncertainties”`)."
+msgstr "Die der Größe zugeordnete Standardunsicherheit :math:`u` beträgt somit :math:`u = h/\\sqrt{6}`. Sie wird programmintern aus der eingegebenen Halbbreite nach GUM-Regeln gebildet (siehe auch :ref:`tab “values, uncertainties”`)."
+
 #: ../../doc_files/special_methods/special_distributions.rst:59
 msgid "Distrib_24"
 msgstr ""
 
 #: ../../doc_files/special_methods/special_distributions.rst:66
 msgid "The gamma distribution"
-msgstr "die Gammaverteilung,"
+msgstr "Die Gammaverteilung"
 
 #: ../../doc_files/special_methods/special_distributions.rst:68
 #: ../../doc_files/special_methods/special_distributions.rst:94
@@ -262,7 +328,7 @@ msgstr "Die Gammaverteilung wird u.a. für Zählraten oder für eine Nachweiswah
 
 #: ../../doc_files/special_methods/special_distributions.rst:92
 msgid "The beta distribution"
-msgstr "die Betaverteilung und"
+msgstr "Die Betaverteilung"
 
 #: ../../doc_files/special_methods/special_distributions.rst:97
 msgid ""
@@ -312,7 +378,7 @@ msgstr "Die Betaverteilung ist im Gegensatz zur Gammaverteilung nur im Bereich :
 
 #: ../../doc_files/special_methods/special_distributions.rst:124
 msgid "The *t*-distribution"
-msgstr ""
+msgstr "Die *t*-Verteilung"
 
 #: ../../doc_files/special_methods/special_distributions.rst:126
 msgid ""

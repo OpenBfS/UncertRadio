@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../doc_files/first_steps/TABS/Values_Uncertainties.rst:2
 msgid "TAB “Values, Uncertainties”"
-msgstr ""
+msgstr "TAB „Werte, Unsicherheiten“"
 
 #: ../../doc_files/first_steps/TABS/Values_Uncertainties.rst:4
 msgid ""
@@ -116,8 +116,12 @@ msgid "select. field"
 msgstr "Auswahlfeld"
 
 #: ../../doc_files/first_steps/TABS/Values_Uncertainties.rst:37
-msgid "selection of the quantity's distribution (normal / rectangular / triangular / others) The :ref:`Low-Level Applications, (N+x)-rule` may be selected here, implying Gamma distributions of the associated counting rate variables"
-msgstr "Auswahl der Verteilung der Größe (normal / rechteckig / dreieckig / andere). Hier kann die :ref:`Low-Level Applications, (N+x)-rule` ausgewählt werden, was Gamma-Verteilungen der zugehörigen Zählraten-Variablen impliziert"
+msgid ""
+"selection of the quantity's distribution (normal / rectangular / "
+"triangular / others), see :ref:`Special distributions and their properties`"
+" The :ref:`Low-Level Applications, (N+x)-rule` may be selected here, "
+"implying Gamma distributions of the associated counting rate variables"
+msgstr "Auswahl der Verteilung der Größe (normal / rechteckig / dreieckig / andere), siehe :ref:`Special distributions and their properties`. Hier kann die :ref:`Low-Level Applications, (N+x)-rule` ausgewählt werden, was Gamma-Verteilungen der zugehörigen Zählraten-Variablen impliziert"
 
 #: ../../doc_files/first_steps/TABS/Values_Uncertainties.rst:43
 msgid "6:"
@@ -246,9 +250,11 @@ msgid ""
 "**rectangular and triangular distributed quantities** the uncertainty is "
 "characterized by the value of the half-width in column 8. The latter "
 "value is internally converted to a standard deviation (normal "
-"distribution) according to the GUM rules which then is transferred to the"
+"distribution) according to the GUM rules — :math:`u = h/\\sqrt{3}` "
+"(rectangular) and :math:`u = h/\\sqrt{6}` (triangular), see :ref:`Special "
+"distributions and their properties` — which then is transferred to the"
 " cell in column 10 (“abs. std.Unc.”)."
-msgstr "Für Zählraten bzw. Impulsanzahlen kann man die **Standardabweichung als Formel** in Sp. 6 („StdAbw-Formel”) eingeben - ohne vorangestelltes Gleichheitszeichen. Für die als **normal-verteilt angenommenen Messgrößen** - in der Regel auch für Zählraten bzw. Impulsanzahlen möglich - erfolgt der Eintrag des Unsicherheitswertes in Spalte 7 („StdAbw-Wert”). Im Falle von **Rechteck- bzw. Dreiecks-verteilten Messgrößen** erfolgt die Eintragung des dann vorliegenden Unsicherheitswertes als Halbbreite in Spalte 8. Letztere wird programmintern nach GUM-Regeln in eine Standardabweichung (Normalverteilung) umgerechnet und in die Spalte 10 („abs. Std.Uns.”) übertragen."
+msgstr "Für Zählraten bzw. Impulsanzahlen kann man die **Standardabweichung als Formel** in Sp. 6 („StdAbw-Formel”) eingeben - ohne vorangestelltes Gleichheitszeichen. Für die als **normal-verteilt angenommenen Messgrößen** - in der Regel auch für Zählraten bzw. Impulsanzahlen möglich - erfolgt der Eintrag des Unsicherheitswertes in Spalte 7 („StdAbw-Wert”). Im Falle von **Rechteck- bzw. Dreiecks-verteilten Messgrößen** erfolgt die Eintragung des dann vorliegenden Unsicherheitswertes als Halbbreite in Spalte 8. Letztere wird programmintern nach GUM-Regeln – :math:`u = h/\\sqrt{3}` (Rechteck) bzw. :math:`u = h/\\sqrt{6}` (Dreieck), siehe :ref:`Special distributions and their properties` – in eine Standardabweichung (Normalverteilung) umgerechnet und in die Spalte 10 („abs. Std.Uns.”) übertragen."
 
 #: ../../doc_files/first_steps/TABS/Values_Uncertainties.rst:117
 msgid ""
