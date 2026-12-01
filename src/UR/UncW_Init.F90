@@ -815,8 +815,7 @@ contains
         character(len=:), allocatable :: tmp_str
         character(len=512) :: cfg, log_str
 
-        ! Default values
-        monitorUR     = 0
+        ! Default values (monitorUR: default lives in UR_globals = 1)
         fname_getarg  = ''
         langg         = ''
         contrast_mode = .false.
