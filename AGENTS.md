@@ -116,8 +116,8 @@ cd install
   in the data path (see File Paths & Data Locations), and the process exits on
   its own via `quit_uncertradio()` — no kill needed, and UR removes its own
   lock file (`.UncertRadio.lock` in the log path).
-- Optional further argument: `LC<lang><decimal><listsep>` (e.g. `LCde.,`) to
-  control the number format in the CSV (normally set by the Excel caller).
+- Optional further argument to control the number format in the CSV:
+  `LC=<lang><decimal><listsep>`, exactly 7 characters (e.g. `LC=de.,`).
 
 ### Important
 1. **`xvfb-run -a` only without a display** — UR is a GTK app and needs a display. On headless machines, wrap every run in `xvfb-run -a`.
