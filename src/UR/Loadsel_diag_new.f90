@@ -140,7 +140,7 @@ contains
                                         InitVarsTV6_CP,LogModA1,CharModStr
         use ur_general_globals, only:   actual_plot,Confidoid_activated, plot_confidoid,plot_ellipse, &
                                         sDecimalPoint,sListSeparator,mcsim_on,Savep,FileTyp,serial_csvinput, &
-                                        data_path, results_path, &
+                                        data_path, results_path, user_cfg_path, &
                                         batest_ref_file_ch,batest_out_ch,base_project_SE,kfrom_SE,kto_SE, &
                                         kcmxMC,kcrunMC,bat_serial,batf, &
                                         bat_mc,batf_file,batf_reports,top_selrow,setDP, &
@@ -640,7 +640,7 @@ contains
             call WDPutEntryString('entryDKTitel', trim(CCTitle))
             call WDSetComboboxAct('comboboxDKPgrad',kal_polgrad+1)
             call WDSetCheckButton('DKcheckFix1', kal_fixp1)       ! 26.3.2026 GK
-            k = 0                                                 !  
+            k = 0                                                 !
             if(use_UfitKal) k = 1                                 !
             call WDSetCheckButton('DKcheckUfit', k)               !
             call CharModStr(str1, 500)
@@ -1208,8 +1208,8 @@ contains
                     if(klss == 2) sListSeparator = ','
 
                     ! Save the new language to the config file?
-                    ! check the value in the config file:
-                    call read_config('Language', langgSV, data_path // UR2_CFG_FILE)
+                    ! check the current value in the user config file:
+                    call read_config('Language', langgSV, user_cfg_path // UR2_CFG_FILE, break=.true.)
 
                     if (get_language() /= langgSV) then
                         call MessageShow(T("Shall the new language shortcut be saved in UR2_cfg.dat?"), &
@@ -1605,7 +1605,7 @@ contains
 
                   case (8)
                     call WDGetEntryString('entryDKTitel', CCTitle)
-                    call WDGetCheckButton('DKcheckFix1', kal_fixp1)       ! 16.3.2026 GK                    
+                    call WDGetCheckButton('DKcheckFix1', kal_fixp1)       ! 16.3.2026 GK
                     call WDGetComboboxAct('comboboxDKPgrad',kal_polgrad)
                     kal_Polgrad = kal_Polgrad - 1
                     call WDGetCheckButton('DKcheckUfit', k)
@@ -3090,27 +3090,47 @@ contains
         character(len=128)              :: texta
         character(len=128), allocatable :: textcfg(:)
 
-        integer :: k0, ios, i, nio
+        integer :: k0, ios, i, nio, ilang
 
         allocate(textcfg(64))
 
         open(newunit=nio, file=flfu(user_cfg_path // UR2_CFG_FILE), status='unknown', iostat=ios)
         if(ios == 0) then
             k0 = 0
+            ilang = 0
             do
                 read(nio,'(a)', iostat=ios) texta
                 if(ios /= 0) exit
                 k0 = k0 + 1
                 textcfg(k0) = trim(texta)
+                ! locate the LANGUAGE= line, skipping lines shorter than the key
+                if(mode == 1 .and. ilang == 0 .and. len(textcfg(k0)) >= 9) then
+                    if(chupper_eq(textcfg(k0)(1:9), 'LANGUAGE=')) ilang = k0
+                end if
             end do
             rewind (nio)
-            do i=1, k0
-                if(mode == 1) then
-                    if(chupper_eq(textcfg(i)(1:9), 'LANGUAGE=')) textcfg(i)(10:11) = trim(strg)
+            if(mode == 1) then
+                if(ilang > 0) then
+                    if(len(textcfg(ilang)) >= 11) then
+                        textcfg(ilang)(10:11) = trim(strg)
+                    else
+                        ! key present without value: rewrite the whole line
+                        textcfg(ilang) = 'Language=' // trim(strg)
+                    end if
+                else
+                    ! missing key: add it at the end of the file instead of doing nothing
+                    k0 = k0 + 1
+                    textcfg(k0) = 'Language=' // trim(strg)
                 end if
+            end if
+            do i=1, k0
                 write(nio,'(a)') trim(textcfg(i))
             end do
-            call logger(66, 'Setting language in config file was successful')
+            if(ilang > 0) then
+                call logger(66, 'Setting language in config file was successful')
+            else
+                call logger(66, 'Language key was missing in config file and has been added')
+            end if
         else
             call logger(66, 'Warning: Could not save language to config file')
         end if
