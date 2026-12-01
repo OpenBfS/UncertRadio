@@ -1494,6 +1494,16 @@ contains
             call logger(66, log_str)
         end if
 
+        ! For Gamspk1 fits, ncov was needed as offset in StdUnc above and must not
+        ! be zeroed before that. Zero it here, just before the pair counting loop,
+        ! so that the loop below counts pairs from scratch. Without this, ncov keeps
+        ! the value set by procmaindiag and is incremented again here, which makes
+        ! Upropa read covarval beyond its allocated bound (index 2 of size 1).
+        if(Gamspk1_Fit) then
+            ncov  = 0
+            ncovf = 0
+        end if
+
         if(sum(IsymbA) > 0) then
             imax = ubound(IsymbA,dim=1)
             do i=imax,1,-1
