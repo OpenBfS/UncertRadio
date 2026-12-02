@@ -115,9 +115,10 @@ program UncertRadio
 
     implicit none
 
-    integer                    :: ncomargs, i, i1, error_str_conv, iostat, nio, nio_src
+    integer                    :: ncomargs, i, i1, error_str_conv, iostat, nio, nio_src, nl
 
     character(512)             :: tmp_str
+    character(512)             :: cfg_lines(128)
     character(256)             :: log_str
     character(:), allocatable  :: message, title, userfile
 
@@ -125,7 +126,7 @@ program UncertRadio
     integer(c_int)             :: resp, mposx, mposy
     integer(c_int), parameter  :: RESP_OWN_RISK = 99
 
-    logical                    :: exist, ur_runs
+    logical                    :: exist, ur_runs, dir_ok
 
     type(c_ptr)                :: dlg, junk, risk_btn, risk_lbl
     character(512)             :: rmessage(3)
@@ -185,28 +186,44 @@ program UncertRadio
         ! Ensure the target directory exists (already done by mkdir_if_missing, but safe)
         call mkdir_if_missing(user_cfg_path)
 
-        ! Open the template for reading
         open(newunit=nio_src, file=flfu(trim(data_path // UR2_CFG_FILE)), status='old', &
              action='read', iostat=iostat)
-        if (iostat /= 0) then
-            write(*,*) "Error: Cannot open template config file: " // trim(data_path // UR2_CFG_FILE)
-        else
-            ! Open (or create) the user config for writing
-            open(newunit=nio, file=flfu(trim(user_cfg_path // UR2_CFG_FILE)), status='new', iostat=iostat)
-            if (iostat /= 0) then
-                write(*,*) "Error: Cannot create user config file: "// trim(user_cfg_path // UR2_CFG_FILE)
-            else
-                ! Simple line‑by‑line copy
-                do
-                    read(nio_src, '(A)', iostat=iostat) tmp_str
-                    if (iostat /= 0) exit
-                    write(nio, '(A)') trim(tmp_str)
-                end do
-                userfile = "Created missing config file from template: " // trim(user_cfg_path // UR2_CFG_FILE)
-            end if
-            close(nio)
+        nl = 0
+        if (iostat == 0) then
+            do
+                read(nio_src, '(A)', iostat=iostat) tmp_str
+                if (iostat /= 0) exit
+                nl = nl + 1
+                if (nl > size(cfg_lines)) then
+                    iostat = 1
+                    exit
+                end if
+                cfg_lines(nl) = trim(tmp_str)
+            end do
+            close(nio_src)
         end if
-        close(nio_src)
+        if (iostat < 0 .and. nl > 0) then
+            open(newunit=nio, file=flfu(trim(user_cfg_path // UR2_CFG_FILE)), status='new', &
+                 iostat=iostat)
+            if (iostat == 0) then
+                do i = 1, nl
+                    write(nio, '(A)', iostat=iostat) trim(cfg_lines(i))
+                    if (iostat /= 0) exit
+                end do
+                if (iostat == 0) then
+                    close(nio)
+                    userfile = "Created missing config file from template: " &
+                             // trim(user_cfg_path // UR2_CFG_FILE)
+                else
+                    close(nio, status='delete')
+                end if
+            end if
+        end if
+        if (len_trim(userfile) == 0) then
+            write(*,*) "ERROR: Could not create the user config file from the template:"
+            write(*,*) trim(data_path // UR2_CFG_FILE)
+            stop
+        end if
     end if
 
     ! set read/write log path
@@ -223,7 +240,11 @@ program UncertRadio
 
     end if
     if (log_path(len_trim(log_path):len_trim(log_path)) /= dir_sep) log_path = log_path // dir_sep
-    call mkdir_if_missing(log_path)
+    call mkdir_if_missing(log_path, dir_ok)
+    if (.not. dir_ok) then
+        write(*,*) "ERROR: cannot create the log directory: " // trim(log_path)
+        stop
+    end if
 
     ! set read/write results path
     ! if the results path is not set in the config file,
@@ -239,8 +260,13 @@ program UncertRadio
         results_path = trim(tmp_str) // dir_sep // 'UncertRadio' // dir_sep // 'results' // dir_sep
 
     end if
-    if (results_path(len_trim(results_path):len_trim(results_path)) /= dir_sep) results_path = results_path // dir_sep
-    call mkdir_if_missing(results_path)
+    if (results_path(len_trim(results_path):len_trim(results_path)) /= dir_sep) &
+        results_path = results_path // dir_sep
+    call mkdir_if_missing(results_path, dir_ok)
+    if (.not. dir_ok) then
+        write(*,*) "ERROR: cannot create the results directory: " // trim(results_path)
+        stop
+    end if
 
     ! from here on we are able to write to logfiles!
     call logger(66, GPL_HEADER, new=.true., stdout=.true.)
@@ -577,14 +603,16 @@ program UncertRadio
 
 contains
 
-    subroutine mkdir_if_missing(dir)
+    subroutine mkdir_if_missing(dir, ok)
         implicit none
-        character(*), intent(in) :: dir
+        character(*), intent(in)           :: dir
+        logical, intent(out), optional     :: ok
         integer :: rc
         rc = g_mkdir_with_parents(trim(dir)//c_null_char, int(o'0755', c_int))
         if (rc/=0) then
            write(*,*) 'warning: cannot create directory ',trim(dir)
         end if
+        if (present(ok)) ok = (rc == 0)
     end subroutine mkdir_if_missing
 
 end program UncertRadio

@@ -616,7 +616,12 @@ contains
              file=flfu(data_file), &
              action="read", &
              status="old", &
-             form="formatted")
+             form="formatted", &
+             iostat=iostat)
+        if (iostat /= 0) then
+            iost = iostat
+            return
+        end if
 
         line = ''
         do while (key_found == 0)
