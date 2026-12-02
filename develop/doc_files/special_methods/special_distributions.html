@@ -97,10 +97,12 @@
 <li class="toctree-l2"><a class="reference internal" href="data_sets_mean.html">4.9. Using data sets for mean and variance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="short-lived_nuclide.html">4.10. Measuring a short-lived radionuclide with comparably long counting duration</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">4.11. Special distributions and their properties</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#the-gamma-distribution">4.11.1. The gamma distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#the-beta-distribution">4.11.2. The beta distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#the-t-distribution">4.11.3. The <em>t</em>-distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#generating-random-numbers">4.11.4. Generating random numbers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-rectangular-distribution">4.11.1. The rectangular distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-triangular-distribution">4.11.2. The triangular distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-gamma-distribution">4.11.3. The gamma distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-beta-distribution">4.11.4. The beta distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-t-distribution">4.11.5. The <em>t</em>-distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#generating-random-numbers">4.11.6. Generating random numbers</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="gross_quantity.html">4.12. Gross quantity: Variance interpolation for a mean</a></li>
@@ -250,13 +252,43 @@ or triangular distributions, special distributions can be applied,</p>
 <p>the properties of which are described in the following. Their
 application requires two or three specific parameters.</p>
 <p>In the following, the probability density functions (pdf) and the
-relation of their parameters to measured data are shortly introduced.</p>
+relation of their parameters to measured data are shortly introduced.
+For completeness, the pdfs of the rectangular and of the triangular
+distribution, which are applied most frequently, are given as well.</p>
 <p>The icon <img alt="Distrib_24" class="align-middle no-scaled-link" src="../../_images/Distrib_24.png" style="height: 2ex;" /> allow to invoke a dialog for showing the
 distribution-related parameters of an input quantity. This requires that
 the row within the table “Values, uncertainties” needs to be
 highlighted.</p>
+<section id="the-rectangular-distribution">
+<h2><span class="section-number">4.11.1. </span>The rectangular distribution<a class="headerlink" href="#the-rectangular-distribution" title="Link to this heading">¶</a></h2>
+<p>Symmetric rectangular (uniform) distribution, characterized by the value
+<span class="math notranslate nohighlight">\(x_0\)</span> of the quantity (column “Value”) and by its half-width
+<span class="math notranslate nohighlight">\(h\)</span> (column “Half width”, entered as absolute or relative value):</p>
+<p><span class="math notranslate nohighlight">\(P_{rect}\left( x \right) = \frac{1}{2h}\)</span> for <span class="math notranslate nohighlight">\(x_0 - h \le x \le x_0 + h\)</span>, and zero otherwise.</p>
+<p>Mean <span class="math notranslate nohighlight">\(E\lbrack x\rbrack\)</span> and variance <span class="math notranslate nohighlight">\(Var\lbrack x\rbrack\)</span>
+of the probability density are defined by:</p>
+<p><span class="math notranslate nohighlight">\(E\lbrack x\rbrack = x_0\)</span> ; <span class="math notranslate nohighlight">\(Var\lbrack x\rbrack = \frac{h^{2}}{3}\)</span></p>
+<p>The standard uncertainty <span class="math notranslate nohighlight">\(u\)</span> attributed to the quantity is thus
+<span class="math notranslate nohighlight">\(u = h/\sqrt{3}\)</span>. It is derived internally from the entered
+half-width according to the GUM rules (see also
+<a class="reference internal" href="../first_steps/TABS/Values_Uncertainties.html#tab-values-uncertainties"><span class="std std-ref">TAB “Values, Uncertainties”</span></a>).</p>
+</section>
+<section id="the-triangular-distribution">
+<h2><span class="section-number">4.11.2. </span>The triangular distribution<a class="headerlink" href="#the-triangular-distribution" title="Link to this heading">¶</a></h2>
+<p>Symmetric triangular distribution with its maximum (mode) at the value
+<span class="math notranslate nohighlight">\(x_0\)</span> of the quantity and with half-width <span class="math notranslate nohighlight">\(h\)</span> (entered as
+absolute or relative value):</p>
+<p><span class="math notranslate nohighlight">\(P_{tri}\left( x \right) = \frac{x - x_0 + h}{h^{2}}\)</span> for <span class="math notranslate nohighlight">\(x_0 - h \le x \le x_0\)</span> and <span class="math notranslate nohighlight">\(P_{tri}\left( x \right) = \frac{x_0 + h - x}{h^{2}}\)</span> for <span class="math notranslate nohighlight">\(x_0 \le x \le x_0 + h\)</span>, and zero otherwise.</p>
+<p>Mean <span class="math notranslate nohighlight">\(E\lbrack x\rbrack\)</span> and variance <span class="math notranslate nohighlight">\(Var\lbrack x\rbrack\)</span>
+of the probability density are defined by:</p>
+<p><span class="math notranslate nohighlight">\(E\lbrack x\rbrack = x_0\)</span> ; <span class="math notranslate nohighlight">\(Var\lbrack x\rbrack = \frac{h^{2}}{6}\)</span></p>
+<p>The standard uncertainty <span class="math notranslate nohighlight">\(u\)</span> attributed to the quantity is thus
+<span class="math notranslate nohighlight">\(u = h/\sqrt{6}\)</span>. It is derived internally from the entered
+half-width according to the GUM rules (see also
+<a class="reference internal" href="../first_steps/TABS/Values_Uncertainties.html#tab-values-uncertainties"><span class="std std-ref">TAB “Values, Uncertainties”</span></a>).</p>
+</section>
 <section id="the-gamma-distribution">
-<h2><span class="section-number">4.11.1. </span>The gamma distribution<a class="headerlink" href="#the-gamma-distribution" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">4.11.3. </span>The gamma distribution<a class="headerlink" href="#the-gamma-distribution" title="Link to this heading">¶</a></h2>
 <p>Probability density as a function of <span class="math notranslate nohighlight">\(x\)</span>, with parameters
 <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> :</p>
 <p><span class="math notranslate nohighlight">\(P_{\gamma}\left( x|\alpha,\beta \right) = \frac{\beta^{\alpha}}{\Gamma(\alpha)}x^{\alpha - 1}e^{- \beta x}\)</span></p>
@@ -274,7 +306,7 @@ equations then allow to derive the values of the two parameters:</p>
 detection probability with a larger relative uncertainty.</p>
 </section>
 <section id="the-beta-distribution">
-<h2><span class="section-number">4.11.2. </span>The beta distribution<a class="headerlink" href="#the-beta-distribution" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">4.11.4. </span>The beta distribution<a class="headerlink" href="#the-beta-distribution" title="Link to this heading">¶</a></h2>
 <p>Probability density as a function of <span class="math notranslate nohighlight">\(x\)</span>, with parameters
 <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> :</p>
 <p><span class="math notranslate nohighlight">\(P_{\beta}\left( x|\alpha,\beta \right) = \frac{1}{B(\alpha,\beta)}x^{\alpha - 1}(1 - x)^{\beta - 1}\)</span></p>
@@ -296,7 +328,7 @@ within the restricted range <span class="math notranslate nohighlight">\(0 \leq 
 suited for a detection probability which normally hast he same support.</p>
 </section>
 <section id="the-t-distribution">
-<h2><span class="section-number">4.11.3. </span>The <em>t</em>-distribution<a class="headerlink" href="#the-t-distribution" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">4.11.5. </span>The <em>t</em>-distribution<a class="headerlink" href="#the-t-distribution" title="Link to this heading">¶</a></h2>
 <p>For convenience, not the standard Student-<em>t</em>-distribution is applied,
 but the “non-standard“ <em>t</em>-distribution, also called the
 “Scaled-and-shifted” <em>t</em>-distribution. Its parameters are the number
@@ -349,7 +381,7 @@ not be part of the formula for <span class="math notranslate nohighlight">\(t_{k
 applying the <span class="math notranslate nohighlight">\(t_{0k}\)</span>-values.</p>
 </section>
 <section id="generating-random-numbers">
-<h2><span class="section-number">4.11.4. </span>Generating random numbers<a class="headerlink" href="#generating-random-numbers" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">4.11.6. </span>Generating random numbers<a class="headerlink" href="#generating-random-numbers" title="Link to this heading">¶</a></h2>
 <p>For gamma-distributed random numbers, the generator by Marsaglia and
 Wang (2000) and another generator taken from <a class="reference external" href="https://jblevins.org/mirror/amiller/">Alan Mille’s repository</a> of
 Fortran-90 routines are applied. For the two other special distributions, also routines from

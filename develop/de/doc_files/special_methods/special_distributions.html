@@ -98,10 +98,12 @@
 <li class="toctree-l2"><a class="reference internal" href="data_sets_mean.html">4.9. Verwendung von Datensätzen für Mittelwert und Varianz</a></li>
 <li class="toctree-l2"><a class="reference internal" href="short-lived_nuclide.html">4.10. Messung eines kurzlebigen Radionuklids mit vergleichsweise langer Messdauer</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">4.11. Spezielle Verteilungen und ihre Eigenschaften</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#the-gamma-distribution">4.11.1. die Gammaverteilung,</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#the-beta-distribution">4.11.2. die Betaverteilung und</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#the-t-distribution">4.11.3. The <em>t</em>-distribution</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#generating-random-numbers">4.11.4. Erzeugung von Zufallszahlen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-rectangular-distribution">4.11.1. Die Rechteckverteilung</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-triangular-distribution">4.11.2. Die Dreiecksverteilung</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-gamma-distribution">4.11.3. Die Gammaverteilung</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-beta-distribution">4.11.4. Die Betaverteilung</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-t-distribution">4.11.5. Die <em>t</em>-Verteilung</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#generating-random-numbers">4.11.6. Erzeugung von Zufallszahlen</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="gross_quantity.html">4.12. Bruttogröße: Varianzinterpolation für einen Mittelwert</a></li>
@@ -245,13 +247,29 @@
 <ul class="simple">
 <li><p>die Gammaverteilung,</p></li>
 <li><p>die Betaverteilung und</p></li>
-<li><p>the <em>t</em>-distribution.</p></li>
+<li><p>die <em>t</em>-Verteilung.</p></li>
 </ul>
 <p>deren Eigenschaften nachfolgend beschrieben werden. Diese können zusätzlich zwei bis vier Parameter verwenden.</p>
-<p>Im Folgenden werden die Wahrscheinlichkeitsdichtefunktionen (pdf) und der Zusammenhang ihrer Parameter zu Messdaten kurz eingeführt.</p>
+<p>Im Folgenden werden die Wahrscheinlichkeitsdichtefunktionen (pdf) und der Zusammenhang ihrer Parameter zu Messdaten kurz eingeführt. Vollständigkeitshalber werden auch die pdf der am häufigsten angewendeten Rechteck- und Dreiecksverteilung angegeben.</p>
 <p>Das Icon <img alt="Distrib_24" class="align-middle no-scaled-link" src="../../_images/Distrib_24.png" style="height: 2ex;" /> erlaubt den Aufruf eines Dialogs zur Anzeige der verteilungsbezogenen Parameter einer Eingangsgröße. Dazu muss die Zeile innerhalb der Tabelle „Values, uncertainties” markiert sein.</p>
+<section id="the-rectangular-distribution">
+<h2><span class="section-number">4.11.1. </span>Die Rechteckverteilung<a class="headerlink" href="#the-rectangular-distribution" title="Link to this heading">¶</a></h2>
+<p>Symmetrische Rechteckverteilung (Uniformverteilung), charakterisiert durch den Wert <span class="math notranslate nohighlight">\(x_0\)</span> der Größe (Spalte „Value”) und ihre Halbbreite <span class="math notranslate nohighlight">\(h\)</span> (Spalte „Half width”, Eingabe als absoluter oder relativer Wert):</p>
+<p><span class="math notranslate nohighlight">\(P_{rect}\left( x \right) = \frac{1}{2h}\)</span> for <span class="math notranslate nohighlight">\(x_0 - h \le x \le x_0 + h\)</span>, and zero otherwise.</p>
+<p>Mittelwert <span class="math notranslate nohighlight">\(E\lbrack x\rbrack\)</span> und Varianz <span class="math notranslate nohighlight">\(Var\lbrack x\rbrack\)</span> der Wahrscheinlichkeitsdichte sind wie folgt definiert:</p>
+<p><span class="math notranslate nohighlight">\(E\lbrack x\rbrack = x_0\)</span> ; <span class="math notranslate nohighlight">\(Var\lbrack x\rbrack = \frac{h^{2}}{3}\)</span></p>
+<p>Die der Größe zugeordnete Standardunsicherheit <span class="math notranslate nohighlight">\(u\)</span> beträgt somit <span class="math notranslate nohighlight">\(u = h/\sqrt{3}\)</span>. Sie wird programmintern aus der eingegebenen Halbbreite nach GUM-Regeln gebildet (siehe auch <a class="reference internal" href="../first_steps/TABS/Values_Uncertainties.html#tab-values-uncertainties"><span class="std std-ref">TAB „Werte, Unsicherheiten“</span></a>).</p>
+</section>
+<section id="the-triangular-distribution">
+<h2><span class="section-number">4.11.2. </span>Die Dreiecksverteilung<a class="headerlink" href="#the-triangular-distribution" title="Link to this heading">¶</a></h2>
+<p>Symmetrische Dreiecksverteilung mit Maximum (Modus) beim Wert <span class="math notranslate nohighlight">\(x_0\)</span> der Größe und mit Halbbreite <span class="math notranslate nohighlight">\(h\)</span> (Eingabe als absoluter oder relativer Wert):</p>
+<p><span class="math notranslate nohighlight">\(P_{tri}\left( x \right) = \frac{x - x_0 + h}{h^{2}}\)</span> for <span class="math notranslate nohighlight">\(x_0 - h \le x \le x_0\)</span> and <span class="math notranslate nohighlight">\(P_{tri}\left( x \right) = \frac{x_0 + h - x}{h^{2}}\)</span> for <span class="math notranslate nohighlight">\(x_0 \le x \le x_0 + h\)</span>, and zero otherwise.</p>
+<p>Mittelwert <span class="math notranslate nohighlight">\(E\lbrack x\rbrack\)</span> und Varianz <span class="math notranslate nohighlight">\(Var\lbrack x\rbrack\)</span> der Wahrscheinlichkeitsdichte sind wie folgt definiert:</p>
+<p><span class="math notranslate nohighlight">\(E\lbrack x\rbrack = x_0\)</span> ; <span class="math notranslate nohighlight">\(Var\lbrack x\rbrack = \frac{h^{2}}{6}\)</span></p>
+<p>Die der Größe zugeordnete Standardunsicherheit <span class="math notranslate nohighlight">\(u\)</span> beträgt somit <span class="math notranslate nohighlight">\(u = h/\sqrt{6}\)</span>. Sie wird programmintern aus der eingegebenen Halbbreite nach GUM-Regeln gebildet (siehe auch <a class="reference internal" href="../first_steps/TABS/Values_Uncertainties.html#tab-values-uncertainties"><span class="std std-ref">TAB „Werte, Unsicherheiten“</span></a>).</p>
+</section>
 <section id="the-gamma-distribution">
-<h2><span class="section-number">4.11.1. </span>die Gammaverteilung,<a class="headerlink" href="#the-gamma-distribution" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">4.11.3. </span>Die Gammaverteilung<a class="headerlink" href="#the-gamma-distribution" title="Link to this heading">¶</a></h2>
 <p>Wahrscheinlichkeitsdichte als Funktion von <span class="math notranslate nohighlight">\(x\)</span>, mit Parametern <span class="math notranslate nohighlight">\(\alpha\)</span> und <span class="math notranslate nohighlight">\(\beta\)</span> :</p>
 <p><span class="math notranslate nohighlight">\(P_{\gamma}\left( x|\alpha,\beta \right) = \frac{\beta^{\alpha}}{\Gamma(\alpha)}x^{\alpha - 1}e^{- \beta x}\)</span></p>
 <p><span class="math notranslate nohighlight">\(\Gamma(x)\)</span> is the gamma function, with
@@ -265,7 +283,7 @@
 <p>Die Gammaverteilung wird u.a. für Zählraten oder für eine Nachweiswahrscheinlichkeit mit größerer relativer Unsicherheit verwendet.</p>
 </section>
 <section id="the-beta-distribution">
-<h2><span class="section-number">4.11.2. </span>die Betaverteilung und<a class="headerlink" href="#the-beta-distribution" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">4.11.4. </span>Die Betaverteilung<a class="headerlink" href="#the-beta-distribution" title="Link to this heading">¶</a></h2>
 <p>Wahrscheinlichkeitsdichte als Funktion von <span class="math notranslate nohighlight">\(x\)</span>, mit Parametern <span class="math notranslate nohighlight">\(\alpha\)</span> und <span class="math notranslate nohighlight">\(\beta\)</span> :</p>
 <p><span class="math notranslate nohighlight">\(P_{\beta}\left( x|\alpha,\beta \right) = \frac{1}{B(\alpha,\beta)}x^{\alpha - 1}(1 - x)^{\beta - 1}\)</span></p>
 <p><span class="math notranslate nohighlight">\(B(\alpha,\beta) = \Gamma(\alpha)\Gamma(\beta)/\Gamma(\alpha + \beta)\)</span>
@@ -282,7 +300,7 @@ is the beta function.</p>
 <p>Die Betaverteilung ist im Gegensatz zur Gammaverteilung nur im Bereich <span class="math notranslate nohighlight">\(0 \leq x \leq 1\)</span> definiert. Sie ist damit z.B. für eine Nachweiswahrscheinlichkeit mit dem gleichen möglichen Wertebereich gut geeignet.</p>
 </section>
 <section id="the-t-distribution">
-<h2><span class="section-number">4.11.3. </span>The <em>t</em>-distribution<a class="headerlink" href="#the-t-distribution" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">4.11.5. </span>Die <em>t</em>-Verteilung<a class="headerlink" href="#the-t-distribution" title="Link to this heading">¶</a></h2>
 <p>Es wird nicht die einfachere Student-<em>t</em>-Verteilung sondern die „nicht-standard” <em>t</em>-Verteilung benutzt, die im englischen auch als „Scaled-and-shifted <em>t</em>-distribution bezeichnet wird. Sie besitzt als Parameter die Anzahl <span class="math notranslate nohighlight">\(\upsilon\)</span> der Freiheitsgrade und zwei Parameter <span class="math notranslate nohighlight">\(\widehat{\mu}\)</span> („Verschiebung”) und <span class="math notranslate nohighlight">\({\widehat{\sigma}}^{2}\)</span> („Skalierung”).</p>
 <p>Die Wahrscheinlichkeitsdichte:</p>
 <div class="math notranslate nohighlight">
@@ -307,7 +325,7 @@ is the beta function.</p>
 <p>Zufallswerte <span class="math notranslate nohighlight">\(t_{k}\)</span> dieser Verteilungsdichte werden mittels <span class="math notranslate nohighlight">\(t_{k} = \overline{x} + \frac{s^{2}}{n}t_{0k}\)</span> gewonnen, wobei die <span class="math notranslate nohighlight">\(t_{0k}\)</span> Zufallswerte der Standard-<em>t</em>-Verteilung sind, die mit einem Zufallszahlengenerator erzeugt werden. In der genannten Formel für <span class="math notranslate nohighlight">\(t_{k}\)</span> darf der Faktor <span class="math notranslate nohighlight">\((n - 1)/(n - 3)\)</span> nicht enthalten sein; er ergibt sich allein aus der Verwendung der <span class="math notranslate nohighlight">\(t_{0k}\)</span>-Werte.</p>
 </section>
 <section id="generating-random-numbers">
-<h2><span class="section-number">4.11.4. </span>Erzeugung von Zufallszahlen<a class="headerlink" href="#generating-random-numbers" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">4.11.6. </span>Erzeugung von Zufallszahlen<a class="headerlink" href="#generating-random-numbers" title="Link to this heading">¶</a></h2>
 <p>Zur Erzeugung von gamma-verteilten Zufallswerten wird ein Generator von Marsaglia and Wang (2000) und ein Generator aus Alan Millers Sammlung von Fortran-90-Routinen ( &lt;<a class="reference external" href="https://jblevins.org/mirror/amiller/">https://jblevins.org/mirror/amiller/</a>&gt; ) verwendet. Für die beiden anderen Verteilungen werden ebenfalls Routinen aus Alan Millers Sammlung verwendet.</p>
 </section>
 </section>

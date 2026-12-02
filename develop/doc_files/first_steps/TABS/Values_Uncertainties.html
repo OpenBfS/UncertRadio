@@ -159,7 +159,8 @@ for a parameter to be calculated, without uncertainty</p></td>
 <td><p><strong>distribut.</strong></p></td>
 <td><p>select. field</p></td>
 <td><p>selection of the quantity’s distribution
-(normal / rectangular / triangular / others)
+(normal / rectangular / triangular / others), see
+<a class="reference internal" href="../../special_methods/special_distributions.html#special-distributions-and-their-properties"><span class="std std-ref">Special distributions and their properties</span></a>
 The <a class="reference internal" href="../../special_methods/low_level_applications.html#low-level-applications-n-x-rule"><span class="std std-ref">Low-Level Applications, (N+x)-rule</span></a>
 may be selected here, implying Gamma distributions of the associated
 counting rate variables</p></td>
@@ -232,8 +233,10 @@ the uncertainty is input in column 7 (“StdDev value”). In the case of
 <strong>rectangular and triangular distributed quantities</strong> the uncertainty is
 characterized by the value of the half-width in column 8. The latter
 value is internally converted to a standard deviation (normal
-distribution) according to the GUM rules which then is transferred to
-the cell in column 10 (“abs. std.Unc.”).</p>
+distribution) according to the GUM rules — <span class="math notranslate nohighlight">\(u = h/\sqrt{3}\)</span>
+(rectangular) and <span class="math notranslate nohighlight">\(u = h/\sqrt{6}\)</span> (triangular), see
+<a class="reference internal" href="../../special_methods/special_distributions.html#special-distributions-and-their-properties"><span class="std std-ref">Special distributions and their properties</span></a> — which then is
+transferred to the cell in column 10 (“abs. std.Unc.”).</p>
 <p><strong>One cell</strong> within the column “StdDev formula” <strong>is</strong> <strong>highlighted by
 green colour.</strong> Here, the <strong>standard deviation formula of the gross
 counting rate</strong> must be given. This formula is required later for the

@@ -35,7 +35,8 @@ quantities (input quantities). The columns are:
       - **distribut.**
       - select. field
       - selection of the quantity's distribution
-        (normal / rectangular / triangular / others)
+        (normal / rectangular / triangular / others), see
+        :ref:`Special distributions and their properties`
         The :ref:`Low-Level Applications, (N+x)-rule`
         may be selected here, implying Gamma distributions of the associated
         counting rate variables
@@ -111,8 +112,10 @@ the uncertainty is input in column 7 (“StdDev value”). In the case of
 **rectangular and triangular distributed quantities** the uncertainty is
 characterized by the value of the half-width in column 8. The latter
 value is internally converted to a standard deviation (normal
-distribution) according to the GUM rules which then is transferred to
-the cell in column 10 (“abs. std.Unc.”).
+distribution) according to the GUM rules — :math:`u = h/\sqrt{3}`
+(rectangular) and :math:`u = h/\sqrt{6}` (triangular), see
+:ref:`Special distributions and their properties` — which then is
+transferred to the cell in column 10 (“abs. std.Unc.”).
 
 **One cell** within the column “StdDev formula” **is** **highlighted by
 green colour.** Here, the **standard deviation formula of the gross

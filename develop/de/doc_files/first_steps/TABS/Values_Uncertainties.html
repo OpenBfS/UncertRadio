@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>2.4.3. TAB “Values, Uncertainties” &#8212; UncertRadio  Dokumentation</title>
+    <title>2.4.3. TAB „Werte, Unsicherheiten“ &#8212; UncertRadio  Dokumentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=5ecbeea2" />
     <link rel="stylesheet" type="text/css" href="../../../_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="../../../_static/alabaster.css?v=b0ef843b" />
@@ -91,7 +91,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="tabs_index.html">2.4. Bedienung der einzelnen TABs</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="Procedures.html">2.4.1. TAB Verfahren</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Equations.html">2.4.2. TAB “Gleichungen”</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">2.4.3. TAB “Values, Uncertainties”</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.4.3. TAB „Werte, Unsicherheiten“</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Uncertainty_Budget.html">2.4.4. TAB „Unsicherheiten-Budget“</a></li>
 <li class="toctree-l3"><a class="reference internal" href="Results.html">2.4.5. TAB “Resultate”</a></li>
 </ul>
@@ -128,7 +128,7 @@
           <div class="body" role="main">
             
   <section id="tab-values-uncertainties">
-<h1><span class="section-number">2.4.3. </span>TAB “Values, Uncertainties”<a class="headerlink" href="#tab-values-uncertainties" title="Link to this heading">¶</a></h1>
+<h1><span class="section-number">2.4.3. </span>TAB „Werte, Unsicherheiten“<a class="headerlink" href="#tab-values-uncertainties" title="Link to this heading">¶</a></h1>
 <p>Der wesentliche Teil dieses TABs besteht aus einer 10-spaltigen Tabelle für die Aufnahme der Messwerte und Unsicherheiten der einzelnen unabhängigen Messgrößen (Eingangsgrößen). Sie besteht aus den Spalten:</p>
 <table class="docutils align-default">
 <tbody>
@@ -155,7 +155,7 @@
 <tr class="row-odd"><td><p>5:</p></td>
 <td><p><strong>distribut.</strong></p></td>
 <td><p>Auswahlfeld</p></td>
-<td><p>Auswahl der Verteilung der Größe (normal / rechteckig / dreieckig / andere). Hier kann die <a class="reference internal" href="../../special_methods/low_level_applications.html#low-level-applications-n-x-rule"><span class="std std-ref">Low-Level-Anwendungen, (N+x)-Regel</span></a> ausgewählt werden, was Gamma-Verteilungen der zugehörigen Zählraten-Variablen impliziert</p></td>
+<td><p>Auswahl der Verteilung der Größe (normal / rechteckig / dreieckig / andere), siehe <a class="reference internal" href="../../special_methods/special_distributions.html#special-distributions-and-their-properties"><span class="std std-ref">Spezielle Verteilungen und ihre Eigenschaften</span></a>. Hier kann die <a class="reference internal" href="../../special_methods/low_level_applications.html#low-level-applications-n-x-rule"><span class="std std-ref">Low-Level-Anwendungen, (N+x)-Regel</span></a> ausgewählt werden, was Gamma-Verteilungen der zugehörigen Zählraten-Variablen impliziert</p></td>
 </tr>
 <tr class="row-even"><td><p>6:</p></td>
 <td><p><strong>StdDev formula</strong></p></td>
@@ -189,7 +189,7 @@
 <p>Besonderheit für nicht normalverteilte Impulsanzahlen und Zählraten: siehe <a class="reference internal" href="../../misc/number_count_rates.html#treatment-of-numbers-of-counts-and-count-rates"><span class="std std-ref">Behandlung von Impulsanzahlen und Zählraten</span></a>.</p>
 <p>Für eine Datensatz-basierte Größe werden Mittelwert und Unsicherheit intern aus dem dazugehörigen Datensatz berechnet und mit dem Button „Berechnung der Unsicherheiten” in die Zellen der Spalten „Messwert” und „StdAbw-Wert” eintragen, daher haben diese Zellen ebenfalls einen roten Hintergrund.</p>
 <p>Die „weißen” Zellen in den Spalten 4 bis 9 sind vom Benutzer auszufüllen. <strong>In die Spalte „Messwert” sind auf jeden Fall Zahlenwerte einzutragen</strong>, während dies in den Spalten 6 bis 9 nicht für alle Messgrößen erforderlich ist. Auf die Unsicherheiten von Messzeiten z.B. wird man meistens verzichten, die entsprechenden Zellen in den Sp. 6 bis 9 lässt man dann leer. Die Eintragung von Unsicherheitswerten kann in nur jeweils einer der Spalten 6, 7 oder 8 erfolgen. Das Auswahlfeld „abs./rel.” hingegen muss bedient werden, falls in den Spalten 6 bis 8 ein Eintrag vorliegt.</p>
-<p>Für Zählraten bzw. Impulsanzahlen kann man die <strong>Standardabweichung als Formel</strong> in Sp. 6 („StdAbw-Formel”) eingeben - ohne vorangestelltes Gleichheitszeichen. Für die als <strong>normal-verteilt angenommenen Messgrößen</strong> - in der Regel auch für Zählraten bzw. Impulsanzahlen möglich - erfolgt der Eintrag des Unsicherheitswertes in Spalte 7 („StdAbw-Wert”). Im Falle von <strong>Rechteck- bzw. Dreiecks-verteilten Messgrößen</strong> erfolgt die Eintragung des dann vorliegenden Unsicherheitswertes als Halbbreite in Spalte 8. Letztere wird programmintern nach GUM-Regeln in eine Standardabweichung (Normalverteilung) umgerechnet und in die Spalte 10 („abs. Std.Uns.”) übertragen.</p>
+<p>Für Zählraten bzw. Impulsanzahlen kann man die <strong>Standardabweichung als Formel</strong> in Sp. 6 („StdAbw-Formel”) eingeben - ohne vorangestelltes Gleichheitszeichen. Für die als <strong>normal-verteilt angenommenen Messgrößen</strong> - in der Regel auch für Zählraten bzw. Impulsanzahlen möglich - erfolgt der Eintrag des Unsicherheitswertes in Spalte 7 („StdAbw-Wert”). Im Falle von <strong>Rechteck- bzw. Dreiecks-verteilten Messgrößen</strong> erfolgt die Eintragung des dann vorliegenden Unsicherheitswertes als Halbbreite in Spalte 8. Letztere wird programmintern nach GUM-Regeln – <span class="math notranslate nohighlight">\(u = h/\sqrt{3}\)</span> (Rechteck) bzw. <span class="math notranslate nohighlight">\(u = h/\sqrt{6}\)</span> (Dreieck), siehe <a class="reference internal" href="../../special_methods/special_distributions.html#special-distributions-and-their-properties"><span class="std std-ref">Spezielle Verteilungen und ihre Eigenschaften</span></a> – in eine Standardabweichung (Normalverteilung) umgerechnet und in die Spalte 10 („abs. Std.Uns.”) übertragen.</p>
 <p>Eine Zelle in der Spalte „StdAbw-Formel” ist grün markiert. Hier ist die <strong>Standardabweichungs-Formel der Bruttozählrate</strong> vorzugeben. Diese Formel wird später für die numerisch-iterative Berechnung von Erkennungs- und Nachweisgrenze benötigt. Sie wird als „<strong>Unsicherheits-Funktion der Bruttozählrate (und implizit der (verfahrensbezogenen) Nettozählrate)</strong>” betrachtet, „<strong>die es erlaubt, ihre Unsicherheit für jeden variierten (iterierten) Wert der Bruttozählrate abzuschätzen.</strong>” Für die Berechnung der kombinierten Unsicherheit der Ergebnisgröße hat sie jedoch keine Bedeutung.</p>
 <p><strong>Mögliche Formeln für Standardabweichung der Brutto-Zählrate Rb</strong> (nicht vollständig):</p>
 <p>sqrt(Rb/tm) zählende Messgeräte (Messzeit tm), einmalige Messung</p>
