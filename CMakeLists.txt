@@ -76,15 +76,28 @@ ExternalProject_Add(gtk3-fortran
     CMAKE_ARGS -DNO_BUILD_EXAMPLES=true -DCMAKE_INSTALL_PREFIX=${CMAKE_BINARY_DIR}/gtk_install -DCMAKE_Fortran_FLAGS_RELEASE=${GTK_CFLAGS} # Specify the installation directory
 )
 
+# Normalize Glade image paths before they enter the resource bundle
+# (see cmake/NormalizeGlade.cmake); the copy is found first via --sourcedir.
+add_custom_command(
+    OUTPUT ${CMAKE_BINARY_DIR}/gresource_src/UR2.glade
+    COMMAND ${CMAKE_COMMAND}
+        -DGLADE_IN=${CMAKE_CURRENT_SOURCE_DIR}/UR2.glade
+        -DGLADE_OUT=${CMAKE_BINARY_DIR}/gresource_src/UR2.glade
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/NormalizeGlade.cmake
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/UR2.glade
+)
+
 # Compile the resources
 add_custom_command(
     OUTPUT ${CMAKE_BINARY_DIR}/UncertRadio.gresources.c
     COMMAND glib-compile-resources
     ARGS --target=${CMAKE_BINARY_DIR}/UncertRadio.gresources.c
          --generate-source
+         --sourcedir=${CMAKE_BINARY_DIR}/gresource_src
          --sourcedir=${CMAKE_CURRENT_SOURCE_DIR}
          ${CMAKE_CURRENT_SOURCE_DIR}/UncertRadio.gresources.xml
-    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/UncertRadio.gresources.xml ${CMAKE_CURRENT_SOURCE_DIR}/UR2.glade
+    DEPENDS ${CMAKE_BINARY_DIR}/gresource_src/UR2.glade
+            ${CMAKE_CURRENT_SOURCE_DIR}/UncertRadio.gresources.xml
 )
 
 # set output dirs to build tree (keep source tree clean)
