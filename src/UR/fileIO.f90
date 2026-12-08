@@ -321,10 +321,12 @@ contains
         end if
 
         e = 0                              ! start of the text proper
-        if (n >= 3 .and. iachar(buf(1:1)) == 239 .and. iachar(buf(2:2)) == 187 .and. &
-            iachar(buf(3:3)) == 191) then
-            e = 3                          ! skip the BOM
-            if (present(enc_state)) enc_state = 1
+        if (n >= 3) then
+            if (iachar(buf(1:1)) == 239 .and. iachar(buf(2:2)) == 187 .and. &
+                iachar(buf(3:3)) == 191) then
+                e = 3                      ! skip the BOM
+                if (present(enc_state)) enc_state = 1
+            end if
         end if
 
         end_ptr(1) = c_null_ptr
@@ -346,7 +348,9 @@ contains
             if (iachar(buf(i:i)) == 10) then
                 nlines = nlines + 1
                 b = i - 1
-                if (b >= a .and. iachar(buf(b:b)) == 13) b = b - 1
+                if (b >= a) then
+                    if (iachar(buf(b:b)) == 13) b = b - 1
+                end if
                 allocate(character(len=max(b-a+1,0)) :: lines(nlines)%s)
                 if (b >= a) lines(nlines)%s = buf(a:b)
                 a = i + 1

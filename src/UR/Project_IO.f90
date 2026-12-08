@@ -662,7 +662,7 @@ contains
                 text = lines(i_l)%s
                 ios = 0
             end if
-            if(len_trim(text) > 0 .and. text(1:1) == '@') then
+            if(INDEX(text,'@') == 1) then
                 i_l = i_l - 1     ! leave the '@' line unconsumed for the scans below
                 ugr = .FALSE.
                 GOTO 50
@@ -786,7 +786,7 @@ contains
                     text = lines(i_l)%s
                     ios = 0
                 end if
-                if(len_trim(text) > 0 .and. text(1:1) == '@') then
+                if(INDEX(text,'@') == 1) then
                     i_l = i_l - 1     ! leave the '@' line unconsumed for the scan below
                     if(k == 1) cvgr = .FALSE.
                     GOTO 55
@@ -1114,7 +1114,7 @@ contains
                     text2 = lines(i_l)%s
                     ios = 0
                 end if
-                if(len_trim(text2) > 0 .and. text2(1:1) == '@') then
+                if(INDEX(text2,'@') == 1) then
                     project_loadw = .false.
                     loadingpro = .false.
                     goto 57
@@ -1147,7 +1147,7 @@ contains
                     end if
                     !  write(log_str,*) 'text=',trim(text)
                     !  call logger(66, log_str)
-                    if(len_trim(text) > 0 .and. text(1:1) == '@') then
+                    if(INDEX(text,'@') == 1) then
                         i_l = i_l - 1     ! leave the '@' line (with the line before it, see 1033)
                                           ! for the scans below, as the old double backspace did
                         if(k == 1) abgr = .FALSE.
@@ -1357,7 +1357,7 @@ contains
                     text = lines(i_l)%s
                     ios = 0
                 end if
-                if(len_trim(text) > 0 .and. text(1:1) == '@') then
+                if(INDEX(text,'@') == 1) then
                     i_l = i_l - 1     ! leave the '@' line for the Kalfit probe below
                     !!!!        if(k == 1) gsp1gr = .FALSE.
                     write(log_str,*) 'ProRead: goto 62: no numd value!'
