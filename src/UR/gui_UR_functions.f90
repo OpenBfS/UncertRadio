@@ -1824,9 +1824,15 @@ contains
             if(ipage /= ncp) then
                 NBpreviousPage = ncp
                 NBcurrentPage = int(ipage)
-                if(ipage == 3 .and. gtk_widget_is_sensitive(idpt('NBValUnc')) == 0_c_int) call NBlabelmodify()
-                if(ipage == 4 .and. gtk_widget_is_sensitive(idpt('NBBudget')) == 0_c_int) call NBlabelmodify()
-                if(ipage == 5 .and. gtk_widget_is_sensitive(idpt('NBResults')) == 0_c_int) call NBlabelmodify()
+                if(ipage == 3) then
+                    if(gtk_widget_is_sensitive(idpt('NBValUnc')) == 0_c_int) call NBlabelmodify()
+                end if
+                if(ipage == 4) then
+                    if(gtk_widget_is_sensitive(idpt('NBBudget')) == 0_c_int) call NBlabelmodify()
+                end if
+                if(ipage == 5) then
+                    if(gtk_widget_is_sensitive(idpt('NBResults')) == 0_c_int) call NBlabelmodify()
+                end if
             end if
             call ProcMainDiag(ncitem)
 

@@ -122,7 +122,7 @@ contains
         integer   ,allocatable   :: ivpos(:,:),ivlen(:,:),ivanz(:)
         integer                  :: ifehlps,idel,kx,nfd,kLL,kRR
         integer                  :: icp_used(nmumx+nabmx), i_1,i_2 ,i10,js,k1len
-        integer                  :: kk1,ivsort(50)
+        integer                  :: kk1, kprev, ivsort(50)
         integer                  :: nfd1,nfd2,nip,ipos(50),kstt
         real(rn)                 :: zahl
         type(charv),allocatable  :: neusym(:)   ! for new found symbols
@@ -462,15 +462,19 @@ contains
             nip = 50
             call IndexArr(oformel(n)%s,' ', nip, ipos)
 
+            kprev = 1
             do kk1 = 1, nip
                 if(kk1 > 50) exit
-                if(kk1 == 1 .and. nip == 1)  ostr = adjustL(oformel(n)%s(1:))
-                if(kk1 == 1 .and. nip > 1)   ostr = adjustL(oformel(n)%s(1:ipos(1)))
-                if(kk1 > 1 .and. kk1 < nip)  ostr = adjustL(oformel(n)%s(ipos(kk1-1):ipos(kk1)))
-                if(kk1 > 1 .and. kk1 == nip) ostr = adjustL(oformel(n)%s(ipos(kk1-1):))
-
-                if(kk1 == 1) kstt = 1
-                if(kk1 > 1)  kstt = ipos(kk1-1) + 1
+                if(kk1 == 1) then
+                    if(nip == 1) ostr = adjustL(oformel(n)%s(1:))
+                    if(nip >  1) ostr = adjustL(oformel(n)%s(1:ipos(1)))
+                    kstt = 1
+                else
+                    if(kk1 <  nip) ostr = adjustL(oformel(n)%s(ipos(kprev):ipos(kk1)))
+                    if(kk1 == nip) ostr = adjustL(oformel(n)%s(ipos(kprev):))
+                    kstt = ipos(kprev) + 1
+                end if
+                kprev = kk1
 
                 if(len_trim(ostr) == 0 ) cycle
                 varmux = trim(ostr)
@@ -1369,9 +1373,11 @@ contains
                 if(len_trim(symbole_CP(k)%s) == 0) cycle
                 mfd = 0
                 do i=1,ngrs
-                    if(k <= ngrs_CP .and. chupper_eq(symbole_CP(k)%s, symbole(i)%s)) then
-                        mfd = 1
-                        exit
+                    if(k <= ngrs_CP) then
+                        if(chupper_eq(symbole_CP(k)%s, symbole(i)%s)) then
+                            mfd = 1
+                            exit
+                        end if
                     end if
                 end do
                 if(mfd == 1) cycle

@@ -1996,7 +1996,7 @@ contains
 
         use ur_general_globals, only:   data_path, fname, FileTyp, &
                                         EditorFileName, fname_grout, &
-                                        serial_csvinput, filtname, dir_sep
+                                        serial_csvinput, dir_sep
 
         use CHF, only: ucase
         use translation_module, only: T => get_translation
@@ -2021,8 +2021,7 @@ contains
         integer                             :: resp
         logical                             :: saved_native
         type(c_ptr)                         :: recentmanager
-        integer                             :: i,i1,kloop,i0
-        character(len=6)                    :: cfext
+        integer                             :: i,i1,kloop
         character(len=16)                   :: conf_lbl
         !------------------------------------------------------------------------------------------
         isel = 0_c_int
@@ -3379,7 +3378,7 @@ contains
         !-
 
         type(c_ptr)                                   :: tbuf, ctext0
-        character(kind=c_char), dimension(:), pointer :: ftext0
+        character(kind=c_char), dimension(:), pointer :: ftext0 => NULL()
         type(gtktextiter), target                     :: s_iter, e_iter
         integer(kind=c_int)                           :: ihid
         integer                                       :: nchars_r,endgo
