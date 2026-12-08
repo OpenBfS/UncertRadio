@@ -154,13 +154,6 @@ module top
         end subroutine initvarstv8
 
 
-        module subroutine dread(kunit,text,ios)
-            integer   , intent(in)      :: kunit
-            character(:),allocatable,intent(out)    :: text
-            integer   ,intent(out)      :: ios
-        end subroutine dread
-
-
         module subroutine getcells(text, cell, cconv)
             character(len=*),intent(in)  :: text
             type(charv),allocatable      :: cell(:)

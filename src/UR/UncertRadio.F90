@@ -99,7 +99,7 @@ program UncertRadio
     !                               g_get_home_dir, g_get_user_config_dir, g_get_user_data_dir
 
     use Rout,               only: MessageShow, pending_events, WDNotebookSetCurrPage
-    use Usub3,              only: AutoReportWrite
+    use Results_IO,           only: AutoReportWrite
     use UR_interfaces,      only: ProcessLoadPro_new
     use CHF,                only: ucase, StrReplace, fltu, flfu
     use gtk_draw_hl,        only: gtkallocation

@@ -221,6 +221,7 @@ contains
         use translation_module, only: T => get_translation, set_language, get_language
         use UR_DecChain
         use DECH,               only: DCPrepareTable,DCReadGrid,DecCh
+        use file_io,            only: charv, read_text_file
 
 
         implicit none
@@ -258,7 +259,8 @@ contains
         real(rn)                   :: zfact, xxs1,xx,dummy,vvar,exx,aa,bb
         real(rn), save             :: kalpha1,kbeta1,coverf1,W1minusG1,alpha1,beta1,GDA1,entival(4),coverin1
         LOGICAL                    :: lpass,prout,SaveP_sv,dnew,test1,test2,selvar,pmle_ok
-        character(len=150)         :: text
+        type(charv), allocatable :: lines(:)
+        integer                    :: i_l
         character(len=25)          :: psym(4), enti(4), cfdatx
         real(rn),allocatable       :: rdummy(:),xdat(:)
         character(len=512)         :: log_str
@@ -2540,49 +2542,34 @@ contains
                     if(batf) then
                         call c_f_string(cp2, batf_file)
                         ! this part restricted to ioption=73; does not work for ioption=70
-                        close (113)
-                        open(113, file=trim(batf_file),status='old',iostat=ios,iomsg=text)
-                        i = 0
-                        do
-                            text = ''
-                            read(113,'(A)',iostat=ios) text
-                            if(ios /= 0) then
-                                exit
-                            end if
-                            i = i + 1
-                        end do
-                        if(ios /= 0 .and. ios /= -1) then
+                        call read_text_file(trim(batf_file), lines, ios)
+                        if(ios /= 0) then
                             ifehl = 1
-                            call ErrOpenFile(trim(batf_file),trim(text))
-                            write(log_str, '(*(g0))') 'LDN_2051: open(113):  ios=',ios
+                            call ErrOpenFile(trim(batf_file),'')
+                            write(log_str, '(*(g0))') 'LDN_2051: read(batf):  ios=',ios
                             call logger(66, log_str)
                             goto 1010
                         end if
+                        i = size(lines)
                     end if
                     if(bat_serial) then
                         call c_f_string(cp2, serial_csvinput)
                         call logger(66, 'serial_csvinput =' // trim(serial_csvinput))
 
-                        open(112, file=flfu(trim(serial_csvinput)), status='old', iostat=ios, iomsg=text)
-
+                        call read_text_file(flfu(trim(serial_csvinput)), lines, ios)
                         if(ios /= 0) then
                             ifehl = 1
-                            call ErrOpenFile(trim(serial_csvinput), trim(text))
+                            call ErrOpenFile(trim(serial_csvinput), '')
                             goto 1010
                         end if
                         i = 0
+                        i_l = 1                ! the first line is the header
                         do
-                            text = ''
-                            read(112,'(A)',iostat=ios) text
-                            if(ios /= 0) exit
-                            if(i == 0) then
-                                read(112,'(A)',iostat=ios) text
-                                if(ios /= 0) exit
-                            end if
-                            if(len_trim(text) == 0) cycle
+                            i_l = i_l + 1
+                            if(i_l > SIZE(lines)) exit
+                            if(len_trim(lines(i_l)%s) == 0) cycle
                             i = i + 1
                         end do
-                        close (112)
                     end if
                 end if
                 if(bat_serial) then

@@ -34,6 +34,7 @@ module CHF
     ! isNaN
     ! ListstoreTranslate
     ! TranslateUR
+    ! cp2u
 contains
 
 
@@ -582,6 +583,49 @@ contains
     !     if(index(cc,'Inf') > 0) isNaN = .true.
 
     ! end function isNaN
+
+    !---------------------------------------------------------------------------------------------!
+
+    function cp2u(local_str, error_code) result(utf8_str)
+
+        ! converts a CP1252 (Windows ANSI) string into UTF-8 using a fixed
+        ! charset, independent of the locale of the running system (unlike
+        ! FLTU, which converts from the local encoding of the moment).
+        ! On conversion failure the input is returned unchanged.
+
+        !     Copyright (C) 2026  G. Kanisch, F. Ober
+
+        use, intrinsic :: iso_c_binding, only: c_ptr, c_char, c_size_t, c_null_ptr, &
+                                               c_null_char, c_associated, c_f_pointer
+        use g,       only: g_convert
+        use gtk_sup, only: c_f_string
+
+        implicit none
+
+        character(len=*), intent(in) :: local_str
+        integer, intent(out), optional :: error_code
+
+        character(len=len_trim(local_str)+32) :: str
+        type(c_ptr)                           :: resp
+        character(:), allocatable             :: utf8_str
+
+        if (present(error_code)) error_code = 0
+        if (len_trim(local_str) == 0) then
+            utf8_str = ''
+            return
+        end if
+        resp = g_convert(trim(local_str)//c_null_char, int(len_trim(local_str), 8),  &
+                         'UTF-8'//c_null_char, 'CP1252'//c_null_char,                &
+                         c_null_ptr, c_null_ptr, c_null_ptr)
+        if (c_associated(resp)) then
+            call c_f_string(resp, str)
+            utf8_str = trim(str)
+        else
+            utf8_str = trim(local_str)
+            if (present(error_code)) error_code = 1 ! could not convert string
+        end if
+
+    end function cp2u
 
     !---------------------------------------------------------------------------------------------!
 

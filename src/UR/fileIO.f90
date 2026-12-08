@@ -18,12 +18,24 @@
 module file_io
 
     ! A collection of routines for file input/output
+
+    ! charv (the common string cell from UR_types) is re-exported here so that
+    ! users of this module need only one use statement for the lines arrays
+    use, intrinsic :: iso_c_binding, only: c_ptr, c_size_t, c_null_ptr
+    use UR_types, only: charv
+    use chf,      only: flfu
+
     implicit none
     !----------------------------------------------------------------------------------------------!
     private
     !----------------------------------------------------------------------------------------------!
     public ::  &
         write_text_file, &
+        read_text_file, &
+        write_csv_bom, &
+        open_csv_file, &
+        write_csv_raw, &
+        charv, &
         logger, &
         read_config, &
         close_file, &
@@ -238,6 +250,183 @@ contains
         if (tmp_close) call close_file(full_filename_final)
 
     end subroutine write_text_file
+
+    !---------------------------------------------------------------------------------------------!
+
+    subroutine read_text_file(fname, lines, ios, enc_state)
+
+        ! reads the complete text file fname once and returns its lines:
+        !   ios       : 0 on success, /= 0 if the file cannot be read or is
+        !               UTF-16 (which is not supported)
+        !   enc_state : 0 = UTF-8, 1 = UTF-8 with BOM, 2 = not UTF-8, read as
+        !               CP1252/ANSI, 3 = UTF-16 with BOM
+        ! Doctrine: everything internal in UR and every file written by UR is
+        ! UTF-8. Files coming from other programs (e.g. Excel or editors on
+        ! Windows) may be CP1252/ANSI or carry a BOM; this routine detects the
+        ! encoding and converts the text to UTF-8 if needed.
+        ! UTF-8 is validated by GLib (g_utf8_validate); pure ASCII is valid
+        ! UTF-8, so plain files pass either way. A CP1252 file is converted
+        ! line by line; a line that cannot be converted is kept unchanged.
+        ! Lines are split at LF bytes, and a CR directly before a LF is part
+        ! of the line terminator. Empty files yield zero lines.
+
+        use g,   only: g_utf8_validate
+        use CHF, only: cp2u
+
+        character(len=*), intent(in)                :: fname
+        type(charv),  allocatable, intent(out)  :: lines(:)
+        integer,                      intent(out)   :: ios
+        integer,                      intent(out), optional :: enc_state
+
+        character(len=:), allocatable :: buf
+        character(len=:), allocatable :: conv
+        type(c_ptr)                   :: end_ptr(1)
+        integer :: u, n, e, i, a, b, nlines, err
+        logical :: not_utf8
+
+        ios = 0
+        if (present(enc_state)) enc_state = 0
+        if (allocated(lines)) deallocate(lines)   ! explicit, for any compiler
+
+        inquire(file=fname, size=n)
+        if (n <= 0) then
+            allocate(lines(0))                   ! an empty file has no lines
+            return
+        end if
+
+        allocate(character(len=n) :: buf)
+        open(newunit=u, file=fname, status='old', access='stream', form='unformatted', iostat=e)
+        if (e /= 0) then
+            ios = e
+            allocate(lines(0))
+            return
+        end if
+        read(u, iostat=e) buf
+        close(u)
+        if (e /= 0) then
+            ios = e
+            allocate(lines(0))
+            return
+        end if
+
+        ! UTF-16 BOMs: FF FE (LE) or FE FF (BE) - refused with a clean error
+        if (n >= 2) then
+            if ((iachar(buf(1:1)) == 255 .and. iachar(buf(2:2)) == 254) .or. &
+                (iachar(buf(1:1)) == 254 .and. iachar(buf(2:2)) == 255)) then
+                if (present(enc_state)) enc_state = 3
+                ios = -1
+                allocate(lines(0))
+                return
+            end if
+        end if
+
+        e = 0                              ! start of the text proper
+        if (n >= 3 .and. iachar(buf(1:1)) == 239 .and. iachar(buf(2:2)) == 187 .and. &
+            iachar(buf(3:3)) == 191) then
+            e = 3                          ! skip the BOM
+            if (present(enc_state)) enc_state = 1
+        end if
+
+        end_ptr(1) = c_null_ptr
+        not_utf8 = g_utf8_validate(buf(e+1:), int(n-e, kind=c_size_t), end_ptr) /= 1
+        if (not_utf8 .and. present(enc_state)) enc_state = 2
+
+        ! count lines; a CR before a LF is part of the line terminator, so that
+        ! the result is the same on every compiler and platform
+        nlines = 0
+        do i = e+1, n
+            if (iachar(buf(i:i)) == 10) nlines = nlines + 1        ! LF
+        end do
+        if (iachar(buf(n:n)) /= 10) nlines = nlines + 1            ! last line without LF
+
+        allocate(lines(nlines))
+        a = e + 1
+        nlines = 0
+        do i = e+1, n
+            if (iachar(buf(i:i)) == 10) then
+                nlines = nlines + 1
+                b = i - 1
+                if (b >= a .and. iachar(buf(b:b)) == 13) b = b - 1
+                allocate(character(len=max(b-a+1,0)) :: lines(nlines)%s)
+                if (b >= a) lines(nlines)%s = buf(a:b)
+                a = i + 1
+            end if
+        end do
+        if (a <= n) then
+            nlines = nlines + 1
+            allocate(character(len=n-a+1) :: lines(nlines)%s)
+            lines(nlines)%s = buf(a:n)
+        end if
+
+        if (not_utf8) then
+            do i = 1, size(lines)
+                if (len_trim(lines(i)%s) > 0) then
+                    conv = cp2u(lines(i)%s, err)       ! err unused: on failure the
+                    lines(i)%s = conv                  ! line stays as it was read
+                end if
+            end do
+        end if
+
+    end subroutine read_text_file
+
+    !---------------------------------------------------------------------------------------------!
+
+    subroutine write_csv_bom(kunit)
+
+        ! writes the UTF-8 BOM at the very start of a CSV file, so that Excel
+        ! and similar Windows programs recognize the file as UTF-8; the file
+        ! content itself is plain UTF-8 as everywhere in UR
+
+        integer, intent(in) :: kunit
+
+        ! raw bytes >127 are intentional (a UTF-8 BOM); ACHAR is correct
+        ! although a strict -std=f2018 check warns about the range
+        write (kunit,'(a)',advance='no') achar(239) // achar(187) // achar(191)
+
+    end subroutine write_csv_bom
+
+    !---------------------------------------------------------------------
+    subroutine open_csv_file(kunit, filename, create, ios)
+
+        ! Opens a csv file for writing as a raw byte stream: the given text
+        ! is written unchanged (UTF-8 in, UTF-8 out) without any encoding
+        ! converter. Note that gfortran's convert='UTF-8' processor appends
+        ! a byte order mark at the END of the file on close, which this
+        ! stream access avoids. A new file (create=.true.) is replaced and
+        ! starts with a UTF-8 BOM, so that Excel recognises the encoding.
+
+        implicit none
+
+        integer,            intent(in)  :: kunit
+        character(len=*),   intent(in)  :: filename
+        logical,            intent(in)  :: create
+        integer,            intent(out) :: ios
+
+        if (create) then
+            open(kunit, file=flfu(filename), access='stream', form='unformatted', &
+                 status='replace', action='write', iostat=ios)
+            if (ios /= 0) return
+            ! UTF-8 BOM as raw bytes (write_csv_bom is for formatted units)
+            write (kunit, iostat=ios) achar(239) // achar(187) // achar(191)
+        else
+            open(kunit, file=flfu(filename), access='stream', form='unformatted', &
+                 status='old', position='append', action='write', iostat=ios)
+        end if
+    end subroutine open_csv_file
+
+    !---------------------------------------------------------------------
+    integer function write_csv_raw(kunit, text) result(ios)
+
+        ! Writes one text line (plus LF) to a csv file opened by
+        ! open_csv_file, as raw bytes without conversion.
+
+        implicit none
+
+        integer,            intent(in) :: kunit
+        character(len=*),   intent(in) :: text
+
+        write (kunit, iostat=ios) trim(text) // new_line('A')
+    end function write_csv_raw
 
 
     subroutine open_file(filename, unit)

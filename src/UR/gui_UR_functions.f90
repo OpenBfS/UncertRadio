@@ -788,13 +788,18 @@ contains
 
     subroutine ProjectSave_cb(widget, gdata) bind(c)     ! result(ret)
 
-        ! this routine receives the request for saving a project file and forwards it
-        ! to the routie Save.
+        ! this routine handles the request for saving a project file:
+        ! it determines save vs. save-as, asks for a file name if needed
+        ! and calls ProSave (the former standalone routine Save).
 
         use, intrinsic :: iso_c_binding,   only: c_null_char,c_ptr,c_int
 
         use UR_gtk_globals,     only: clobj, dialog_on
-        use ur_general_globals, only: saveas, FileTyp
+        use ur_general_globals, only: saveas, FileTyp, fname, SaveP
+        use UR_Gleich_globals,  only: ifehl
+        use Project_IO,         only: ProSave
+        use Rout,               only: FOpen, UpdateProName
+        use CHF,                only: ucase
         use top,                only: FindItemP
 
         implicit none
@@ -825,7 +830,18 @@ contains
 
         FileTyp = 'P'
 
-        call Save(mode, title)
+        if (LEN_TRIM(fname) == 0 .or. mode == 1) then
+            ! ask for a file name (write mode, new names allowed):
+            call FOpen(ifehl, .true., title)
+            if (ifehl /= 0) return
+            ! a missing extension gets appended (ProSave recognises .csv)
+            if (INDEX(ucase(fname), '.TXP') == 0 .and. &
+                INDEX(ucase(fname), '.CSV') == 0) fname = trim(fname) // '.txp'
+        end if
+
+        call ProSave()
+        SaveP = .false.
+        if (mode == 1) call UpdateProName(fname)
 
     end subroutine ProjectSave_cb
 

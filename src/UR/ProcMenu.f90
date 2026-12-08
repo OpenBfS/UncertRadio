@@ -24,10 +24,10 @@ recursive subroutine ProcMenu(ncitem)
 
     !     Copyright (C) 2014-2024  Günter Kanisch
 
-    use UR_types
+    use UR_types,            only: rn
     use UR_params,           only: EPS1MIN
     use PMD,                 only: procmaindiag
-    use, intrinsic :: iso_c_binding
+    use, intrinsic :: iso_c_binding, only: c_int, c_loc, c_associated
 
     use gtk,                 only: GTK_BUTTONS_YES_NO, GTK_RESPONSE_YES, GTK_BUTTONS_OK, &
                                    GTK_MESSAGE_WARNING, GTK_MESSAGE_INFO, &
@@ -48,7 +48,10 @@ recursive subroutine ProcMenu(ncitem)
                                    zoomf, replot_on, nbook2, zoomf_prev
     use UR_Linft,            only: FitDecay, export_case, klincall, ifit, dmodif, SumEval_fit, export_r
     use UR_Gspk1Fit,         only: Gamspk1_Fit, gmodif
-    use ur_general_globals
+    use ur_general_globals,  only: EditorFileName, EditorFileUcheck, FileTyp, fname, frmtres, &
+                                   gross_negative, Gum_restricted, kModelOld, kModelType,      &
+                                   MCsim_on, project_loadw, results_path, Savep,               &
+                                   simul_ProSetup
     use UR_Gleich_globals,   only: loadingpro, kEGr, refresh_type, Symbole, knetto, kbrutto, kEGr, &
                                    knumEGr, ifehl, syntax_check, symlist_modified, linmod1_on, &
                                    knumold, ngrs, refresh_but, kEGr_old, apply_units, ncov, &
@@ -69,7 +72,7 @@ recursive subroutine ProcMenu(ncitem)
                                    est1LQ_bci, est1UQ_bci, rxLQ, rxUQ, rx1LQbci, rx1UQbci
     use PLsubs,              only: Replot
     use UR_interfaces,       only: DisplayHelp, ProcessLoadPro_new
-    use PSave,               only: ProSave
+    use Project_IO,          only: ProSave
 
     use RdSubs,              only: rmcformF
     use common_sub1,         only: cc, drawing, width_da, height_da
@@ -688,7 +691,7 @@ integer function notebook_last_free()
     ! introduced 29.1.2024
     ! find the right-most Notebook tab which is accessible
 
-    use, intrinsic :: iso_c_binding
+    use, intrinsic :: iso_c_binding, only: c_int
     use gtk,          only: gtk_widget_get_sensitive
     use top,          only: idpt
 

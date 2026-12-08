@@ -67,9 +67,9 @@ module ur_general_globals
 
     logical                  :: wpunix                 ! True if the work path is unix-like, thus running on a unix system
     logical                  :: autoreport
-    character(1)             :: sListSeparator         ! e.g.:     ;
+    character(1)             :: sListSeparator = ';'   ! default; from cfg or pre-settings
     character(1)             :: dir_sep                ! 16.04.2023   '\' on windows and '/' on unix machines
-    character(1)             :: sDecimalPoint          ! e.g.: . or ,
+    character(1)             :: sDecimalPoint = '.'    ! default; from cfg or pre-settings
 
     character(:),allocatable :: fnameMCB              ! filename for Batch_MC
     logical                  :: proStartNew
@@ -94,7 +94,7 @@ module ur_general_globals
     character(:),allocatable :: cModelType(:)
     character(:),allocatable :: UR_git_hash, UR_version_tag
 
-    character(2)             :: Excel_langg             !
+    character(2)             :: Excel_langg = ''        ! set only by LC= argument
     character(1)             :: Excel_sListSeparator    !
     character(1)             :: Excel_sDecimalPoint     !
     character(:),allocatable :: error_text
@@ -124,7 +124,7 @@ module ur_general_globals
 
     ! use in subroutine Setsimul_rout:
     logical                  :: simul_ProSetup, done_simul_ProSetup
-    character(150)           :: fileToSimulate
+    character(256)           :: fileToSimulate
     logical                  :: open_project_parts,modSymb,copyEQ,FDecM,GspkDt,covTB
     logical                  :: FcalDT,MDDT,setDP
 
@@ -1305,4 +1305,3 @@ module UR_DecChain
 end module UR_DecChain
 
 !#######################################################################
-

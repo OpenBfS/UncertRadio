@@ -42,7 +42,7 @@ subroutine batest()
     use ur_params,          only: BATEST_OUT, BATEST_REF_FILE
 
     use file_io,            only: logger, write_text_file
-    use usub3,              only: saveresults
+    use Results_IO,         only: SaveResults
     use chf,                only: flfu
 
     use translation_module, only: T => get_translation
@@ -381,7 +381,7 @@ subroutine test_Batch_no_gui()
     use ur_params,          only: BATEST_OUT, BATEST_REF_FILE
 
     use file_io,            only: logger, write_text_file
-    use usub3,              only: saveresults
+    use Results_IO,         only: SaveResults
     use chf,                only: flfu
 
     implicit none

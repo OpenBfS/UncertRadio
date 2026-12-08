@@ -1378,7 +1378,7 @@ contains
 
         use UR_Gleich_globals,    only: URunits,nbasis,UU,nu_other,unit_other,Unit_basis
 
-        use Top,          only: DRead,GetCells,CharModA1,CharModA2
+        use Top,          only: GetCells,CharModA1,CharModA2
         use CHF,          only: ucase, flfu
         use file_io,      only: logger
         use ur_general_globals, only: data_path

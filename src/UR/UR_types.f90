@@ -19,4 +19,10 @@ module UR_types
     use, intrinsic :: iso_fortran_env, only: rn => real64
     implicit none
 
+    !   see: https://fortranwiki.org/fortran/files/character_handling_in_Fortran.html,
+    !        section 10. Character arrays
+    type :: charv                   ! ca. May 2020
+        character(:), allocatable  :: s
+    end type charv
+
 end module UR_types

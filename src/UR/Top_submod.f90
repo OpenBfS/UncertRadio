@@ -1095,55 +1095,11 @@ contains
 
     end subroutine InitVarsTV8
 
-    !#######################################################################
-
-    module subroutine DRead(kunit,text,ios)
-
-        ! reads one record as text string from a text file connected to unit
-        ! kunit.
-        ! used e.g. by ProRead.
-
-        !     Copyright (C) 2020-2024  Günter Kanisch
-
-        implicit none
-
-        integer   , intent(in)               :: kunit
-        character(:),allocatable,intent(out) :: text
-        integer   ,intent(out)               :: ios
-
-        integer              :: lent,iwh
-        character(len=100)   :: messg
-
-        iwh = 0
-        lent = 1200
-
-        do
-            if(allocated(text)) deallocate(text)
-            allocate(character(len=lent) :: text)
-
-            READ(kunit,'(a)',iostat=ios,iomsg=messg) text       !    ,iomsg=messg) text
-            ! if(ios /= 0) write(66,*) 'DREAD: ios=',int(ios,2),' iwh=',int(iwh,2),' i/o messg=',messg
-            !write(0,*) 'DREAD: text=',trim(text)
-            ! write(0,*) 'DREAD: unit=',kunit,' ios=',ios    ! ,' messg=',trim(messg)
-            !  write(66,*) 'Dread: iwh=0',' lent=',lent,' ios=',ios,'  text=',trim(text)
-            if(ios /= 0 .and. ios /= -1) then    ! eof
-                lent = lent * 2
-                backspace kunit
-                iwh = iwh + 1
-                ! write(66,*) 'Dread: iwh=',int(iwh,2),' lent=',lent,' ios=',ios,'  text=',trim(text)
-                ! if(iwh < 4) goto 10
-                if(iwh >= 4) exit
-            else
-                exit
-            end if
-        end do
-    end subroutine DRead
-
     !##############################################################################
 
     module subroutine GetCells(text, cell, cconv)              !  enloc,slen,sdim,cconv)
 
-        ! if one got by DRead one text record from a CSV file, this routine defines
+        ! for one text record read via file_io, this routine defines
         ! the text parts between two list separator charaters as a "cell". So,
         ! this routine returns for one record a character array named cell. If the
         ! parameter cconv is set to 'u', the array elements of cell are returned

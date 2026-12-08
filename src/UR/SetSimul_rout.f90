@@ -81,7 +81,7 @@ subroutine copyEquats()
     use UR_gtk_globals,  only: item_setintern
     use Rout,              only: WDPutTextviewString, pending_events
     use ur_general_globals,      only: copyEQ, open_project_parts
-    use Pread,             only: ProRead
+    use Project_IO,         only: ProRead
     use RG,                only: modify_Formeltext
     implicit none
 
@@ -122,13 +122,13 @@ subroutine modifSymbols()
     use UR_Gspk1Fit,       only: Gamspk1_Fit
     use ur_general_globals,      only: modSymb, open_project_parts
     use CHF,               only: ucase
-    use Top,               only: CharModA1,DRead,IntModA1,LogModA1,RealModA1,idpt,InitVarsTV8
+    use Top,               only: CharModA1,IntModA1,LogModA1,RealModA1,idpt,InitVarsTV8
+    use file_io,             only: charv
     use Rout,              only: WDPutTextviewString,pending_events,WTreeViewPutStrArray, &
                                  WTreeViewPutStrCell,WTreeViewGetStrCell,WDSetComboboxAct, &
                                  WDListstoreFill_1,WTreeViewGetStrArray
 
-    use Pread,             only: ProRead
-    use UR_gtk_window,     only: charv
+    use Project_IO,         only: ProRead
 
     use file_io, only: logger   ! 16.10.2026: raw write(66) -> logger
     implicit none
@@ -192,7 +192,6 @@ subroutine modifSymbols()
     IF(Gamspk1_Fit .or. FitDecay) call WDSetComboboxAct('comboboxNetRate', 0)
     IF(Gamspk1_Fit .or. FitDecay) call WDSetComboboxAct('comboboxGrossRate', 0)
 
-    close (25)
     write(0,*) 'FitDecay=',FitDecay
     write(0,*) 'End modifSymbols:'
     write(log_str, *) 'End modifSymbols:'
@@ -214,7 +213,8 @@ subroutine setDataTV2
                                  SymboleX,symtypX,SDformelX,MesswertX,StdUncX, &
                                  SDwertX,HBreiteX,IARX,IVTLX, IVTL,Messwert,SDformel, &
                                  SDwert,StdUnc,HBreite,symtyp
-    use Top,               only: CharModA1,DRead,IntModA1,LogModA1,RealModA1
+    use Top,               only: CharModA1,IntModA1,LogModA1,RealModA1
+    use file_io,           only: charv, read_text_file
     use UR_gtk_globals,    only: item_setintern
     use Rout,              only: pending_events,WTreeViewPutStrCell,WTreeViewPutDoubleCell, &
                                  WTreeViewPutComboCell,WDListstoreFill_1
@@ -228,6 +228,8 @@ subroutine setDataTV2
 
     integer                   :: i1,ios,i,jv,k,mm1,kfd,ngrs_new
     character(:),allocatable  :: text
+    type(charv), allocatable  :: lines(:)
+    integer                   :: i_l
     character(len=60)         :: csymbol
 
     write(0,*) 'Start setDataTV2:'
@@ -241,26 +243,23 @@ subroutine setDataTV2
     allocate(MesswertX(ngrs),StdUncX(ngrs),SDwertX(ngrs),HBreiteX(ngrs))
     allocate(IARX(ngrs),IVTLX(ngrs))
 
-    close (25)
-    open(25, file=fileToSimulate,status='old')
+    call read_text_file(fileToSimulate, lines, ios)
 
-    do
-        call DRead(25,text,ios)
-        i1 = INDEX(text,'@Unc-Grid')
-        if(i1 > 0) EXIT
+    ! find the '@Unc-Grid' marker line; i_l stays its index:
+    do i_l = 1, SIZE(lines)
+        IF (INDEX(lines(i_l)%s, '@Unc-Grid') > 0) EXIT
     end do
 
     ngrs_new = ngrs
     ! ugr = .TRUE.
     do k=1,ngrs + 10
-        call DRead(25,text,ios)
-        IF(text(1:1) == '@') THEN
-            BACKSPACE 25
-            BACKSPACE 25
+        IF (i_l >= SIZE(lines)) EXIT
+        i_l = i_l + 1
+        IF (lines(i_l)%s(1:1) == '@') THEN
             ! ugr = .FALSE.
             GOTO 50
         END IF
-
+        text = lines(i_l)%s
         i1 = INDEX(text,'#')
         !! write(66,*) 'Textzeile=',trim(text)
         if(k > ngrs) then
@@ -429,12 +428,12 @@ subroutine setFdecayModel()
     use ur_general_globals,      only: open_project_parts, FDecM
     use gtk,               only: gtk_widget_set_sensitive
     use CHF,               only: ucase
-    use Top,               only: CharModA1,DRead,IntModA1,LogModA1,idpt
+    use Top,               only: CharModA1,IntModA1,LogModA1,idpt
     use UR_gtk_globals,  only: item_setintern
     use Rout,              only: WDPutTextviewString,pending_events,WDSetComboboxAct,WDSetCheckButton, &
                                  WDPutSelRadio,WDPutEntryString
     use LSTfillT,          only: WDListstoreFill_table
-    use Pread,             only: ProRead
+    use Project_IO,         only: ProRead
     use file_io,           only: logger
 
     implicit none
@@ -451,7 +450,6 @@ subroutine setFdecayModel()
 
 100 continue
 
-    close (25)
 
 
     item_setintern = .true.
@@ -501,7 +499,6 @@ subroutine setFdecayModel()
     item_setintern = .false.
     FDecM = .false.
 
-    close (25)
     write(0,*) 'End setFdecayModel:'
 
 end subroutine setFdecayModel
@@ -523,14 +520,14 @@ subroutine setGspk1Data()
     use ur_general_globals,      only: open_project_parts,GspkDT
     use gtk,               only: gtk_widget_set_sensitive
     use CHF,               only: ucase
-    use Top,               only: CharModA1,DRead,IntModA1,LogModA1,idpt,InitVarsTV6
+    use Top,               only: CharModA1,IntModA1,LogModA1,idpt,InitVarsTV6
     use UR_gtk_globals,  only: item_setintern
     use Rout,              only: WDSetComboboxAct,WDSetCheckButton,WTreeViewPutCheckArray, &
                                  WDPutSelRadio,WDPutEntryString,WDPutEntryDouble, &
                                  WTreeViewPutDoubleArray,pending_events,WDListstoreFill_1
     use LSTfillT,          only: WDListstoreFill_table
     use LDN,               only: ConvertGamD
-    use Pread,             only: ProRead
+    use Project_IO,         only: ProRead
     use PMD,               only: GamPeakVals
     use file_io,           only: logger
 
@@ -550,7 +547,6 @@ subroutine setGspk1Data()
 
 62  CONTINUE
 
-    close (25)
     numd = numd * 5
 !--------------------------------------------------
     item_setintern = .true.
@@ -651,10 +647,10 @@ subroutine setCovTable()
     use ur_general_globals, only: open_project_parts,covTB
     use CHF,                only: ucase
     use LSTfillT,           only: WDListstoreFill_table
-    use Top,                only: Dread,InitVarsTV3
+    use Top,                only: InitVarsTV3
     use Rout,               only: pending_events,WTreeViewPutComboArray,WTreeViewPutDoubleArray, &
                                   WTreeViewPutStrArray
-    use Pread,              only: ProRead
+    use Project_IO,         only: ProRead
     use PMD,                only: GamSymList,GamPeakvals
 
     use file_io, only: logger   ! 16.10.2026: raw write(66) -> logger
@@ -732,11 +728,11 @@ subroutine setKalfitData()
     use ur_general_globals,      only: open_project_parts,FcalDT
     use CHF,               only: ucase
     use LSTfillT,          only: WDListstoreFill_table
-    use Top,               only: Dread,idpt
+    use Top,               only: idpt
     use Rout,              only: pending_events,WDPutEntryString,WDSetComboboxAct, &
                                  WDSetCheckButton,WTreeViewPutDoubleArray
     use KLF,               only: xkalfit
-    use Pread,             only: ProRead
+    use Project_IO,         only: ProRead
 
 
     use file_io, only: logger   ! 16.10.2026: raw write(66) -> logger
@@ -754,7 +750,6 @@ subroutine setKalfitData()
     goto 60
 
 60  continue
-    close (25)
 
     !write(0,'(a,3i3,a,3i3)') 'knetto=',knetto,' kbrutto=',kbrutto
     !write(0,*) 'nkalpts=',int(nkalpts,2)
@@ -797,11 +792,11 @@ subroutine setMeanData()
     use gtk,               only: gtk_widget_set_sensitive
     use ur_general_globals,      only: open_project_parts, MDDT
 
-    use Top,               only: CharModA1,DRead,IntModA1,LogModA1,idpt,InitVarsTV8
+    use Top,               only: CharModA1,IntModA1,LogModA1,idpt,InitVarsTV8
     use Rout,              only: WDPutTextviewString,pending_events,WTreeViewPutStrArray, &
                                  WTreeViewPutStrCell,WTreeViewGetStrCell,WDSetComboboxAct, &
                                  WDListstoreFill_1
-    use Pread,             only: ProRead
+    use Project_IO,         only: ProRead
 
 
     use file_io, only: logger   ! 16.10.2026: raw write(66) -> logger
@@ -822,7 +817,6 @@ subroutine setMeanData()
     goto 60
 
 60  continue
-    close (25)
 
     if(nvarsMD > 0) then
         call WDListstoreFill_1('liststore_MDvars', nvarsMD, meanID)
@@ -921,7 +915,7 @@ end subroutine setDistPars
 ! use UR_VARIABLES,      only: fileToSimulate
 !
 ! use CHF,               only: ucase
-! use Top,               only: CharModA1,DRead,IntModA1,LogModA1,RealModA1,idpt,InitVarsTV8
+! use Top,               only: CharModA1,IntModA1,LogModA1,RealModA1,idpt,InitVarsTV8
 ! use Rout,              only: WDPutTextviewString,pending_events,WTreeViewPutStrArray, &
 !                              WTreeViewPutStrCell,WTreeViewGetStrCell,WDSetComboboxAct, &
 !                              WDListstoreFill_1

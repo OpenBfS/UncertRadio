@@ -22,13 +22,11 @@ module UR_gtk_window
 
     use, intrinsic :: iso_c_binding, only: c_ptr, c_double, c_int, c_char
 
+    use UR_types, only: charv
+
     implicit none
 
-    !   see: https://fortranwiki.org/fortran/files/character_handling_in_Fortran.html,
-    !        section 10. Character arrays
-    type :: charv                   ! ca. May 2020
-        character(:), allocatable  :: s
-    end type charv
+    public :: charv   ! re-export for the many 'use UR_gtk_window, only: charv'
 
     type Wclobj
         type(charv), allocatable  :: name(:)

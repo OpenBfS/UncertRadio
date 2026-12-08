@@ -35,7 +35,7 @@ subroutine batch_proc()
     use urdate,            only: get_formated_date_time
     use rout,              only: messageshow
     use mcc,               only: run_mcstart
-    use usub3,             only: saveresults
+    use Results_IO,         only: SaveResults
     use ur_interfaces,     only: processloadpro_new
     use ur_params,         only: ZERO
     use top,               only: finditems

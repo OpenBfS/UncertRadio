@@ -33,7 +33,7 @@ recursive subroutine ProcessLoadPro_new(iwahl, kEGRneu)
     use gtk,                 only: gtk_widget_set_sensitive,gtk_widget_show,gtk_widget_hide, &
                                    gtk_widget_set_visible, gtk_widget_get_sensitive, &
                                    GTK_MESSAGE_WARNING,GTK_BUTTONS_OK,gtk_widget_show_all
-    use UR_types
+    use, intrinsic :: iso_c_binding, only: c_int
     use top,                 only: FindItemS,idpt,FieldUpdate,WrStatusbar
     use UR_gtk_globals,      only: clobj,consoleout_gtk,NBsoftSwitch,item_setintern
     USE Rout,                only: Fopen,WDNotebookSetCurrPage,pending_events, &
@@ -46,18 +46,18 @@ recursive subroutine ProcessLoadPro_new(iwahl, kEGRneu)
                                    batest_on,autoreport,bat_serial,batf,batest_user,simul_ProSetup, &
                                    done_simul_ProSetup
 
-    USE UR_Gleich_globals,   only: loadingPro,kEgr,ifehl,symlist_modified,kbrutto,knetto, &
+    use UR_Gleich_globals,   only: loadingPro,kEgr,ifehl,symlist_modified,kbrutto,knetto, &
                                    refresh_but,kEGr_old,nvarsMD
-    USE UR_perror
-    USE UR_Linft,            only: ifit,FitDecay,SumEval_fit,FitCalCurve
+    use UR_perror,           only: ifehlp
+    use UR_Linft,            only: ifit,FitDecay,SumEval_fit,FitCalCurve
     use UR_Gspk1Fit,         only: Gamspk1_fit
-    use UR_loadsel
-    use gtk_sup
+    use UR_loadsel,          only: NBcurrentPage, NBpreviousPage
     use URinit,              only: UncW_Init
-    use Pread,               only: ProRead
+    use Project_IO,          only: ProRead
     use translation_module,  only: T => get_translation
 
-    use file_io, only: logger   ! 16.10.2026: raw write(66) -> logger
+    use file_io,             only: logger
+
     implicit none
     character(len=4096) :: log_str
 
