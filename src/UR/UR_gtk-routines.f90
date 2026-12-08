@@ -1990,6 +1990,10 @@ contains
 
         use gtk_hl, only:   hl_gtk_file_chooser_show, false, true
 
+        ! temporary local module (see src/gtk-hl-native.f90): remove the use
+        ! and the file once it is merged upstream into gtk-fortran
+        use gtk_hl_native, only: hl_gtk_save_file_dialog, hl_gtk_open_file_dialog
+
         use ur_general_globals, only:   data_path, fname, FileTyp, &
                                         EditorFileName, fname_grout, &
                                         serial_csvinput, filtname, dir_sep
@@ -2015,6 +2019,7 @@ contains
         character(len=256)                  :: str1,xhinweis,xfname,filnam1
         character(len=355)                  :: fnamex
         integer                             :: resp
+        logical                             :: saved_native
         type(c_ptr)                         :: recentmanager
         integer                             :: i,i1,kloop,i0
         character(len=6)                    :: cfext
@@ -2063,50 +2068,36 @@ contains
             end if
 
             if(.not.createf) then
-                isel = hl_gtk_file_chooser_show(files=filenames, &
-                                                create = ccreate, &
-                                                allow_uri = False, &
-                                                show_hidden = True, &      ! False,  &
-                                                confirm_overwrite=True, &
-                                                title = ctitle, &
-                                                filter = filtergtk, &
-                                                filter_name=filternames, &
-                                                initial_dir = cinidir, &
-                                                wsize=(/760_c_int, 500_c_int/), &
-                                                confirm_label = conf_lbl)
-
-                if(isel == 0_c_int .or. ubound(filternames, dim=1) < 1) goto 100
-                i0 = index(ucase(filenames(1)),'.TXP')
-                i1 = index(filtname,' ')
-                if(i1 > 3) then
-                    cfext = '.' // adjustL(filtname(1:i1-1))
-                    if(trim(ucase(cfext)) /= '.TXP' .and. i0 == 0) then
-                        if(index(ucase(filenames(1)),ucase(trim(cfext))) == 0) then
-                            filenames(1) = trim(filenames(1)) // trim(cfext)
-                        end if
-                    end if
-                    if(trim(ucase(cfext)) == '.TXP' .and. i0 == 0) then
-                        if(index(ucase(filenames(1)),ucase(trim(cfext))) == 0) then
-                            filenames(1) = trim(filenames(1)) // trim(cfext)
-                        end if
-                    end if
-
+                ! native platform open dialog (GtkFileChooserNative)
+                saved_native = hl_gtk_open_file_dialog(filenames(1),         &
+                        title        = trim(hinweis) // c_null_char,         &
+                        initial_dir  = trim(data_path) // c_null_char,       &
+                        filter       = filtergtk(1:nfilt),                   &
+                        filter_name  = filternames(1:nfilt),                 &
+                        accept_label = trim(T("Open")) // c_null_char)
+                if (.not. saved_native) then
+                    okay = .false.
+                    return
                 end if
-
+                isel = 1_c_int
             else
-                isel = hl_gtk_file_chooser_show(files=filenames, &
-                                                create = ccreate, &
-                                                allow_uri = False, &
-                                                show_hidden = False, &
-                                                confirm_overwrite=True, &
-                                                title = ctitle, &
-                                                filter = filtergtk, &
-                                                filter_name=filternames, &
-                                                current = 1_c_int,  &          ! 23.6.2023
-                                                initial_file=trim(xfname)//c_null_char,  &
-                                                wsize=(/760_c_int, 500_c_int/), &
-                                                confirm_label = conf_lbl)
-                if(isel == 0_C_INT) goto 100
+                ! native platform save dialog (GtkFileChooserNative): the
+                ! chosen filter decides the file extension, a name without
+                ! one gets it appended automatically; overwrite confirmation
+                ! comes from the platform
+                saved_native = hl_gtk_save_file_dialog(filenames(1),         &
+                        title        = trim(hinweis) // c_null_char,         &
+                        initial_dir  = trim(data_path) // c_null_char,       &
+                        current_name = trim(xfname) // c_null_char,          &
+                        filter       = (/ '*.txp', '*.csv' /),               &
+                        filter_name  = (/ filternames(1), filternames(2) /), &
+                        accept_label = trim(T("Save")) // c_null_char,       &
+                        cancel_label = trim(T("Cancel")) // c_null_char)
+                if (.not. saved_native) then
+                    okay = .false.
+                    return
+                end if
+                isel = 1_c_int
             end if
 
         elseif(FileTyp == 'F') then

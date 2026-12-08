@@ -173,6 +173,7 @@ target_sources(UncertRadio PRIVATE
     src/UR/URGladesys.f90
     src/UR/UR_Randoms.f90
     src/UR/UR_Winmod.f90
+    src/gtk-hl-native.f90
     src/UR/UR_gtk-routines.f90
     src/UR/UR_interfaces.f90
     src/UR/UR_globals.f90
