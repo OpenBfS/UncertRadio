@@ -3551,4 +3551,223 @@ contains
 
     !#######################################################################
 
+    subroutine SetColors()
+
+        ! sets the colors for various widgets, dependent on the contrast mode
+        ! chosen in UR2cfg.dat. Several entry fields are set markable and whether
+        ! the can grab focus or not.
+
+        use UR_gtk_globals,       only: clobj, nclobj, provider
+        use gtk,                  only: GTK_STATE_FLAG_NORMAL,gtk_widget_set_focus_on_click, &
+                                        gtk_widget_set_sensitive,gtk_entry_set_has_frame, &
+                                        gtk_entry_grab_focus_without_selecting, &
+                                        gtk_widget_is_sensitive, &
+                                        gtk_widget_get_state_flags,gtk_label_set_attributes, &
+                                        gtk_css_provider_load_from_data, &
+                                        gtk_widget_override_cursor, &
+                                        gtk_text_view_reset_cursor_blink, &
+                                        gtk_text_view_set_cursor_visible
+
+        use top,                  only: idpt
+        use file_io,              only: logger
+        use color_theme
+        use, intrinsic :: iso_c_binding, only: c_ptr, c_int, c_size_t, c_null_char, &
+     &                   c_null_ptr, c_loc, c_associated
+        implicit none
+
+        integer             :: i
+        character(len=7)    :: colorname
+        character(len=:),allocatable  :: custom_css_style
+        integer(c_int)      :: res
+        type(c_ptr),target  :: cerror
+        character(len=128)  :: log_str
+
+        cerror = c_null_ptr
+
+        ! Problem with css: I have not been very successful in applying :not() selectors
+        ! for excluding more than one entry from coloring. The only successful way was to
+        ! use chaining of several elements to be exluded: see the "long line" starting
+        ! with ' entry:not(#TRMCpm):not(#TRMCpmu):not......
+        ! The reason for excluding these nine entries is that otherwise they cannot be
+        ! re-colored with red foreground color in MCCalc, if they were initiated by css.
+        !
+        ! Beforing apply this, the MC-related 9 entries must get values called "TRMC*" in the
+        ! fields "Widget-name" (gemeinsam) in the Glade file!
+        ! It seems that for gtk_css the field "Widget-name" is treated as id in css!
+        ! 20.9.2024 GK
+
+        if(get_theme_name() == 'contrast') then
+            custom_css_style = &
+                    ' .button, filechooser entry { color: white; background: #5A5A5A; } ' // &
+                    ' .textview, textview text { color: white; background-color: black; } ' // &
+                    ' entry:not(#TRMCpm):not(#TRMCpmu):not(#TRMCval):not(#TRMCvalu):not(#TRMCvalru):not(#TRMClq):not(#TRMCuq):not(#TRMCdt):not(#TRMCdl) { color: white; background: #00002F; } ' // &
+                    ' .treeview.view header button { color: white; background-color: #4A4A4A; } ' // &
+                    ' input, entry, textview { caret-color: white; border-style: solid} ' // &
+                    ' box.linked > button.combo > box > button, cellview { color: white;  background-color: #1d1d1d } '
+        else
+            custom_css_style = &
+                    '.button, filechooser entry { color: black; background: #ECECE9; } ' // &
+                    '.button:disabled { color: #F1F1BE; } '  // &
+                    ' entry:not(#TRMCpm):not(#TRMCpmu):not(#TRMCval):not(#TRMCvalu):not(#TRMCvalru):not(#TRMClq):not(#TRMCuq):not(#TRMCdt):not(#TRMCdl) { color: black; background: #FFFFDF; } ' // &
+                    ' .textview text { color: black; background-color: white; } ' // &
+                    ' .treeview.view header button { color: black; background-color: white; } ' // &
+                    ' input, entry, textview { caret-color: black; border-style: solid} ' // &
+                    ' box.linked > button.combo > box > button, cellview { color: black;  background-color: white } '
+        end if
+
+        res = gtk_css_provider_load_from_data(provider, &
+                                              custom_css_style // c_null_char, &
+                                              -1_c_size_t, &
+                                              c_loc(cerror))
+
+        write(log_str, '(A,I0)') "load css from data: res= ", res
+        call logger(66, log_str)
+
+        if(c_associated(cerror)) then
+            call EvalGerror('Load css from data:  errormessage=', cerror)
+        end if
+
+        do i=1, nclobj
+
+            if(clobj%name(i)%s == 'GtkTextView' .or. clobj%idd(i)%s == 'window1') then
+                call gtk_widget_set_focus_on_click(clobj%id_ptr(i), 1_c_int)
+                call gtk_widget_set_sensitive(idpt(clobj%idd(i)%s), 1_c_int)
+            end if
+
+            if(clobj%name(i)%s == 'GtkMenu' ) then
+                ! Do not include GtkMenuItem here!
+                res = gtk_widget_is_sensitive(clobj%id_ptr(i))
+                call WDPutLabelColorB(clobj%idd(i)%s,GTK_STATE_FLAG_NORMAL, get_color_string('frame_bg'))
+                call WDPutLabelColorF(clobj%idd(i)%s,GTK_STATE_FLAG_NORMAL, get_color_string('label_fg'))
+                cycle
+            else if (clobj%name(i)%s == 'GtkMenuBar') then
+                call WDPutLabelColorB(clobj%idd(i)%s,GTK_STATE_FLAG_NORMAL, get_color_string('label_bg'))
+                call WDPutLabelColorF(clobj%idd(i)%s,GTK_STATE_FLAG_NORMAL, get_color_string('label_fg'))
+                cycle
+            else if(clobj%name(i)%s == 'GtkToolbar') then
+                if (get_theme_name() /= 'contrast') then
+                    call WDPutLabelColorB(clobj%idd(i)%s,GTK_STATE_FLAG_NORMAL, "#F6F5F0")
+                    call WDPutLabelColorF(clobj%idd(i)%s,GTK_STATE_FLAG_NORMAL, "#000000")
+                    call WDPutLabelColorB('grid42',GTK_STATE_FLAG_NORMAL, "#F6F5F0")
+                else
+                    call WDPutLabelColorB(clobj%idd(i)%s,GTK_STATE_FLAG_NORMAL, "#9D9D9D")
+                    call WDPutLabelColorF(clobj%idd(i)%s,GTK_STATE_FLAG_NORMAL, "#FFFFFF")
+                    call WDPutLabelColorB('grid42',GTK_STATE_FLAG_NORMAL, "#9D9D9D")
+                end if
+                cycle
+            else if(clobj%name(i)%s == 'GtkNotebook') then
+                call WDPutLabelColorF(clobj%idd(i)%s,GTK_STATE_FLAG_NORMAL, get_color_string('GtkNotebook_fg'))
+                call WDPutLabelColorB(clobj%idd(i)%s,GTK_STATE_FLAG_NORMAL, get_color_string('GtkNotebook_bg'))
+                cycle
+            else if(clobj%name(i)%s == 'GtkRadioButton') then
+                call WDPutLabelColorF(clobj%idd(i)%s,GTK_STATE_FLAG_NORMAL, get_color_string('label_fg'))
+                cycle
+            else if(clobj%name(i)%s == 'GtkTreeView') then
+                call WDPutLabelColorF(clobj%idd(i)%s,GTK_STATE_FLAG_NORMAL, get_color_string('label_fg'))
+                cycle
+            else if(clobj%name(i)%s == 'GtkScrolledWindow') then
+                cycle
+            else if(clobj%name(i)%s == 'GtkFileChooserButton') then
+                cycle
+            end if
+
+            if( clobj%name(i)%s == 'GtkFrame') then
+                call WDPutLabelColorB(clobj%idd(i)%s,GTK_STATE_FLAG_NORMAL, &
+                                      get_color_string('frame_bg'))
+                call WDPutLabelColorF(clobj%idd(i)%s,GTK_STATE_FLAG_NORMAL, &
+                                      get_color_string('frame_fg'))
+            end if
+
+            if( clobj%name(i)%s == 'GtkLabel'  .or.    &
+                clobj%name(i)%s == 'GtkCheckButton' .or.  &
+                clobj%name(i)%s == 'GtkStatusbar' ) then
+
+                call WDPutLabelColorF(clobj%idd(i)%s, GTK_STATE_FLAG_NORMAL, &
+                                      get_color_string('label_fg'))  !  "#e5a50a")
+            end if
+
+            if(clobj%name(i)%s == 'GtkEntry') then
+                call gtk_entry_set_has_frame(clobj%id_ptr(i), 0_c_int)
+                ! exception:  24.7.2023, 3.8.2023
+                if(clobj%idd(i)%s == 'entrySeparation') call gtk_entry_set_has_frame(clobj%id_ptr(i), 1_c_int)
+                if(clobj%idd(i)%s == 'entryDecaycolVal') call gtk_entry_set_has_frame(clobj%id_ptr(i), 1_c_int)
+                if(clobj%idd(i)%s == 'entryFormula') call gtk_entry_set_has_frame(clobj%id_ptr(i), 1_c_int)
+                if(clobj%idd(i)%s == 'entry_b2LFactor') call gtk_entry_set_has_frame(clobj%id_ptr(i), 1_c_int)
+                if(clobj%idd(i)%s == 'DistribEntry1') call gtk_entry_set_has_frame(clobj%id_ptr(i), 1_c_int)
+                if(clobj%idd(i)%s == 'DistribEntry2') call gtk_entry_set_has_frame(clobj%id_ptr(i), 1_c_int)
+                if(clobj%idd(i)%s == 'DistribEntry3') call gtk_entry_set_has_frame(clobj%id_ptr(i), 1_c_int)
+                if(clobj%idd(i)%s == 'DistribEntry4') call gtk_entry_set_has_frame(clobj%id_ptr(i), 1_c_int)
+
+
+                if (index(clobj%idd(i)%s, 'TRentryMCanz') /= 0) then
+                    if(clobj%idd(i)%s(1:7) == 'TRentry' .and.  index(clobj%idd(i)%s, 'TRentryMCanz') == 0) then
+                        ! The Entrys on the TAB "Results" must be made insensitive (i.e. manual editing is forbidden),
+                        ! apart from few Entrys required for manual input of MC repetions and MC runs.
+                        ! 20.9.2024 GK
+                        call gtk_widget_set_sensitive(idpt(clobj%idd(i)%s), 0_c_int)
+                    end if
+                end if
+
+                if(index(clobj%idd(i)%s, 'TRentryMC') /= 0) then
+                    if(clobj%idd(i)%s(1:9) == 'TRentryMC' .and.  index(clobj%idd(i)%s, 'TRentryMCanz') == 0) then
+                        ! 20.9.2024 GK
+                        ! the MC related output fields are colored here, which allows also for the contrast mode displaying
+                        call WDPutLabelColorF(clobj%idd(i)%s,GTK_STATE_FLAG_NORMAL, get_color_string('entry_fg'))
+                        call WDPutLabelColorB(clobj%idd(i)%s,GTK_STATE_FLAG_NORMAL, get_color_string('entry_bg'))
+                    end if
+                end if
+            end if
+
+        end do
+        colorname = get_color_string('frame_bg')
+        call WDPutLabelColorB('box1',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('box2',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('box3',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('box4',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('box5',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('grid5',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('grid7',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('grid34',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('grid35',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('box8',GTK_STATE_FLAG_NORMAL, colorname)
+
+        call WDPutLabelColorB('box7',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('box9',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('box13',GTK_STATE_FLAG_NORMAL, colorname)
+
+        call WDPutLabelColorB('dialog-vbox17',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('dialog-vbox21',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('dialog-vbox6',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('dialog-vbox9',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('dialog-vbox13',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('dialog-vbox1',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('dialog-vbox4',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('dialog-vbox2',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('dialog-vbox5',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('dialog-vbox11',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('dialog-vbox15',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('dialog-vbox2',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('box6',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('box27',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('box12',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('box45',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('box23',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('box26',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('box14',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('boxELI',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('boxDistrib',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('boxBatEval',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('BTBox1',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('boxSerEval',GTK_STATE_FLAG_NORMAL, colorname)
+
+        call WDPutLabelColorB('grid26',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('box14',GTK_STATE_FLAG_NORMAL, colorname)
+
+        call WDPutLabelColorB('dialog-vbox2',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('box23',GTK_STATE_FLAG_NORMAL, colorname)
+        call WDPutLabelColorB('dialog-vbox4',GTK_STATE_FLAG_NORMAL, colorname)
+
+
+    end subroutine SetColors
+
 end module Rout
