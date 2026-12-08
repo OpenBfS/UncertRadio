@@ -128,11 +128,11 @@ contains
       do i = 1, size(filter)
         gfilter = gtk_file_filter_new()
         call gtk_file_filter_add_pattern(gfilter, &
-             & filter(i)//c_null_char)
+             & trim(filter(i))//c_null_char)
         if (present(filter_name)) then
           if (i <= size(filter_name)) then
             call gtk_file_filter_set_name(gfilter, &
-                 & filter_name(i)//c_null_char)
+                 & trim(filter_name(i))//c_null_char)
           end if
         end if
         call gtk_file_chooser_add_filter(native, gfilter)
@@ -222,11 +222,11 @@ contains
       do i = 1, size(filter)
         gfilter = gtk_file_filter_new()
         call gtk_file_filter_add_pattern(gfilter, &
-             & filter(i)//c_null_char)
+             & trim(filter(i))//c_null_char)
         if (present(filter_name)) then
           if (i <= size(filter_name)) then
             call gtk_file_filter_set_name(gfilter, &
-                 & filter_name(i)//c_null_char)
+                 & trim(filter_name(i))//c_null_char)
           end if
         end if
         call gtk_file_chooser_add_filter(native, gfilter)
