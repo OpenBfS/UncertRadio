@@ -1989,7 +1989,7 @@ contains
         use gtk,                     only: gtk_window_set_title,gtk_buttons_ok, &
                                            gtk_widget_set_sensitive,GTK_MESSAGE_ERROR
         USE ur_general_globals,      only: fname,Gum_restricted,sListSeparator, &
-                                           gross_negative,kModelType, data_path, runauto
+                                           gross_negative,kModelType
         use UR_gtk_globals,          only: item_setintern
         USE UR_Gleich_globals
         USE UR_DLIM
@@ -2061,20 +2061,8 @@ contains
         ! the whole file is read in one go; text_files detects and corrects the
         ! encoding (doctrine: CSV files are UTF-8 in UR; files saved by other
         ! programs (e.g. Excel on Windows) may be CP1252 or carry a BOM)
-        if(index(fname,':') == 0) then
-            call read_text_file(trim(data_path) // trim(fname_tmp), lines, ios, enc_state)
-        else
-            call read_text_file(trim(fname_tmp), lines, ios, enc_state)
-        end if
+        call read_text_file(trim(fname_tmp), lines, ios, enc_state)
         i_l = 0
-
-        if(ios == 2 .and. runauto) then
-            do i=1,1
-                call read_text_file(trim(data_path) // trim(fname_tmp), lines, ios, enc_state)
-                i_l = 0
-                if(ios == 0) exit
-            end do
-        end if
 
         if(ios /= 0) then
             str1 = T('File cannot be opened') // ": " // trim(fname)

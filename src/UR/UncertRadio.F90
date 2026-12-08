@@ -445,7 +445,9 @@ program UncertRadio
             end if
 
             do i = 3, ncomargs
-                if (cgetarg(i)%s(1:2) == 'LC') then
+                ! nested if: .and. would not short-circuit the substring
+                if (len(cgetarg(i)%s) >= 2) then
+                  if (cgetarg(i)%s(1:2) == 'LC') then
                     if (len(cgetarg(i)%s) == 7) then
                         Excel_langg = cgetarg(i)%s(4:5)
 
@@ -457,6 +459,7 @@ program UncertRadio
                                         " is incomplete!")
                         call quit_uncertradio(3)
                     end if
+                  end if
                 end if
             end do
 

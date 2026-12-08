@@ -289,8 +289,13 @@ contains
         if (allocated(lines)) deallocate(lines)   ! explicit, for any compiler
 
         inquire(file=fname, size=n)
-        if (n <= 0) then
-            allocate(lines(0))                   ! an empty file has no lines
+        if (n < 0) then
+            ios = 1                                  ! the file does not exist
+            allocate(lines(0))
+            return
+        end if
+        if (n == 0) then
+            allocate(lines(0))                       ! an empty file has no lines
             return
         end if
 

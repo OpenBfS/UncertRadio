@@ -189,7 +189,9 @@ contains
             fname = fname_getarg
             i1 = index(ucase(fname),'.csv')
             if (i1 > 0) then
-                if (index(fname,':') == 0) then
+                ! a bare file name (no path separators) is placed in the
+                ! results path; a name given with a path is used as it is
+                if (index(fname,'/') == 0 .and. index(fname,'\') == 0) then
                     fname_auto_sep = results_path // trim(fname(1:i1-1)) // '_res.csv'
                 else
                     fname_auto_sep = trim(fname(1:i1-1)) // '_res.csv'
