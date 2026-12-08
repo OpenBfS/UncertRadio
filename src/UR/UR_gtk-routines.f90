@@ -2022,6 +2022,7 @@ contains
         logical                             :: saved_native
         type(c_ptr)                         :: recentmanager
         integer                             :: i,i1,kloop
+        integer                             :: ib,i2
         character(len=16)                   :: conf_lbl
         !------------------------------------------------------------------------------------------
         isel = 0_c_int
@@ -2156,9 +2157,17 @@ contains
             filnam1 = ucase(filenames(1))
             i1 = index(filnam1, '.TXP')
             if(i1 == 0 .and. ccreate == TRUE .and. FileTyp == 'P') then
-                ! add the project file ext
-                i1 = len_trim(filnam1) - 1
-                filenames(1) = trim(filenames(1)) // '.txp'
+                ! add the project file ext, but only if the file name has
+                ! no extension at all - the save dialog may legitimately
+                ! return 'name.csv' from the csv filter
+                ib = index(filnam1(1:len_trim(filnam1)), '/', back = .true.)
+                i2 = index(filnam1(1:len_trim(filnam1)), '\', back = .true.)
+                ib = max(ib, i2)
+                if(index(filnam1(ib+1:len_trim(filnam1)), '.', &
+                    back = .true.) == 0) then
+                    i1 = len_trim(filnam1) - 1
+                    filenames(1) = trim(filenames(1)) // '.txp'
+                end if
             end if
             if(i1 == 0) i1 = index(filnam1, '.CSV')
             if(i1 == 0) i1 = index(filnam1, '.TXT')
