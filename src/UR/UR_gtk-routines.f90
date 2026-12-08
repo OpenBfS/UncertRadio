@@ -2090,6 +2090,7 @@ contains
                         current_name = trim(xfname) // c_null_char,          &
                         filter       = (/ '*.txp', '*.csv' /),               &
                         filter_name  = (/ filternames(1), filternames(2) /), &
+                        filter_ext   = (/ '.txp', '.csv' /),                 &
                         accept_label = trim(T("Save")) // c_null_char,       &
                         cancel_label = trim(T("Cancel")) // c_null_char)
                 if (.not. saved_native) then
