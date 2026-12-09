@@ -70,9 +70,12 @@ include(ExternalProject)
 set(GTK_CFLAGS "-pthread -O2 -std=f2018")
 # Define the external project
 ExternalProject_Add(gtk3-fortran
-    GIT_REPOSITORY https://github.com/vmagnin/gtk-fortran
+    # TEMPORARY: fork branch = upstream gtk3 + native dialog module and
+    # chooser FILTER_EXT (pending upstream PR). Once merged upstream, revert
+    # this commit together with the removal of src/gtk-hl-native.f90.
+    GIT_REPOSITORY https://github.com/florianober/gtk-fortran
     BUILD_BYPRODUCTS ${CMAKE_BINARY_DIR}/gtk_install/lib/libgtk-3-fortran.a
-    GIT_TAG gtk3 # checkout fixed gtk3 branch
+    GIT_TAG 5708fd522add24cf01ea57f0f160596c521b3b90 # fork hl-native-file-dialog
     CMAKE_ARGS -DNO_BUILD_EXAMPLES=true -DCMAKE_INSTALL_PREFIX=${CMAKE_BINARY_DIR}/gtk_install -DCMAKE_Fortran_FLAGS_RELEASE=${GTK_CFLAGS} # Specify the installation directory
 )
 
@@ -170,7 +173,6 @@ target_sources(UncertRadio PRIVATE
     src/UR/URGladesys.f90
     src/UR/UR_Randoms.f90
     src/UR/UR_Winmod.f90
-    src/gtk-hl-native.f90
     src/UR/UR_gtk-routines.f90
     src/UR/UR_interfaces.f90
     src/UR/UR_globals.f90
