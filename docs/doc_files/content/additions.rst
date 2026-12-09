@@ -8,10 +8,10 @@ File Selection Dialog
     :align: center
 
 Note: If this dialog is used in the mode "\ **save as**\ ", *the desired
-file extension of the file name must explicitly be given or edited in
-the name field (at the top of the dialog).* Only the pure filename has
-to be inserted into this field, the desired path name is selected in the
-dialog elements below.
+file extension of the file name must explicitly be appended by hand in 
+the name field which has opened at the top of the dialog.* The desired path 
+name is selected in the dialog elements below; the file extension, the same 
+as given above, must also explicitly be selected in the lower right of the dialog.
 
 Clicking on "**Recently used**" shows a list of recently used files.
 The filenames are hold by the **RecentManager** of GTK; the latter works

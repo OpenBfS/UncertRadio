@@ -6,9 +6,22 @@ usage of UncertRadio. For a regularly repeated Sr-89/Sr-90 analysis,
 e.g., with linear unfolding and a fixed scheme, one will probably be
 able to establish a basic version of that UncertRadio project file where
 some parts in it will (nearly) not change. Another part will change,
-however, from measurement to measurement. The latter data may e.g. be
-written directly into that file using a small Visual Basic program (MS
-Excel).
+however, from measurement to measurement. 
+
+The latter data may e.g. be written directly into that file using a 
+small Visual Basic program (MS Excel). This may done by first copying 
+the basic version of the project file to a working project file, also 
+with extension .txp, e.g. to "Test2.txp". Only when passing special 
+keywords (those with preceding @, see below), those data from the actual 
+measurement are written into that working file. After closing the working 
+file one can call UR e.g. directly from a Visual Basic program such that 
+UR is initially loading just this edited project file, by some command 
+like "start uncertradio.exe Test2.txp". Such as call can also be done like:
+
+.. code-block:: bash
+
+   Uncertradio.exe Test2.txp
+
 
 In addition to the existing version of a project file as .txp text file
 the structure of which is described below, a CSV file version was
@@ -18,21 +31,6 @@ this help topic.
 Project file as text file in .TXP format
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This may done by first copying the basic version of the project file to
-a working project file, also with extension .txp, e.g. to "Test2.txp".
-Only when passing special keywords (those with preceding @, see below),
-those data from the actual measurement are written into that working
-file. After closing the working file one can call UR e.g. directly from
-a Visual Basic program such that UR is initially loading just this
-edited project file, by some command like "start uncertradio.exe
-Test2.txp". Such as call can also be done like:
-
-
-.. code-block:: bash
-
-   Uncertradio.exe Test2.txp
-
-
 The table following below shows the simple structure of a project file
 (extension TXP).
 
@@ -40,7 +38,17 @@ The table following below shows the simple structure of a project file
 
     Numbers always with . as decimal point (no comma!)!
 
-.. image:: /images/project_structure.png
+.. image:: /images/project_structure1.png
+
+   
+
+.. image:: /images/project_structure2.png
+   
+
+.. image:: /images/project_structure3.png
+   
+
+.. image:: /images/project_structure4.png
     :align: center
 
 

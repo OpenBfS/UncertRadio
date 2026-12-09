@@ -30,12 +30,12 @@ containing numerically calculated partial derivatives
 the covariance matrix :math:`\mathbf{U}_{\mathbf{y}}` can be calculated
 (this does not change the value of **y**)\ **:**
 
-.. math:: \mathbf{U}_{\mathbf{y}}\mathbf{=}\left( \mathbf{A}^{\mathbf{T}}\mathbf{U}_{\mathbf{x}}^{\mathbf{- 1}}\left( \mathbf{x} \right)\mathbf{\ A} \right)^{- 1}\mathbf{+}\mathbf{Q\ }\mathbf{U}_{\mathbf{p}}\mathbf{\ }\mathbf{Q}^{\mathbf{T}}
+.. math:: \mathbf{U}_{\mathbf{y}}\mathbf{=}\left( \mathbf{A}^{\mathbf{T}}\mathbf{U}_{\mathbf{x}}^{\mathbf{- 1}}\left( \mathbf{x} \right)\mathbf{\ A} \right)^{- 1}\mathbf{+\ }\mathbf{Q\ }\mathbf{U}_{\mathbf{p}}\mathbf{\ }\mathbf{Q}^{\mathbf{T}}
 
 
 For every combination
 :math:`y_{i}\left( p_{k} \pm \mathrm{\Delta}p_{k} \right)` (with
-:math:`\mathrm{\Delta}p_{k} = 1 \bullet \ 10^{- 6}p_{k}`) of numerical
+:math:`\mathrm{\Delta}p_{k} = 1 ·\ 10^{- 6}p_{k}`) of numerical
 approximations of the partial derivatives
 
 .. math:: Q_{ik} = \frac{\partial y_{i}}{\partial p_{k}} \approx \frac{y_{i}\left( p_{k} + \mathrm{\Delta}p_{k} \right) - y_{i}\left( p_{k} \right)}{\mathrm{\Delta}p_{k}}
@@ -51,22 +51,22 @@ in Eq. (11) can be expressed as follows:
 
 Herein are: :math:`\mathbf{C}_{\mathbf{A}}` : matrix of partial
 derivatives of *y*\ :sub:`i` with respect to the elements of the matrix
-**A**, **D\ p** : matrix of partial derivatives of the elements of **A**
-with respect to parameters **p**; **U\ A** : covariance matrix of the
+**A**, :math:`\mathbf{D}_{\mathbf{p}}` : matrix of partial derivatives of the elements of **A**
+with respect to parameters **p**; :math:`\mathbf{U}_{\mathbf{A}}` : covariance matrix of the
 elements of **A**, which are functions of **p**. The chain rule for
-partial derivatives takes the form **C\ p**\ = **C\ A\ ·D\ p**, with the
+partial derivatives takes the form :math:`\mathbf{C}_{\mathbf{p}} = \mathbf{C}_{\mathbf{A}} \ · \mathbf{D}_{\mathbf{p}}`, with the
 property
 
 .. math:: \mathbf{C}_{\mathbf{p}}^{\mathbf{T}}\mathbf{=}{\mathbf{D}_{\mathbf{p}}^{\mathbf{T}}\mathbf{C}}_{\mathbf{A}}^{\mathbf{T}}
 
-Especially the expression
-.. math:: \mathbf{C}_{\mathbf{A}}\mathbf{\ }\mathbf{U}_{\mathbf{A}}\mathbf{\ }\mathbf{C}_{\mathbf{A}}^{\mathbf{T}}
+Especially the expression 
+:math:`\mathbf{C}_{\mathbf{A}}\mathbf{\ }\mathbf{U}_{\mathbf{A}}\mathbf{\ }\mathbf{C}_{\mathbf{A}}^{\mathbf{T}}`
 is required within the WTLS fitting procedure; it is derived in a
 subroutine which is used by both fitting methods, WLS and WTLS,
-respectively. The matrix **U\ A** is calculated as indicated in the
+respectively. The matrix :math:`\mathbf{U}_{\mathbf{A}}` is calculated as indicated in the
 preceding sub-chapter.
 
-   **Note on the covariance matrix U\ A:**
+   **Note on the covariance matrix** :math:`\mathbf{U}_{\mathbf{A}}`:
 
    For linear unfolding with the WTLS procedure a test had been
    implemented with the previous version, which by using the Cholesky

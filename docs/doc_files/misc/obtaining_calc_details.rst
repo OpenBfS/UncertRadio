@@ -129,7 +129,7 @@ obtained from the spreading within the runs also are not very reliable.
 
 As the resulting MC distributions in most cases are normal
 distributions, uncertainties of characteristic values can be roughly
-estimated as follows (see e.g. Barlow, 1999):
+estimated as follows (see e.g. Barlow, 1999; Kendall & Stuart I, 1977: Eq. 10.29):
 
 .. list-table::
    :widths: 27 23 50
