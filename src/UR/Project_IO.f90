@@ -2031,6 +2031,9 @@ contains
         type(charv), allocatable :: lines(:)
         integer                :: i_l          ! lines(1:i_l) are read, start at 0
         integer                :: i_s, i_find, i_c, iopt
+        integer                :: ncell_last, nA, nB, nios      ! 12.2026 right-anchored Kalfit line
+        character(:),allocatable :: ctit
+        logical                :: cfirst
         logical                :: ugr,cvgr,fit,abgr,gsp1gr,gkalf
 
         character(len=1)       :: ctr
@@ -3091,20 +3094,61 @@ contains
                 call GetCells(text,cell,'n')
                 read(cell(1+1)%s,*) nkalpts
                 read(cell(1+2)%s,*) kal_polgrad
-                read(cell(1+3)%s,'(a)') CCtitle
-                call InitVarsTV7(nkalpts)
 
-                kk = 1
-                if(len_trim(cell(1+4)%s) > 0) then
-                    read(cell(1+4)%s,*) kk
+                ! CCtitle may itself contain the list separator (e.g. 'Brutto-
+                ! zaehlraten (y; in 1/s), ... (x; in g/L)'). Those extra cells
+                ! shift all columns behind the title ('Bad integer' crash).
+                ! Read right-anchored instead: kUseUfit and Kal_fixp1 are the
+                ! last two non-blank cells (if both hold integers), CCtitle is
+                ! rebuilt from the cells in between, joined by the separator.
+                i = len_trim(text)
+                ncell_last = 0
+                do k = 1, i
+                    if (text(k:k) == ctr) ncell_last = ncell_last + 1
+                end do
+                if (i > 0) then
+                    if (text(i:i) /= ctr) ncell_last = ncell_last + 1
+                    ncell_last = min(ncell_last, 60)          ! size of cell(:)
                 end if
+                nA = 0                       ! last non-blank cell (Kal_fixp1?)
+                nB = 0                       ! second last one (kUseUfit?)
+                do k = ncell_last, 4, -1
+                    if (len_trim(cell(k)%s) > 0) then
+                        if (nA == 0) then
+                            nA = k
+                        else
+                            nB = k
+                            exit
+                        end if
+                    end if
+                end do
+                kk = 1
+                Kal_fixp1 = 0
+                nios = 1
+                if (nB >= 4) then
+                    read(cell(nB)%s,*,iostat=ios2) kk
+                    if (ios2 == 0) read(cell(nA)%s,*,iostat=nios) Kal_fixp1
+                end if
+                if (nios /= 0) then              ! former record layout (no
+                    kk = 1                       ! kUseUfit/Kal_fixp1 columns)
+                    Kal_fixp1 = 0
+                    nB = nA + 1                  ! title runs up to cell nA
+                end if
+                ctit = ' '
+                cfirst = .true.
+                do k = 4, nB - 1
+                    if (cfirst) then
+                        ctit = cell(k)%s
+                        cfirst = .false.
+                    else
+                        ctit = ctit // ctr // cell(k)%s
+                    end if
+                end do
+                CCtitle = ctit
+                write(log_str,*) '  cctitle rebuilt=', trim(CCtitle)
+                call logger(55, log_str)
                 use_UfitKal = .true.
                 if(kk == 0) use_UfitKal = .false.
-
-                Kal_fixp1 = 0                        !
-                if(len_trim(cell(1+5)%s) > 0) then   !   17.3.2026 GK
-                  read(cell(1+5)%s,*) Kal_fixp1
-                end if
                 call InitVarsTV7(nkalpts)            ! 17.3.2026 GK
 
                 do k=1,nkalpts
