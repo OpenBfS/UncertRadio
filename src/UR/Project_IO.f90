@@ -2938,11 +2938,17 @@ contains
                 if(INDEX(ucase(cell(1)%s),'UNITRADIO') > 0) then
                     UnitR_effi_old = 0
                     UnitR_pgamm_old = 0
-                    kkL = len_trim(cell(1+i)%s)
+                    kkL = len_trim(cell(2)%s)
                     if(kkL == 13 .or. kkL == 14) then
-                        read(cell(1+i)%s,*) UnitRadio(1),UnitR_effi_old,UnitRadio(2),UnitR_pgamm_old,UnitRadio(3:5)
+                        read(cell(2)%s,*) UnitRadio(1),UnitR_effi_old,UnitRadio(2),UnitR_pgamm_old,UnitRadio(3:5)
                     elseif(kkL == 9 .or. kkL == 10) then
-                        read(cell(1+i)%s,*) UnitRadio(1:5)
+                        read(cell(2)%s,*) UnitRadio(1:5)
+                    else
+                        ! current csv writer shape: one value per cell, cell(2..6)
+                        do k=1,5
+                            read(cell(1+k)%s,*,iostat=ios) unitRadio(k)
+                            if(ios /= 0) unitRadio(k) = 1
+                        end do
                     end if
                 end if
 
@@ -2972,13 +2978,14 @@ contains
                 end if
 
                 if(i_l >= size(lines)) exit g1_search   ! former ios /= 0
-                i_l = i_l + 1
-                text = lines(i_l)%s
+                text = lines(i_l+1)%s
                 call GetCells(text,cell,'u')
                 if(INDEX(ucase(cell(1)%s),'WMEXTSD') > 0) then
+                    i_l = i_l + 1
                     read(cell(2)%s,*) WMextSD
                     WMextSD = 0         ! since 27.7.2022   shall no longer be used
                 end if
+                ! no 'WMEXTSD' line: current writers omit it, the data loop below re-reads
             else
                 CYCLE
             end if
