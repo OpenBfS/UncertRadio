@@ -1280,6 +1280,9 @@ contains
                 UnitR_pgamm_old = 0
                 if(kkL == 13 .or. kkL == 14) then
                     read(text(i22+10:),*) UnitRadio(1),UnitR_effi_old,UnitRadio(2),UnitR_pgamm_old,UnitRadio(3:5)
+                    WRITE(log_str,*) 'Gamspk1-Grid: legacy UnitRadio form, %-flags effi/pgamm_old:', &
+                        UnitR_effi_old, UnitR_pgamm_old, '- value /100 where flag = 1!'
+                    call logger(55, log_str)
                 else
                     read(text(i22+10:),*) (UnitRadio(i),i=1,5)
                 end if
@@ -2941,6 +2944,9 @@ contains
                     kkL = len_trim(cell(2)%s)
                     if(kkL == 13 .or. kkL == 14) then
                         read(cell(2)%s,*) UnitRadio(1),UnitR_effi_old,UnitRadio(2),UnitR_pgamm_old,UnitRadio(3:5)
+                        WRITE(log_str,*) 'Gamspk1 csv: legacy UnitRadio form, %-flags effi/pgamm_old:', &
+                            UnitR_effi_old, UnitR_pgamm_old, '- value /100 where flag = 1!'
+                        call logger(55, log_str)
                     elseif(kkL == 9 .or. kkL == 10) then
                         read(cell(2)%s,*) UnitRadio(1:5)
                     else
