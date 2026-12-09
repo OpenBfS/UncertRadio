@@ -147,8 +147,8 @@ msgid "in csv files"
 msgstr "in CSV-Dateien"
 
 #: ../../doc_files/first_steps/config.rst:40
-msgid "(possible values: \";\", \":\")"
-msgstr "(mögliche Werte: \";\", \":\")"
+msgid "(possible values: \";\", \",\")"
+msgstr "(mögliche Werte: \";\", \",\")"
 
 #: ../../doc_files/first_steps/config.rst:42
 msgid "Language=DE"
