@@ -27,14 +27,8 @@
 !*\
 ! gtk_hl_native
 module gtk_hl_native
-  ! This module provides high-level wrappers around GtkFileChooserNative,
-  ! the native platform file dialogs available since GTK 3.20. The dialog
-  ! is delegated to the operating system: on Windows the Win32 dialog is
-  ! shown, on other platforms the portal or a regular GTK dialog is used.
-  ! The overwrite confirmation is handled by the platform.  Neither the
-  ! platform dialogs nor the GTK fallback append the extension of the
-  ! active filter to a typed name; the save dialog can do this itself
-  ! via its optional FILTER_EXT argument.
+  ! High-level wrappers around GtkFileChooserNative, the native platform
+  ! file dialogs (GTK >= 3.20).
   !
   ! ### Routine List
   !
@@ -42,7 +36,7 @@ module gtk_hl_native
   ! * hl_gtk_open_file_dialog; Native "open file" dialog.
 
   use, intrinsic :: iso_c_binding, only: c_ptr, c_char, c_int, c_null_ptr, &
-       & c_null_char, c_associated, c_intptr_t
+       & c_null_char, c_associated
   use gtk_sup,    only: c_f_string
   use gtk,        only: gtk_file_chooser_native_new, gtk_native_dialog_run, &
        & gtk_native_dialog_destroy, gtk_file_chooser_get_file, &
@@ -56,57 +50,47 @@ module gtk_hl_native
 
   implicit none
 
-  ! Null terminated default strings for optional dialog labels
-  character(kind=c_char, len=1), dimension(5), parameter :: SAVE_C = &
-       & ['S', 'a', 'v', 'e', c_null_char]
-  character(kind=c_char, len=1), dimension(5), parameter :: OPEN_C = &
-       & ['O', 'p', 'e', 'n', c_null_char]
-  character(kind=c_char, len=1), dimension(7), parameter :: CANCEL_C = &
-       & ['C', 'a', 'n', 'c', 'e', 'l', c_null_char]
-
 contains
   !+
   function hl_gtk_save_file_dialog(filename, title, initial_dir, &
        & current_name, filter, filter_name, filter_ext, accept_label, &
        & cancel_label, parent) result(saved)
 
-    ! Native platform "save file" dialog (GtkFileChooserNative). Blocks
-    ! until the user answers.
-    !
     ! FILENAME: string: intent(inout). Receives the full path chosen by
     ! \t\tthe user when the dialog is accepted, unchanged otherwise.
-    ! TITLE: string: optional: A title for the dialog.
+    ! TITLE: string: required. A title for the dialog. All string
+    ! \t\targuments are C strings: include C_NULL_CHAR.
     ! INITIAL_DIR: string: optional: The folder initially shown.
     ! CURRENT_NAME: string: optional: The suggested file name.
     ! FILTER: array of strings: optional: Pattern filters, e.g. '*.txp'.
     ! FILTER_NAME: array of strings: optional: Display names for FILTER.
     ! FILTER_EXT: array of strings: optional: extensions matching FILTER,
-    ! \t\te.g. '.txp'. When the chosen name does not already end with the
-    ! \t\textension of the filter selected in the dialog, it is appended.
-    ! ACCEPT_LABEL: string: optional: Label of the accept button.
-    ! CANCEL_LABEL: string: optional: Label of the cancel button.
+    ! \t\te.g. '.txp'; the active one is appended to a chosen name
+    ! \t\twithout any extension.
+    ! ACCEPT_LABEL: string: required: Label of the accept button.
+    ! CANCEL_LABEL: string: optional: Label of the cancel button,
+    ! \t\tdefaults to "Cancel".
     ! PARENT: c_ptr: optional: The parent window.
     !
     ! SAVED: logical: function result. .true. when the user accepted the
     ! \t\tdialog, .false. on cancel.
 
     character(len=*), intent(inout) :: filename
+    character(kind=c_char), dimension(*), intent(in) :: title, accept_label
     character(kind=c_char), dimension(*), optional, intent(in) :: &
-         & title, initial_dir, current_name, accept_label, cancel_label
+         & initial_dir, current_name, cancel_label
     character(len=*), dimension(:), intent(in), optional :: filter
     character(len=*), dimension(:), optional, intent(in) :: filter_name
     character(len=*), dimension(:), optional, intent(in) :: filter_ext
     type(c_ptr), optional :: parent
     logical :: saved
 
-    character(kind=c_char), allocatable, target :: ctitle(:)
-    character(kind=c_char), allocatable, target :: caccept(:), ccancel(:)
     character(len=4096) :: fullpath
     type(c_ptr) :: native, gfile, gfilter, cpath, par, gsel
     integer(kind=c_int) :: resp, idummy
-    integer :: i, idx, nfl
+    integer :: i, idx, nfl, ib
+    logical :: has_ext
     type(c_ptr), allocatable :: gfilters(:)
-    character(len=64) :: ext
 
     interface
       function gtk_file_chooser_get_filter(chooser) result(filter) bind(c)
@@ -120,24 +104,14 @@ contains
     par = c_null_ptr
     if (present(parent)) par = parent
 
-    if (present(title)) then
-      call copy_c_string(title, ctitle)
-    else
-      ctitle = SAVE_C
-    end if
-    if (present(accept_label)) then
-      call copy_c_string(accept_label, caccept)
-    else
-      caccept = SAVE_C
-    end if
     if (present(cancel_label)) then
-      call copy_c_string(cancel_label, ccancel)
+      native = gtk_file_chooser_native_new(title, par, &
+           & GTK_FILE_CHOOSER_ACTION_SAVE, accept_label, cancel_label)
     else
-      ccancel = CANCEL_C
+      native = gtk_file_chooser_native_new(title, par, &
+           & GTK_FILE_CHOOSER_ACTION_SAVE, accept_label, &
+           & "Cancel"//c_null_char)
     end if
-
-    native = gtk_file_chooser_native_new(ctitle, par, &
-         & GTK_FILE_CHOOSER_ACTION_SAVE, caccept, ccancel)
 
     if (present(filter)) then
       allocate( gfilters(size(filter)) )
@@ -174,29 +148,25 @@ contains
           call g_free(cpath)
           filename = trim(fullpath)
           saved = .true.
-          ! GtkFileChooserNative does not append the extension of the
-          ! active filter on its own (neither on the Windows back-end
-          ! nor on the GtkFileChooserDialog fallback).  Ask the chooser
-          ! which filter is active (it implements the GtkFileChooser
-          ! interface) and complete the name with the matching
-          ! extension from FILTER_EXT, if not present yet.
+          ! Append the active filter's extension if the name has none
+          ! of the FILTER_EXT ones.
           if (present(filter_ext)) then
             gsel = gtk_file_chooser_get_filter(native)
             idx = 0
             if (allocated(gfilters)) then
               do i = 1, size(gfilters)
-                if (same_c_ptr(gfilters(i), gsel)) idx = i
+                if (c_associated(gfilters(i), gsel)) idx = i
               end do
             end if
-            if (idx > 0 .and. idx <= size(filter_ext)) then
-              nfl = len_trim(filename)
-              ext = trim(filter_ext(idx))
-              if (nfl < len_trim(ext) .or. &
-                  ucase_ascii(filename(nfl-len_trim(ext)+1:nfl)) &
-                  /= ucase_ascii(ext(1:len_trim(ext)))) then
+            nfl = len_trim(filename)
+            ib = max(index(filename(1:nfl), '/', back=.true.), &
+                     & index(filename(1:nfl), '\', back=.true.))
+            has_ext = index(filename(ib+1:nfl), '.', back=.true.) > 0
+            if (.not. has_ext) then
+              if (idx > 0 .and. idx <= size(filter_ext)) then
                 filename(nfl+1:) = ' '
-                write(filename(nfl+1:nfl+len_trim(ext)), '(A)') &
-                     trim(filter_ext(idx))
+                write(filename(nfl+1:nfl+len(trim(filter_ext(idx)))), '(A)') &
+                     & trim(filter_ext(idx))
               end if
             end if
           end if
@@ -214,30 +184,27 @@ contains
   function hl_gtk_open_file_dialog(filename, title, initial_dir, &
        & filter, filter_name, accept_label, parent) result(chosen)
 
-    ! Native platform "open file" dialog (GtkFileChooserNative). Blocks
-    ! until the user answers.
-    !
     ! FILENAME: string: intent(inout). Receives the full path of the
     ! \t\tchosen file when the dialog is accepted, unchanged otherwise.
-    ! TITLE: string: optional: A title for the dialog.
+    ! TITLE: string: required. A title for the dialog. All string
+    ! \t\targuments are C strings: include C_NULL_CHAR.
     ! INITIAL_DIR: string: optional: The folder initially shown.
     ! FILTER: array of strings: optional: Pattern filters, e.g. '*.txp'.
     ! FILTER_NAME: array of strings: optional: Display names for FILTER.
-    ! ACCEPT_LABEL: string: optional: Label of the accept button.
+    ! ACCEPT_LABEL: string: required: Label of the accept button.
     ! PARENT: c_ptr: optional: The parent window.
     !
     ! CHOSEN: logical: function result. .true. when the user accepted the
     ! \t\tdialog, .false. on cancel.
 
     character(len=*), intent(inout) :: filename
-    character(kind=c_char), dimension(*), optional, intent(in) :: &
-         & title, initial_dir, accept_label
+    character(kind=c_char), dimension(*), intent(in) :: title, accept_label
+    character(kind=c_char), dimension(*), optional, intent(in) :: initial_dir
     character(len=*), dimension(:), intent(in), optional :: filter
     character(len=*), dimension(:), optional, intent(in) :: filter_name
     type(c_ptr), optional :: parent
     logical :: chosen
 
-    character(kind=c_char), allocatable, target :: ctitle(:), caccept(:)
     character(len=4096) :: fullpath
     type(c_ptr) :: native, gfile, gfilter, cpath, par
     integer(kind=c_int) :: resp, idummy
@@ -247,19 +214,9 @@ contains
     par = c_null_ptr
     if (present(parent)) par = parent
 
-    if (present(title)) then
-      call copy_c_string(title, ctitle)
-    else
-      ctitle = OPEN_C
-    end if
-    if (present(accept_label)) then
-      call copy_c_string(accept_label, caccept)
-    else
-      caccept = OPEN_C
-    end if
-
-    native = gtk_file_chooser_native_new(ctitle, par, &
-         & GTK_FILE_CHOOSER_ACTION_OPEN, caccept, CANCEL_C)
+    native = gtk_file_chooser_native_new(title, par, &
+         & GTK_FILE_CHOOSER_ACTION_OPEN, accept_label, &
+         & "Cancel"//c_null_char)
 
     if (present(filter)) then
       do i = 1, size(filter)
@@ -299,62 +256,6 @@ contains
     call gtk_native_dialog_destroy(native)
 
   end function hl_gtk_open_file_dialog
-  !-
-
-  !+
-  subroutine copy_c_string(text, ctext)
-
-    ! Copies a possibly blank padded C string into an allocatable
-    ! null terminated C string buffer.
-
-    character(kind=c_char), dimension(*), intent(in) :: text
-    character(kind=c_char), allocatable, target, intent(out) :: ctext(:)
-
-    integer :: n
-
-    n = 0
-    do while (n < 4095)
-      if (text(n+1) == c_null_char) exit
-      n = n + 1
-    end do
-    allocate(ctext(n+1))
-    if (n > 0) ctext(1:n) = text(1:n)
-    ctext(n+1) = c_null_char
-
-  end subroutine copy_c_string
-  !-
-
-  logical function same_c_ptr(a, b)
-    ! Compare two c_ptr values by address.
-
-    type(c_ptr) :: a, b
-
-    integer(kind=c_intptr_t) :: ia, ib
-
-    ia = transfer(a, ia)
-    ib = transfer(b, ib)
-    same_c_ptr = (ia == ib)
-
-  end function same_c_ptr
-  !-
-
-  elemental function ucase_ascii(string) result(upper)
-    ! ASCII upper case of a string (for case-insensitive extension
-    ! comparison; no locale dependency).
-
-    character(len=*), intent(in) :: string
-
-    character(len=len(string)) :: upper
-
-    integer :: j, ij
-
-    do j = 1, len(string)
-      ij = iachar(string(j:j))
-      if (ij >= iachar('a') .and. ij <= iachar('z')) ij = ij - 32
-      upper(j:j) = achar(ij)
-    end do
-
-  end function ucase_ascii
   !-
 
 end module gtk_hl_native
