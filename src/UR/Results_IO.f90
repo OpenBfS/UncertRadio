@@ -446,7 +446,7 @@ contains
         ctr = sListSeparator         ! ';'
         ifehl = 0
 
-        allocate(character(len=900)  ::  text16)
+        allocate(character(len=1300) ::  text16)
         allocate(character(len=1100) ::  str2, tpart)
         allocate(character(len=300)  ::  str1, cfnam)
 
@@ -473,14 +473,16 @@ contains
             ! (the headline contains no decimal point at all)
             call read_text_file(cfnam, lines, ios)
             if(ios == 0 .and. SIZE(lines) >= 2) then
-                text16 = lines(2)%s
-                i1 = index(text16,sListSeparator)
+                ! the check reads lines(2) directly: assigning it to the deferred-
+                ! length text16 would reallocate that buffer to the old line's
+                ! length and make every longer new line raise 'End of record'
+                i1 = index(lines(2)%s,sListSeparator)
                 if(i1 == 0 .or. i1 > 50) then
                     ifehl = 1
                 end if
                 if(ifehl == 0) then
                     if(len(lines(2)%s) >= 120) then
-                        i1 = index(text16(120:),sDecimalPoint)
+                        i1 = index(lines(2)%s(120:),sDecimalPoint)
                         if(i1 == 0) then
                             ifehl = 1
                         end if
