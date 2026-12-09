@@ -1130,7 +1130,7 @@ contains
                 if(i == lent .and. text(i:i) /= ctr ) ir = i+1
                 IF(i > klast) THEN
                     jz = jz + 1
-                    IF(jz > 200) exit
+                    IF(jz > 200 .OR. jz > SIZE(cell)) exit   ! never write behind the caller's array
                     cell(jz)%s = ' '
                     IF(i > klast+1) THEN
                         cell(jz)%s = text(klast+1:ir-1)
