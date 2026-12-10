@@ -60,15 +60,13 @@ The units of the net counting rates can be given in cps
 
 The measured values have to be inserted as absolute values, not as
 relative values. For inserting their associated uncertainties, the radio
-buttons allow to choose between values in % or absolute values.
+buttons allow to choose between values in relative or absolute values.
 
 **Note:** Seven radio buttons were available up to the version 2.4.18;
-since version 2.4.19 only 5 can be used. The radio buttons for effi and
-pgamm were removed because their values can be supplied as absolute
-values only. If earlier projects are loaded, which were still defined
-for 7 radio buttons, the data are internally adapted to 5 buttons
-achieved by dividing the values of effi and pgamm by 100 if their
-buttons were not given as “abs”.
+since version 2.4.19 only 5 can be used. The radio buttons for effi, 
+pgamm, f_att and f_coin were removed because their values can be supplied as absolute
+values only. If the uncertainties of these 4 quantities are given as relative 
+values (not declared as “abs”), i.e., these are per-cent values divided by 100. 
 
 The activities *A*\ :sub:`i` of the individual lines are calculated as
 follows:

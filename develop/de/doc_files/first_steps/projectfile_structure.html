@@ -126,20 +126,36 @@
             
   <section id="structure-of-the-project-file">
 <h1><span class="section-number">2.8. </span>Struktur der Projektdatei<a class="headerlink" href="#structure-of-the-project-file" title="Link to this heading">¶</a></h1>
-<p>Die Kenntnis des Aufbaus einer Projektdatei kann für eine automatisierte Anwendung von UncertRadio nützlich sein. Z.B. bei regelmäßigen Wiederholungen einer Sr-89/Sr-90-Analyse mit linearer Entfaltung, die immer nach dem gleichen Schema erfolgt, wird man eine Grundform der UncertRadio-Projektdatei erstellen, in der sich bestimmte Teile von Messung zu Messung wenig oder gar nicht ändern. Ein anderer Teil jedoch, die Reihe der gemessenen Zählraten, wird sich von Messung zu Messung ändern. Diese „beweglichen” Daten können beispielsweise mit Visual Basic in Excel in eine solche Projektdatei direkt hineingeschrieben werden.</p>
-<p>Zusätzlich zur bestehenden Version einer Projektdatei als .txp-Textdatei, deren Struktur unten beschrieben ist, wurde im Herbst 2013 eine CSV-Datei-Version eingeführt; auf diese wird am Ende dieses Hilfe-Themas eingegangen.</p>
-<section id="project-file-as-text-file-in-txp-format">
-<h2><span class="section-number">2.8.1. </span>Projektdatei im .TXP-Format als Textdatei<a class="headerlink" href="#project-file-as-text-file-in-txp-format" title="Link to this heading">¶</a></h2>
-<p>Dies kann so geschehen, dass man zunächst die Grundform dieser Projektdatei Zeile für Zeile in eine Arbeitskopie – ebenfalls mit der Dateierweiterung .txp, z.B. „Test2.txp” – kopiert. Nur bei bestimmten Schlüsselwörtern (mit &#64; eingeleitet, s.u.) werden an der Stelle die der aktuellen Messung entnommenen Daten in diese Kopie hineingeschrieben. Nach dem Schließen dieser Arbeitskopie kann UR z.B. direkt von Visual Basic aus so gestartet werden, dass es diese Arbeitskopie dabei auch lädt, z.B. mit einem „Start Uncertradio.exe Test2.txp”. Dieser externe Start kann auch über die Windows-Konsole erfolgen:</p>
+<p>Knowing the structure of a project file is useful for a semi-automated
+usage of UncertRadio. For a regularly repeated Sr-89/Sr-90 analysis,
+e.g., with linear unfolding and a fixed scheme, one will probably be
+able to establish a basic version of that UncertRadio project file where
+some parts in it will (nearly) not change. Another part will change,
+however, from measurement to measurement.</p>
+<p>The latter data may e.g. be written directly into that file using a
+small Visual Basic program (MS Excel). This may done by first copying
+the basic version of the project file to a working project file, also
+with extension .txp, e.g. to „Test2.txp“. Only when passing special
+keywords (those with preceding &#64;, see below), those data from the actual
+measurement are written into that working file. After closing the working
+file one can call UR e.g. directly from a Visual Basic program such that
+UR is initially loading just this edited project file, by some command
+like „start uncertradio.exe Test2.txp“. Such as call can also be done like:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Uncertradio.exe<span class="w"> </span>Test2.txp
 </pre></div>
 </div>
+<p>Zusätzlich zur bestehenden Version einer Projektdatei als .txp-Textdatei, deren Struktur unten beschrieben ist, wurde im Herbst 2013 eine CSV-Datei-Version eingeführt; auf diese wird am Ende dieses Hilfe-Themas eingegangen.</p>
+<section id="project-file-as-text-file-in-txp-format">
+<h2><span class="section-number">2.8.1. </span>Projektdatei im .TXP-Format als Textdatei<a class="headerlink" href="#project-file-as-text-file-in-txp-format" title="Link to this heading">¶</a></h2>
 <p>Die folgende Übersicht zeigt den einfachen Aufbau der Struktur einer Projektdatei (Extension TXP).</p>
 <div class="admonition important">
 <p class="admonition-title">Wichtig</p>
 <p>Zahlen immer mit „.“ als Dezimaltrennzeichen (kein Komma)!</p>
 </div>
-<img alt="../../_images/project_structure.png" class="align-center" src="../../_images/project_structure.png" />
+<img alt="../../_images/project_structure1.png" src="../../_images/project_structure1.png" />
+<img alt="../../_images/project_structure2.png" src="../../_images/project_structure2.png" />
+<img alt="../../_images/project_structure3.png" src="../../_images/project_structure3.png" />
+<img alt="../../_images/project_structure4.png" class="align-center" src="../../_images/project_structure4.png" />
 </section>
 <section id="project-file-in-the-excel-compatible-csv-format">
 <h2><span class="section-number">2.8.2. </span>Projektdatei im Excel-kompatiblen .CSV-Format<a class="headerlink" href="#project-file-in-the-excel-compatible-csv-format" title="Link to this heading">¶</a></h2>

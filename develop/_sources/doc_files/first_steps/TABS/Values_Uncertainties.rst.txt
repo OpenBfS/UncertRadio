@@ -151,21 +151,21 @@ also.
 
 If the values of the **gross count rate Rg is obtained as a mean of
 several individual values,** a linear interpolation is necessary between
-its variance at measurement (u_Rgm^2) and the variance to be used for
-calculating the decision threshold (u_R0^2). The formula for the
+its variance at measurement :math:`u^{2}(R_{gm})` and the variance to be used for
+calculating the decision threshold :math:`u^{2}(R_{0})`. The formula for the
 standard uncertainty may be expressed as:
 
 .. math::
     :label: std_uncertainty
 
-    \sqrt{u(R_{0})^{2} + (u(R_g)^2 – u(R_{0})^{2})*(R_{g} - R_{0}) / (R_{gm} – R_{0})}
+    \sqrt{u(R_{0})^{2} + (u(R_gm)^2 - u(R_{0})^{2})*(R_{g} - R_{0}) / (R_{gm} - R_{0})}
 
 
-Herein, Rg and Rgm are the modified (varied) and the measured value of
-the gross count rate, respectively. If Rg takes the upper value, Rgm,
-the result is sqrt(u_Rbm^2), while the result is sqrt(u_R0^2) for the
-lower value Rg=R0. This requires appending the symbols Rgm, u_Rgm and
-u_R0 to the symbol list (TAB “Equations”) of independent quantities.
+Herein, :math:`R_{g}` and :math:`R_{gm}` are the modified (varied) and the measured value of
+the gross count rate, respectively. If :math:`R_{g}` takes the upper value, :math:`R_{gm}`,
+the result is sqrt(:math:`u^{2}(R_{gm})`), while the result is sqrt(:math:`u^{2}(R_{0})`) for the
+lower value :math:`R_{g}=R_{0}`. This requires appending the symbols :math:`R_{gm}`, u(:math:`R_{gm}`) and
+u(:math:`R_{0}`) to the symbol list (TAB “Equations”) of independent quantities.
 They do not get an uncertainty and their values are to be given
 explicitly in the “Values, uncertainties” table.
 

@@ -139,6 +139,101 @@ to the users local data directory. The location of the config file depends on th
 <li><p>On <strong>Windows</strong>, it is stored in <code class="file docutils literal notranslate"><span class="pre">%LOCALAPPDATA%\UncertRadio\UR2_cfg.dat</span></code>.</p></li>
 </ul>
 <p>The config file allows some simple adjustments:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><div class="line-block">
+<div class="line">UncertRadio configuration</div>
+<div class="line">keyword</div>
+</div>
+</th>
+<th class="head"><div class="line-block">
+<div class="line">Explanation</div>
+<div class="line"><br /></div>
+</div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>[Path]</p></td>
+<td><p>path section indicator</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">log_path=</div>
+<div class="line"><br /></div>
+<div class="line"><br /></div>
+<div class="line"><br /></div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">contains all log_files, needs to be</div>
+<div class="line">writable, can be ‘current’ for the</div>
+<div class="line">current work directory (linux) or</div>
+<div class="line">the path to the UR binary (windows)</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">results_path=</div>
+<div class="line"><br /></div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">contains all results_files,</div>
+<div class="line">must be writable &amp; can be ‘current’</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>[Local]</p></td>
+<td><p>Localisation settings</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">Decimal_point=</div>
+<div class="line"><br /></div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">set the desired decimal point</div>
+<div class="line">(possible values: “,”,  “.”)</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">List_separator=;</div>
+<div class="line"><br /></div>
+<div class="line"><br /></div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">The character of the list separator</div>
+<div class="line">in csv files</div>
+<div class="line">(possible values: “;”,  “,”)</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">Language=DE</div>
+<div class="line"><br /></div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">Language of UncertRadio</div>
+<div class="line">(possible values: DE, EN, FR)</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">ContrastMode=F</div>
+<div class="line"><br /></div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">The contrast mode can be activated</div>
+<div class="line">(possible values: F, T)</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="log-and-results-files">
 <h2><span class="section-number">2.1.2. </span>Log and results files<a class="headerlink" href="#log-and-results-files" title="Link to this heading">¶</a></h2>

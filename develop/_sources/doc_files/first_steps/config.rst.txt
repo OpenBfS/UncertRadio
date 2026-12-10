@@ -33,11 +33,11 @@ The config file allows some simple adjustments:
 | [Local]                    | Localisation settings                |
 +----------------------------+--------------------------------------+
 || Decimal_point=            || set the desired decimal point       |
-||                           || (possible values: ",", ".")         |
+||                           || (possible values: ",",  ".")        |
 +----------------------------+--------------------------------------+
 || List_separator=;          || The character of the list separator |
 ||                           || in csv files                        |
-||                           || (possible values: ";", ",")          |
+||                           || (possible values: ";",  ",")        |
 +----------------------------+--------------------------------------+
 || Language=DE               || Language of UncertRadio             |
 ||                           || (possible values: DE, EN, FR)       |

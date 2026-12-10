@@ -240,6 +240,6 @@ Generating random numbers
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
 For gamma-distributed random numbers, the generator by Marsaglia and
-Wang (2000) and another generator taken from `Alan Mille's repository <https://jblevins.org/mirror/amiller/>`_ of
+Wang (2000) and another generator taken from `Alan Miller's repository <https://jblevins.org/mirror/amiller/>`_ of
 Fortran-90 routines are applied. For the two other special distributions, also routines from
 Allan Miller's repository are used.

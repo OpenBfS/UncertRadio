@@ -196,10 +196,20 @@
 <p>sqrt(Rb/tm/n) zählende Messgeräte (Messzeit tm), n-malige Messung</p>
 <p>sqrt(Rb/2/tau) Ratemeter-Messungen (Zeitkonstante tau)</p>
 <p>Wird zusätzlich zur Bruttozählrate Rb auch die <strong>Bruttoimpulsanzahl Nb</strong> verwendet, z.B. als Gleichung Rb=Nb/tm, ist zu beachten, dass das Programm <strong>bei der Variation von Rb auch die Impulsanzahl Nb entsprechend ändert</strong>. Aufgrund dieser Gleichung, Rb=Nb/tm, kann Uncertradio die zu Rb gehörende Impulsanzahl identifizieren. Dadurch wird sichergestellt, dass das Programm beim Abarbeiten der Gleichungen von unten nach oben (Nb ist dann eine unabhängige Größe und Rb abhängig) ein zunächst geändertes Rb und seine Unsicherheit nicht von dem in der Hierarchie nachfolgenden Nb und dessen Unsicherheit wieder überschrieben würde, falls letzterer nicht geändert worden wäre.</p>
-<p>Wird die Bruttozählrate Rg als Mittelwert mehrerer Einzelwerte erhalten, so ist eine Interpolation erforderlich zwischen ihrer Varianz bei der Messung (u_Rgm^2) und der für die Berechnung der Erkennungsgrenze zu verwendenden Varianz (u_R0^2). Die Formel für die Standardunsicherheit kann geschrieben werden als:</p>
+<p>If the values of the <strong>gross count rate Rg is obtained as a mean of
+several individual values,</strong> a linear interpolation is necessary between
+its variance at measurement <span class="math notranslate nohighlight">\(u^{2}(R_{gm})\)</span> and the variance to be used for
+calculating the decision threshold <span class="math notranslate nohighlight">\(u^{2}(R_{0})\)</span>. The formula for the
+standard uncertainty may be expressed as:</p>
 <div class="math notranslate nohighlight" id="equation-std-uncertainty">
-<span class="eqno">(2.4.1)<a class="headerlink" href="#equation-std-uncertainty" title="Link to this equation">¶</a></span>\[\sqrt{u(R_{0})^{2} + (u(R_g)^2 – u(R_{0})^{2})*(R_{g} - R_{0}) / (R_{gm} – R_{0})}\]</div>
-<p>Hierin sind Rg und Rgm der geänderte (variierte) bzw. der gemessene Wert der Bruttozählrate. Nimmt Rg den oberen Wert Rgm an, so ergibt sich sqrt(u_Rbm^2), für den unteren Wert Rg=R0 ergibt sich sqrt(u_R0^2). Dies erfordert, die Symbole Rgm, u_Rgm und u_R0 an die Symbolliste unabhängiger Größen (TAB „Gleichungen”) anzuhängen. Sie erhalten keine Unsicherheit, und ihre Werte sind explizit in der Tabelle „Werte, Unsicherheiten” vorzugeben.</p>
+<span class="eqno">(2.4.1)<a class="headerlink" href="#equation-std-uncertainty" title="Link to this equation">¶</a></span>\[\sqrt{u(R_{0})^{2} + (u(R_gm)^2 - u(R_{0})^{2})*(R_{g} - R_{0}) / (R_{gm} - R_{0})}\]</div>
+<p>Herein, <span class="math notranslate nohighlight">\(R_{g}\)</span> and <span class="math notranslate nohighlight">\(R_{gm}\)</span> are the modified (varied) and the measured value of
+the gross count rate, respectively. If <span class="math notranslate nohighlight">\(R_{g}\)</span> takes the upper value, <span class="math notranslate nohighlight">\(R_{gm}\)</span>,
+the result is sqrt(<span class="math notranslate nohighlight">\(u^{2}(R_{gm})\)</span>), while the result is sqrt(<span class="math notranslate nohighlight">\(u^{2}(R_{0})\)</span>) for the
+lower value <span class="math notranslate nohighlight">\(R_{g}=R_{0}\)</span>. This requires appending the symbols <span class="math notranslate nohighlight">\(R_{gm}\)</span>, u(<span class="math notranslate nohighlight">\(R_{gm}\)</span>) and
+u(<span class="math notranslate nohighlight">\(R_{0}\)</span>) to the symbol list (TAB “Equations”) of independent quantities.
+They do not get an uncertainty and their values are to be given
+explicitly in the “Values, uncertainties” table.</p>
 <div class="admonition note">
 <p class="admonition-title">Bemerkung</p>
 <p>Seit der Programmversion 2.3.05 (2020/01) ist es nicht mehr erforderlich, dass der Benutzer UncertRadio die Gleichung <a class="reference internal" href="#equation-std-uncertainty">(2.4.1)</a> oder eine ähnliche Formel vorgibt. Auch die Einführung zusätzlicher Hilfsgrößen kann entfallen. Das <a class="reference internal" href="../../special_methods/data_sets_mean.html#using-data-sets-for-mean-and-variance"><span class="std std-numref">Abschnitt 4.9</span></a> informiert allgemein darüber, wie Datensätze zur Mittelwertbildung vorzugeben sind. Darauf aufbauend beschreibt die <a class="reference internal" href="../../special_methods/gross_quantity.html#gross-quantity-variance-interpolation-for-a-mean"><span class="std std-numref">Abschnitt 4.12</span></a> die notwendigen Berechnungen und Manipulationen im Programm zur Ableitung einer erweiterten Version der Gleichung <a class="reference internal" href="#equation-std-uncertainty">(2.4.1)</a>.</p>

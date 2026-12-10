@@ -265,16 +265,16 @@ from Ng and its uncertainty, if the latter would not have been modified
 also.</p>
 <p>If the values of the <strong>gross count rate Rg is obtained as a mean of
 several individual values,</strong> a linear interpolation is necessary between
-its variance at measurement (u_Rgm^2) and the variance to be used for
-calculating the decision threshold (u_R0^2). The formula for the
+its variance at measurement <span class="math notranslate nohighlight">\(u^{2}(R_{gm})\)</span> and the variance to be used for
+calculating the decision threshold <span class="math notranslate nohighlight">\(u^{2}(R_{0})\)</span>. The formula for the
 standard uncertainty may be expressed as:</p>
 <div class="math notranslate nohighlight" id="equation-std-uncertainty">
-<span class="eqno">(2.4.1)<a class="headerlink" href="#equation-std-uncertainty" title="Link to this equation">¶</a></span>\[\sqrt{u(R_{0})^{2} + (u(R_g)^2 – u(R_{0})^{2})*(R_{g} - R_{0}) / (R_{gm} – R_{0})}\]</div>
-<p>Herein, Rg and Rgm are the modified (varied) and the measured value of
-the gross count rate, respectively. If Rg takes the upper value, Rgm,
-the result is sqrt(u_Rbm^2), while the result is sqrt(u_R0^2) for the
-lower value Rg=R0. This requires appending the symbols Rgm, u_Rgm and
-u_R0 to the symbol list (TAB “Equations”) of independent quantities.
+<span class="eqno">(2.4.1)<a class="headerlink" href="#equation-std-uncertainty" title="Link to this equation">¶</a></span>\[\sqrt{u(R_{0})^{2} + (u(R_gm)^2 - u(R_{0})^{2})*(R_{g} - R_{0}) / (R_{gm} - R_{0})}\]</div>
+<p>Herein, <span class="math notranslate nohighlight">\(R_{g}\)</span> and <span class="math notranslate nohighlight">\(R_{gm}\)</span> are the modified (varied) and the measured value of
+the gross count rate, respectively. If <span class="math notranslate nohighlight">\(R_{g}\)</span> takes the upper value, <span class="math notranslate nohighlight">\(R_{gm}\)</span>,
+the result is sqrt(<span class="math notranslate nohighlight">\(u^{2}(R_{gm})\)</span>), while the result is sqrt(<span class="math notranslate nohighlight">\(u^{2}(R_{0})\)</span>) for the
+lower value <span class="math notranslate nohighlight">\(R_{g}=R_{0}\)</span>. This requires appending the symbols <span class="math notranslate nohighlight">\(R_{gm}\)</span>, u(<span class="math notranslate nohighlight">\(R_{gm}\)</span>) and
+u(<span class="math notranslate nohighlight">\(R_{0}\)</span>) to the symbol list (TAB “Equations”) of independent quantities.
 They do not get an uncertainty and their values are to be given
 explicitly in the “Values, uncertainties” table.</p>
 <div class="admonition note">

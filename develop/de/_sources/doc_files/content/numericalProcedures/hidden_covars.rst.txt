@@ -3,14 +3,14 @@ Preventing "hidden" covariances
 
 For the following, it is assumed now that the arithmetic expression for
 the output quantity :math:`y` containing several expressions, e.g.,
-:math:`{\ a}_{1},\ a_{2},a_{3}`, each of which being functions of input
+:math:`\ a_{1},\ a_{2},\ a_{3}`, each of which being functions of input
 quantities :math:`x_{i}`. Often, the uncertainties
-:math:`{u(a}_{1}),\ \ u(a_{2}),{\ u(a}_{3})` are calculated first from
-which then :math:`u(y\left( {\ a}_{1},\ a_{2},a_{3} \right))` is
+:math:`u(a_{1}),\ u(a_{2}),\ u(a_{3})` are calculated first from
+which then :math:`u(y\left( \ a_{1},\ a_{2},\ a_{3} \right))` is
 derived. If, however, there are some of the input quantities
 :math:`x_{i}`, contained in more than one of the expressions
-:math:`{\ a}_{1},\ a_{2},a_{3}`, then "hidden" or "overlooked"
-covariances exist between some of the :math:`{\ a}_{1},\ a_{2},a_{3}`,
+:math:`\ a_{1},\ a_{2},\ a_{3}`, then "hidden" or "overlooked"
+covariances exist between some of the :math:`\ a_{1},\ a_{2},\ a_{3}`,
 which would have to be considered afterwards.
 
 This problem does not occur during the uncertainty calculations within
@@ -20,7 +20,7 @@ It is shown below, why this avoids the above problem.
 
 The ansatz for the uncertainty propagation with partial derivatives
 which refer to the output quantity
-:math:`y = y({\ a}_{1}(\mathbf{x}),\ a_{2}(\mathbf{x}),a_{3}(\mathbf{x}))`,
+:math:`y = y(\ a_{1}(\mathbf{x}),\ a_{2}(\mathbf{x}),\ a_{3}(\mathbf{x}))`,
 is formulated as follows with the vector :math:`\mathbf{x}` of input
 quantities:
 
@@ -56,7 +56,7 @@ terms, while at the same time the partial derivatives of :math:`y` by
 
 
 Now, each individual sum over :math:`i` is representing a variance or a
-covariance of the expressions :math:`{\ a}_{1},\ a_{2},a_{3}`:
+covariance of the expressions :math:`\ a_{1},\ a_{2},\ a_{3}`:
 
 .. math::
 

@@ -183,8 +183,14 @@
 </tbody>
 </table>
 <p>Die Einheiten der Nettozählraten können in cps (<span class="math notranslate nohighlight">\(s^{- 1}\)</span>) oder in cpm (<span class="math notranslate nohighlight">\(\min^{- 1}\)</span>) angegeben werden.</p>
-<p>Die gemessenen Werte müssen als absolute Werte, nicht als relative Werte eingegeben werden. Für deren Unsicherheiten kann die Eingabe mit Hilfe der Radiobuttons wahlweise in % oder als absolute Unsicherheitswerte erfolgen.</p>
-<p><strong>Hinweis:</strong> Bis zur Version 2.4.18 standen sieben Radiobuttons zur Verfügung; seit Version 2.4.19 können nur noch 5 verwendet werden. Die Radiobuttons für effi und pgamm wurden entfernt, weil ihre Werte nur als absolute Werte geliefert werden können. Werden ältere Projekte geladen, die noch für 7 Radiobuttons definiert wurden, werden die Daten intern auf 5 Buttons angepasst, indem die Werte von effi und pgamm durch 100 geteilt werden, falls ihre Buttons nicht als „abs” angegeben waren.</p>
+<p>The measured values have to be inserted as absolute values, not as
+relative values. For inserting their associated uncertainties, the radio
+buttons allow to choose between values in relative or absolute values.</p>
+<p><strong>Note:</strong> Seven radio buttons were available up to the version 2.4.18;
+since version 2.4.19 only 5 can be used. The radio buttons for effi,
+pgamm, f_att and f_coin were removed because their values can be supplied as absolute
+values only. If the uncertainties of these 4 quantities are given as relative
+values (not declared as “abs”), i.e., these are per-cent values divided by 100.</p>
 <p>Die Aktivitäten <em>A</em><sub>i</sub> der einzelnen Linien werden nach der folgenden Gleichung berechnet:</p>
 <p><span class="math notranslate nohighlight">\(A_{i} = R_{ni}\frac{f_{att,i\ } \cdot \ f_{coinsu,i}}{\epsilon_{i}{\  \cdot \ p}_{\gamma i}\ }\)</span></p>
 <p>Außerdem werden die Unsicherheiten der Nettozählraten vom Programm nach folgender Gleichung berechnet:</p>

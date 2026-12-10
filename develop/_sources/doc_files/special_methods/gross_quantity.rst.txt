@@ -290,10 +290,8 @@ Setting now
 :math:`{\widetilde{R}}_{n}^{2} = {\widetilde{q}}^{2}R_{n}^{2}`:
 
 .. math::
-    \begin{align}
-    u^{2}\left( {\widetilde{x}}_{g} \right) &= \left( u^{2}\left( x_{0} \right) + u^{2}\left( x_{int} \right) \right)\left( 1 - 2\widetilde{q} \right) + \frac{u^{2}(y)}{w^{2}}\widetilde{q} - {\widetilde{q}}^{2}R_{n}^{2}\ u_{rel}^{2}(w) \\
+    u^{2}\left( {\widetilde{x}}_{g} \right) &= \left( u^{2}\left( x_{0} \right) + u^{2}\left( x_{int} \right) \right)\left( 1 - 2\widetilde{q} \right) + \frac{u^{2}(y)}{w^{2}}\widetilde{q} - {\widetilde{q}}^{2}R_{n}^{2}\ u_{rel}^{2}(w) \\ 
     u^{2}\left( {\widetilde{x}}_{g} \right) &= \left( u^{2}\left( x_{0} \right) + u^{2}\left( x_{int} \right) \right)\left( 1 - 2\widetilde{q} \right) + \widetilde{q}\left( \frac{u^{2}(y)}{w^{2}} - \widetilde{q}R_{n}^{2}\ u_{rel}^{2}(w) \right)
-    \end{align}
     :label: eq:gross_count_rate_int_12
 
 For the program-internal application, :math:`y` and :math:`u^{2}(y)` are
@@ -306,10 +304,8 @@ also replaced:
 For the last round bracket in :eq:`eq:gross_count_rate_int_12` one obtains:
 
 .. math::
-    \begin{align}
     \left( \frac{u^{2}(y)}{w^{2}} - \widetilde{q}R_{n}^{2} u_{rel}^{2}(w) \right) &= u^{2}\left( R_{n} \right) + R_{n}^{2}u_{rel}^{2}(w) - R_{n}^{2}\widetilde{q}\ u_{rel}^{2}(w) \\
     \left( \frac{u^{2}(y)}{w^{2}} - \widetilde{q}R_{n}^{2} u_{rel}^{2}(w) \right) &= u^{2}\left( R_{n} \right) + (1 - \widetilde{q})R_{n}^{2}u_{rel}^{2}(w)
-    \end{align}
     :label: eq:gross_count_rate_int_13
 
 which by inserting it into in :eq:`eq:gross_count_rate_int_12` yields:

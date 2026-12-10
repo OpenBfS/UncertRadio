@@ -33,7 +33,7 @@ a) a square-root-based uncertainty function like sqrt(*Ri*/*ti*) can be
 
 b) they may be based on count numbers *Ni*, also being associated with
    uncertainty formulae like (sqrt(*Ni*)), or for which special
-   distribution types are declared, e.g., the gamma distribution ("x+1")
+   distribution types are declared, e.g., the gamma distribution ("(N+x)-rule")
    or a Poisson/binomial distribution.
 
 With taking these additional properties into account (called "rules"

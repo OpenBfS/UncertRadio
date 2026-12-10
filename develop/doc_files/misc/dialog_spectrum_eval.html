@@ -194,14 +194,12 @@ software.</p>
 (<span class="math notranslate nohighlight">\(s^{- 1}\)</span>) or in cpm (<span class="math notranslate nohighlight">\(\min^{- 1}\)</span>).</p>
 <p>The measured values have to be inserted as absolute values, not as
 relative values. For inserting their associated uncertainties, the radio
-buttons allow to choose between values in % or absolute values.</p>
+buttons allow to choose between values in relative or absolute values.</p>
 <p><strong>Note:</strong> Seven radio buttons were available up to the version 2.4.18;
-since version 2.4.19 only 5 can be used. The radio buttons for effi and
-pgamm were removed because their values can be supplied as absolute
-values only. If earlier projects are loaded, which were still defined
-for 7 radio buttons, the data are internally adapted to 5 buttons
-achieved by dividing the values of effi and pgamm by 100 if their
-buttons were not given as “abs”.</p>
+since version 2.4.19 only 5 can be used. The radio buttons for effi,
+pgamm, f_att and f_coin were removed because their values can be supplied as absolute
+values only. If the uncertainties of these 4 quantities are given as relative
+values (not declared as “abs”), i.e., these are per-cent values divided by 100.</p>
 <p>The activities <em>A</em><sub>i</sub> of the individual lines are calculated as
 follows:</p>
 <p><span class="math notranslate nohighlight">\(A_{i} = R_{ni}\frac{f_{att,i\ } \cdot \ f_{coinsu,i}}{\epsilon_{i}{\  \cdot \ p}_{\gamma i}\ }\)</span></p>

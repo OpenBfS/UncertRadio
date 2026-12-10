@@ -352,20 +352,16 @@ becomes:</p>
 <p>Setting now
 <span class="math notranslate nohighlight">\({\widetilde{R}}_{n}^{2} = {\widetilde{q}}^{2}R_{n}^{2}\)</span>:</p>
 <div class="math notranslate nohighlight" id="equation-eq-gross-count-rate-int-12">
-<span class="eqno">(4.12.18)<a class="headerlink" href="#equation-eq-gross-count-rate-int-12" title="Link to this equation">¶</a></span>\[\begin{split}\begin{align}
-u^{2}\left( {\widetilde{x}}_{g} \right) &amp;= \left( u^{2}\left( x_{0} \right) + u^{2}\left( x_{int} \right) \right)\left( 1 - 2\widetilde{q} \right) + \frac{u^{2}(y)}{w^{2}}\widetilde{q} - {\widetilde{q}}^{2}R_{n}^{2}\ u_{rel}^{2}(w) \\
-u^{2}\left( {\widetilde{x}}_{g} \right) &amp;= \left( u^{2}\left( x_{0} \right) + u^{2}\left( x_{int} \right) \right)\left( 1 - 2\widetilde{q} \right) + \widetilde{q}\left( \frac{u^{2}(y)}{w^{2}} - \widetilde{q}R_{n}^{2}\ u_{rel}^{2}(w) \right)
-\end{align}\end{split}\]</div>
+<span class="eqno">(4.12.18)<a class="headerlink" href="#equation-eq-gross-count-rate-int-12" title="Link to this equation">¶</a></span>\[\begin{split}u^{2}\left( {\widetilde{x}}_{g} \right) &amp;= \left( u^{2}\left( x_{0} \right) + u^{2}\left( x_{int} \right) \right)\left( 1 - 2\widetilde{q} \right) + \frac{u^{2}(y)}{w^{2}}\widetilde{q} - {\widetilde{q}}^{2}R_{n}^{2}\ u_{rel}^{2}(w) \\
+u^{2}\left( {\widetilde{x}}_{g} \right) &amp;= \left( u^{2}\left( x_{0} \right) + u^{2}\left( x_{int} \right) \right)\left( 1 - 2\widetilde{q} \right) + \widetilde{q}\left( \frac{u^{2}(y)}{w^{2}} - \widetilde{q}R_{n}^{2}\ u_{rel}^{2}(w) \right)\end{split}\]</div>
 <p>For the program-internal application, <span class="math notranslate nohighlight">\(y\)</span> and <span class="math notranslate nohighlight">\(u^{2}(y)\)</span> are
 also replaced:</p>
 <p><span class="math notranslate nohighlight">\(\frac{u^{2}(y)}{w^{2}} = u^{2}\left( x_{g} \right) + u^{2}\left( x_{0} \right) + u^{2}\left( x_{int} \right){+ \left( x_{g} - x_{0} - x_{int} \right)}^{2}u_{rel}^{2}(w)\)</span></p>
 <p><span class="math notranslate nohighlight">\(\frac{u^{2}(y)}{w^{2}} = u^{2}\left( R_{n} \right) + R_{n}^{2}u_{rel}^{2}(w)\)</span></p>
 <p>For the last round bracket in <a class="reference internal" href="#equation-eq-gross-count-rate-int-12">(4.12.18)</a> one obtains:</p>
 <div class="math notranslate nohighlight" id="equation-eq-gross-count-rate-int-13">
-<span class="eqno">(4.12.19)<a class="headerlink" href="#equation-eq-gross-count-rate-int-13" title="Link to this equation">¶</a></span>\[\begin{split}\begin{align}
-\left( \frac{u^{2}(y)}{w^{2}} - \widetilde{q}R_{n}^{2} u_{rel}^{2}(w) \right) &amp;= u^{2}\left( R_{n} \right) + R_{n}^{2}u_{rel}^{2}(w) - R_{n}^{2}\widetilde{q}\ u_{rel}^{2}(w) \\
-\left( \frac{u^{2}(y)}{w^{2}} - \widetilde{q}R_{n}^{2} u_{rel}^{2}(w) \right) &amp;= u^{2}\left( R_{n} \right) + (1 - \widetilde{q})R_{n}^{2}u_{rel}^{2}(w)
-\end{align}\end{split}\]</div>
+<span class="eqno">(4.12.19)<a class="headerlink" href="#equation-eq-gross-count-rate-int-13" title="Link to this equation">¶</a></span>\[\begin{split}\left( \frac{u^{2}(y)}{w^{2}} - \widetilde{q}R_{n}^{2} u_{rel}^{2}(w) \right) &amp;= u^{2}\left( R_{n} \right) + R_{n}^{2}u_{rel}^{2}(w) - R_{n}^{2}\widetilde{q}\ u_{rel}^{2}(w) \\
+\left( \frac{u^{2}(y)}{w^{2}} - \widetilde{q}R_{n}^{2} u_{rel}^{2}(w) \right) &amp;= u^{2}\left( R_{n} \right) + (1 - \widetilde{q})R_{n}^{2}u_{rel}^{2}(w)\end{split}\]</div>
 <p>which by inserting it into in <a class="reference internal" href="#equation-eq-gross-count-rate-int-12">(4.12.18)</a> yields:</p>
 <div class="math notranslate nohighlight" id="equation-eq-gross-count-rate-int-14">
 <span class="eqno">(4.12.20)<a class="headerlink" href="#equation-eq-gross-count-rate-int-14" title="Link to this equation">¶</a></span>\[u^{2}\left( {\widetilde{x}}_{g} \right) = \left( u^{2}\left( x_{0} \right) + u^{2}\left( x_{int} \right) \right)\left( 1 - 2\widetilde{q} \right) + \widetilde{q}\left( u^{2}\left( R_{n} \right) + (1 - \widetilde{q})R_{n}^{2} u_{rel}^{2}(w) \right)\]</div>

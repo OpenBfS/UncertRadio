@@ -127,9 +127,23 @@
             
   <section id="preventing-hidden-covariances">
 <h1><span class="section-number">1.2.5. </span>Vermeidung von „verdeckten” Kovarianzen<a class="headerlink" href="#preventing-hidden-covariances" title="Link to this heading">¶</a></h1>
-<p>Im Folgenden wird nun angenommen, dass der analytische Ausdruck für die Ergebnisgröße <span class="math notranslate nohighlight">\(y\)</span> mehrere Ausdrücke enthält, z. B. <span class="math notranslate nohighlight">\({\ a}_{1},\ a_{2},a_{3}\)</span>, die jeweils Funktionen von Eingangsgrößen <span class="math notranslate nohighlight">\(x_{i}\)</span> sind. Oft werden zunächst die Unsicherheiten <span class="math notranslate nohighlight">\({u(a}_{1}),\ \ u(a_{2}),{\ u(a}_{3})\)</span> berechnet, aus denen dann <span class="math notranslate nohighlight">\(u(y\left( {\ a}_{1},\ a_{2},a_{3} \right))\)</span> abgeleitet wird. Befinden sich jedoch einige der Eingangsgrößen <span class="math notranslate nohighlight">\(x_{i}\)</span> in mehr als einem der Ausdrücke <span class="math notranslate nohighlight">\({\ a}_{1},\ a_{2},a_{3}\)</span>, so existieren „verdeckte” oder „übersehene” Kovarianzen zwischen einigen der <span class="math notranslate nohighlight">\({\ a}_{1},\ a_{2},a_{3}\)</span>, die nachträglich zu berücksichtigen wären.</p>
+<p>For the following, it is assumed now that the arithmetic expression for
+the output quantity <span class="math notranslate nohighlight">\(y\)</span> containing several expressions, e.g.,
+<span class="math notranslate nohighlight">\(\ a_{1},\ a_{2},\ a_{3}\)</span>, each of which being functions of input
+quantities <span class="math notranslate nohighlight">\(x_{i}\)</span>. Often, the uncertainties
+<span class="math notranslate nohighlight">\(u(a_{1}),\ u(a_{2}),\ u(a_{3})\)</span> are calculated first from
+which then <span class="math notranslate nohighlight">\(u(y\left( \ a_{1},\ a_{2},\ a_{3} \right))\)</span> is
+derived. If, however, there are some of the input quantities
+<span class="math notranslate nohighlight">\(x_{i}\)</span>, contained in more than one of the expressions
+<span class="math notranslate nohighlight">\(\ a_{1},\ a_{2},\ a_{3}\)</span>, then „hidden“ or „overlooked“
+covariances exist between some of the <span class="math notranslate nohighlight">\(\ a_{1},\ a_{2},\ a_{3}\)</span>,
+which would have to be considered afterwards.</p>
 <p>Dieses Problem tritt bei den Berechnungen in UncertRadio dadurch nicht auf, dass sich die partiellen Ableitungen in dessen Unsicherheitsfortpflanzung immer auf die Ergebnisgröße beziehen. Warum das funktioniert, wird im Folgenden gezeigt.</p>
-<p>Der Ansatz für die Unsicherheitsfortpflanzung mit partiellen Ableitungen, die auf die Ergebnisgröße <span class="math notranslate nohighlight">\(y = y({\ a}_{1}(\mathbf{x}),\ a_{2}(\mathbf{x}),a_{3}(\mathbf{x}))\)</span> bezogen werden, wird mit dem Vektor <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> der Eingangsvariablen wie folgt formuliert:</p>
+<p>The ansatz for the uncertainty propagation with partial derivatives
+which refer to the output quantity
+<span class="math notranslate nohighlight">\(y = y(\ a_{1}(\mathbf{x}),\ a_{2}(\mathbf{x}),\ a_{3}(\mathbf{x}))\)</span>,
+is formulated as follows with the vector <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> of input
+quantities:</p>
 <p>Zunächst wird das Quadrat der Summe ausgeführt:</p>
 <div class="math notranslate nohighlight">
 \[u^{2}(y) = \sum_{i = 1}^{ni}{\left( \frac{\partial y}{\partial x_{i}} \right)^{2}u^{2}\left( x_{i} \right)}\]</div>
@@ -147,7 +161,8 @@
     &amp;&amp; 2\left( \frac{\partial y}{\partial a_{1}}\frac{\partial a_{1}}{\partial x_{i}} \right)\left( \frac{\partial y}{\partial a_{2}}\frac{\partial a_{2}}{\partial x_{i}} \right)u^{2}\left( x_{i} \right) + \\
     &amp;&amp; 2\left( \frac{\partial y}{\partial a_{1}}\frac{\partial a_{1}}{\partial x_{i}} \right)\left( \frac{\partial y}{\partial a_{3}}\frac{\partial a_{3}}{\partial x_{i}} \right)u^{2}\left( x_{i} \right) + \\
     &amp;&amp; 2\left( \frac{\partial y}{\partial a_{2}}\frac{\partial a_{2}}{\partial x_{i}} \right)\left( \frac{\partial y}{\partial a_{3}}\frac{\partial a_{3}}{\partial x_{i}} \right)u^{2}\left( x_{i} \right)
-\end{eqnarray}</div><p>Jede einzelne Summe über <span class="math notranslate nohighlight">\(i\)</span> stellt entweder eine Varianz oder eine Kovarianz der drei Ausdrücke <span class="math notranslate nohighlight">\({\ a}_{1},\ a_{2},a_{3}\)</span> dar:</p>
+\end{eqnarray}</div><p>Now, each individual sum over <span class="math notranslate nohighlight">\(i\)</span> is representing a variance or a
+covariance of the expressions <span class="math notranslate nohighlight">\(\ a_{1},\ a_{2},\ a_{3}\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}u^{2}(y) = &amp;\left( \frac{\partial y}{\partial a_{1}} \right)^{2}u^{2}\left( a_{1} \right) +
            \left( \frac{\partial y}{\partial a_{2}} \right)^{2}u^{2}\left( a_{2} \right) +

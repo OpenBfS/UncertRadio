@@ -18,6 +18,9 @@ Brandt, S., 1999: *Datenanalyse. Mit statistischen Methoden und
 Computerprogrammen*; 4. Auflage. Spektrum, Akademischer Verlag,
 Heidelberg-Berlin, 646 S.
 
+Cheung, K. Y., Lee, S. M. S., 2005. *VARIANCE ESTIMATION FOR SAMPLE 
+QUANTILES USING THE m OUT OF n BOOTSTRAP*. Ann. Inst. Statist. Math. Vol. 57, No. 2, 279-290
+
 Cox, M.G., Harris, P.M., 2001: *Measurement Uncertainty and the
 Propagation of distributions*. NPL, UK, Paper presented at the 10th
 International Metrology Congress, Saint-Louis, France, 22-25th October
@@ -59,6 +62,9 @@ NOAA Technical Report NOS 107 C&GS 3; Charting and Geodetic Services;
 Rockville, MD; September 1984
 
 http://www.ngs.noaa.gov/PUBS_LIB/AlgorithmsForConfidenceCirclesAndEllipses_TR_NOS107_CGS3.pdf
+
+Hyndman, R. J., Fan, Y., 1996. *Sample Quantiles in statistical Packages*. 
+The American Statistitian, Vol. 50(4), 361-365
 
 International Organisation for Standardisation, 1993. *Guide to the
 Expression of Uncertainty in Measurement (GUM)*. (Geneva: ISO),
@@ -126,6 +132,25 @@ linear unfolding*. Applied radiation and Isotopes 110, 74-86;
 
 http://dx.doi.org/10.1016/j.apradiso.2015.12.003
 
+Kanisch, G., Aust, M.-O., Bruchertseifer, F., Dalheimer, A., Heckel, A., 
+Hofmann, S., et al.. *Bestimmung der charakteristischen Grenzen bei der 
+Aktivitätsbestimmung radioaktiver Stoffe* – Teil 1: Grundlagen. 
+Version Mai 2022. CHAGR-ISO-01. 
+In: Bundesministerium für Umwelt, Naturschutz, nukleare Sicherheit und 
+Verbraucherschutz, (Hrsg.): Messanleitungen für die Überwachung radioaktiver 
+Stoffe in der Umwelt und externer StrahIung. ISSN 1865-8725. 
+Verfügbar unter: https://www.bmuv.de/WS1517
+
+Kanisch, G., Aust, M.-O., Bruchertseifer, F., Dalheimer, A., Heckel, A.,
+Hofmann, S., et al.. *Aktivitätsbestimmung von Radionukliden in 
+mehrgliedrigen Zerfallsreihen*. Version Februar 2026. ZERFALL/MEHRGL. In: Bundesministerium für Umwelt, Naturschutz, nukleare Sicherheit und 
+Verbraucherschutz, (Hrsg.): Messanleitungen für die Überwachung radioaktiver 
+Stoffe in der Umwelt und externer StrahIung. ISSN 1865-8725. 
+Verfügbar unter: https://www.bmuv.de/WS1517
+
+Kendall, M., Stuart, A., 1977. *Advanced Theory of Statistics, Vol I*; 
+Charles Griffin & Co Ltd.
+
 Kessel, R., Kacker, R., Berglund, M., 2006. *Coefficient of contribution
 to the combined standard uncertainty*. Metrologia 43, S189-S195.
 
@@ -135,6 +160,9 @@ Wiley, NewYork,1989, pp. 96-99
 Laurence, T. A., Chromy, B., 2009. *Efficient Levenberg-Marquardt
 Minimization of the Maximum Likelihood Estimator for Poisson Deviates*.
 Report LLNL-JRNL-420247, November 13, 2009.
+
+Levy, E., 2019. *Decay chain differential equations: Solutions through matrix 
+analysis*. Computer Physics Communications, Vol. 234, S. 188-194
 
 Marsaglia, G., Tsang, W.W., 2000. *A Simple Method for Generating Gamma
 Variables*. ACM Transactions on Mathematical Software, Vol. 26, No. 3,

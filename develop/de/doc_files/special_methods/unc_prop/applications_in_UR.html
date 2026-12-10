@@ -142,20 +142,34 @@
 \[\mathbf{U}_{\mathbf{y}}\mathbf{=}\left( \mathbf{A}^{\mathbf{T}}\mathbf{U}_{\mathbf{x}}^{\mathbf{- 1}}\left( \mathbf{x} \right)\mathbf{\ A} \right)^{- 1}\]</div>
 <p>Im nächsten Schritt wird davon ausgegangen, dass die Elemente der Matrix <strong>A</strong>, bei der Analyse von Abklingkurven z.B. zusammengesetzte Abklingfaktoren, nun weitere Parameter (als Vektor <strong>p</strong> mit Kovarianzmatrix <span class="math notranslate nohighlight">\(\mathbf{U}_{\mathbf{p}}\)</span> bezeichnet) enthalten können, die auch mit Unsicherheiten behaftet sind. Dann kann mit einer Transformationsmatrix <strong>Q</strong> der numerisch berechneten partiellen Ableitungen <span class="math notranslate nohighlight">\(Q_{i,k} = \partial Y_{i}/\partial p_{k}\)</span> die erweiterte Kovarianzmatrix <span class="math notranslate nohighlight">\(\mathbf{U}_{\mathbf{y}}\)</span> berechnet werden (der Vektor <strong>y</strong> erfährt dabei keine Modifikation)<strong>:</strong></p>
 <div class="math notranslate nohighlight">
-\[\mathbf{U}_{\mathbf{y}}\mathbf{=}\left( \mathbf{A}^{\mathbf{T}}\mathbf{U}_{\mathbf{x}}^{\mathbf{- 1}}\left( \mathbf{x} \right)\mathbf{\ A} \right)^{- 1}\mathbf{+}\mathbf{Q\ }\mathbf{U}_{\mathbf{p}}\mathbf{\ }\mathbf{Q}^{\mathbf{T}}\]</div>
-<p>Für jede einzelne Kombination <span class="math notranslate nohighlight">\(y_{i}\left( p_{k} \pm \mathrm{\Delta}p_{k} \right)\)</span> (mit <span class="math notranslate nohighlight">\(\mathrm{\Delta}p_{k} = 1 \bullet \ 10^{- 6}p_{k}\)</span>) in der numerischen Approximation für die partielle Ableitung</p>
+\[\mathbf{U}_{\mathbf{y}}\mathbf{=}\left( \mathbf{A}^{\mathbf{T}}\mathbf{U}_{\mathbf{x}}^{\mathbf{- 1}}\left( \mathbf{x} \right)\mathbf{\ A} \right)^{- 1}\mathbf{+\ }\mathbf{Q\ }\mathbf{U}_{\mathbf{p}}\mathbf{\ }\mathbf{Q}^{\mathbf{T}}\]</div>
+<p>For every combination
+<span class="math notranslate nohighlight">\(y_{i}\left( p_{k} \pm \mathrm{\Delta}p_{k} \right)\)</span> (with
+<span class="math notranslate nohighlight">\(\mathrm{\Delta}p_{k} = 1 ·\ 10^{- 6}p_{k}\)</span>) of numerical
+approximations of the partial derivatives</p>
 <div class="math notranslate nohighlight">
 \[Q_{ik} = \frac{\partial y_{i}}{\partial p_{k}} \approx \frac{y_{i}\left( p_{k} + \mathrm{\Delta}p_{k} \right) - y_{i}\left( p_{k} \right)}{\mathrm{\Delta}p_{k}}\]</div>
 <p>müssen dazu die Matrix <strong>A</strong>, der Ergebnisvektor <strong>y</strong> und seine Kovarianzmatrix <span class="math notranslate nohighlight">\(\mathbf{U}_{\mathbf{p}}\)</span> neu berechnet werden.</p>
 <p>Alternativ kann man den zweiten Term in Gl. (11) durch Anwendung der Kettenregel für Ableitungen wie folgt ersetzen:</p>
 <div class="math notranslate nohighlight">
 \[\mathbf{C}_{\mathbf{P}}\mathbf{\ }\mathbf{U}_{\mathbf{p}}\mathbf{\ }\mathbf{C}_{\mathbf{p}}^{\mathbf{T}}\mathbf{=}\left( \mathbf{C}_{\mathbf{A}}\mathbf{D}_{\mathbf{P}} \right)\mathbf{U}_{\mathbf{p}}\left( \mathbf{C}_{\mathbf{A}}\mathbf{D}_{\mathbf{P}} \right)^{\mathbf{T}}\mathbf{\  =}\mathbf{C}_{\mathbf{A}}\left( \mathbf{D}_{\mathbf{P}}\mathbf{\ }\mathbf{U}_{\mathbf{p}}\mathbf{\ }\mathbf{D}_{\mathbf{p}}^{\mathbf{T}} \right)\mathbf{\ }\mathbf{C}_{\mathbf{A}}^{\mathbf{T}}\mathbf{=}\mathbf{C}_{\mathbf{A}}\mathbf{\ }\mathbf{U}_{\mathbf{A}}\mathbf{\ }\mathbf{C}_{\mathbf{A}}^{\mathbf{T}}\]</div>
-<p>Hierin sind: <span class="math notranslate nohighlight">\(\mathbf{C}_{\mathbf{A}}\)</span> Matrix der partiellen Ableitungen von <em>y</em><sub>i</sub> nach den Elementen der Matrix <strong>A</strong>, <strong>Dp</strong> Matrix der partiellen Ableitungen der Elemente von <strong>A</strong> nach den Parametern <strong>p</strong>; <strong>UA</strong> Kovarianzmatrix der Elemente von <strong>A</strong>, die Funktionen von <strong>p</strong> sind. Die Kettenregel partieller Ableitungen hat die Form <strong>Cp</strong>= <strong>CA·Dp</strong>, mit der Eigenschaft</p>
+<p>Herein are: <span class="math notranslate nohighlight">\(\mathbf{C}_{\mathbf{A}}\)</span> : matrix of partial
+derivatives of <em>y</em><sub>i</sub> with respect to the elements of the matrix
+<strong>A</strong>, <span class="math notranslate nohighlight">\(\mathbf{D}_{\mathbf{p}}\)</span> : matrix of partial derivatives of the elements of <strong>A</strong>
+with respect to parameters <strong>p</strong>; <span class="math notranslate nohighlight">\(\mathbf{U}_{\mathbf{A}}\)</span> : covariance matrix of the
+elements of <strong>A</strong>, which are functions of <strong>p</strong>. The chain rule for
+partial derivatives takes the form <span class="math notranslate nohighlight">\(\mathbf{C}_{\mathbf{p}} = \mathbf{C}_{\mathbf{A}} \ · \mathbf{D}_{\mathbf{p}}\)</span>, with the
+property</p>
 <div class="math notranslate nohighlight">
 \[\mathbf{C}_{\mathbf{p}}^{\mathbf{T}}\mathbf{=}{\mathbf{D}_{\mathbf{p}}^{\mathbf{T}}\mathbf{C}}_{\mathbf{A}}^{\mathbf{T}}\]</div>
-<p>Speziell der Ausdruck <span class="math notranslate nohighlight">\(\mathbf{C}_{\mathbf{A}}\mathbf{\ }\mathbf{U}_{\mathbf{A}}\mathbf{\ }\mathbf{C}_{\mathbf{A}}^{\mathbf{T}}\)</span> wird im WTLS-Fitverfahren benötigt; er wird in einer Subroutine berechnet, die von den Fitverfahren WLS und WTLS gemeinsam genutzt werden kann. Die Matrix <strong>U~A~</strong> wird programmintern so berechnet wie im vorangehenden Unterkapitel beschrieben.</p>
+<p>Especially the expression
+<span class="math notranslate nohighlight">\(\mathbf{C}_{\mathbf{A}}\mathbf{\ }\mathbf{U}_{\mathbf{A}}\mathbf{\ }\mathbf{C}_{\mathbf{A}}^{\mathbf{T}}\)</span>
+is required within the WTLS fitting procedure; it is derived in a
+subroutine which is used by both fitting methods, WLS and WTLS,
+respectively. The matrix <span class="math notranslate nohighlight">\(\mathbf{U}_{\mathbf{A}}\)</span> is calculated as indicated in the
+preceding sub-chapter.</p>
 <blockquote>
-<div><p><strong>Note on the covariance matrix UA:</strong></p>
+<div><p><strong>Note on the covariance matrix</strong> <span class="math notranslate nohighlight">\(\mathbf{U}_{\mathbf{A}}\)</span>:</p>
 <p>Für die lineare Entfaltung mit dem WTLS-Verfahren war in der vorherigen Version ein Test implementiert, der mit der Cholesky-Zerlegung prüft, ob die Eingangs-Kovarianzmatrix positiv definit ist. Dies wurde verbessert, indem vor der Cholesky-Zerlegung die Cauchy-Schwarz-Ungleichung geprüft wird:</p>
 <p><span class="math notranslate nohighlight">\(cov(i,k)^{2} \leq var(i)var(k)\)</span> .</p>
 <p>Für Paare (i, k), für die Gleichheit gefunden wird, wird das zugehörige cov(i, k) mit dem Faktor (1-δ) multipliziert mit δ=1·10<sup>-09</sup>. Sollte die Kovarianzmatrix nach diesen Tests erneut nicht positiv definit sein (sie kann nicht invertiert werden), werden alle Nicht-Diagonalelemente mit diesem Faktor multipliziert. Sollte auch dies nicht helfen, wird die Programmauswertung mit einem Hinweis auf dieses Problem unterbrochen.</p>

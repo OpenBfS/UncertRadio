@@ -449,7 +449,7 @@ which yields a modified covariance matrix
 new values are attributed to the **gross counting rates** of the decay
 curve:
 
-:math:`R_{b,i}^{'} = \left( R_{0,i} + R_{bl} \right) + y_{1}^{'} \bullet X_{1}\left( t_{i} \right) + y_{2} \bullet X_{2}\left( t_{i} \right) + y_{3} \bullet X_{3}\left( t_{i} \right)`
+:math:`R_{b,i}^{'} = \left( R_{0,i} + R_{bl} \right) + y_{1}^{'} \cdot X_{1}\left( t_{i} \right) + y_{2} \cdot X_{2}\left( t_{i} \right) + y_{3} \cdot X_{3}\left( t_{i} \right)`
 
 From this the **Uncertainty function (standard uncertainty) of the gross
 counting rate** results:

@@ -13,13 +13,13 @@ HPGe detector:
    Individual peak data:
          (pgamm*fcoin is a measure for the importance of the line!)
 
-   i E       PNRate    epsPeak pgamm   fatt   fcoin  (pgamm*fcoin)
-     keV     cps          %
+   i E        PNRate   epsPeak   pgamm   fatt   fcoin  (pgamm*fcoin)
+     keV      cps          
    ----------------------------------------------------------------------------------
-   1 1173.20 5.699E-03 0.7790  0.99850 1.0000 1.0615 1.0599  values
-              2.71     1.6789  0.03000 1.0000 1.3810         u_rels in %
-   2 1332.50 5.360E-03 0.7030  0.99986 1.0000 1.0641 1.0640  values
-              2.76     1.6245  0.00060 1.0000 1.3890         u_rels in %
+   1 1173.20 5.699E-03 0.007790  0.99850 1.0000 1.0615 1.0599  values
+              2.71     1.678870  0.03000 1.0000 1.3810         u_rels in %
+   2 1332.50 5.360E-03 0.007030  0.99986 1.0000 1.0641 1.0640  values
+              2.76     1.624500  0.00060 1.0000 1.3890         u_rels in %
 
    Results from individual peak activities:
 
@@ -36,7 +36,7 @@ HPGe detector:
    ext. std. dev. of the mean    = 1.85227E-02 ( 2.33 %) (not Bayes compliant)
    Chi-square = test value T     = 0.68763
    reduced Chi-square            = 0.68763
-   significance (Chi-square > T) = 4.06973 %
+   significance (Chi-square > T) = 0.40697 %
 
    Note: only the internal standard deviation will be used hereafter!
    ----------------------------------------------------------------------
@@ -68,3 +68,6 @@ weighted mean = 0.79358
 std. dev. of the mean = 2.23360E-02 ( 2.81 %)
 
 reduced Chi-square = 0.86694
+
+**Note:** The table shown above is written by UncertRadio to a file named 
+*linfout.txt* in the output folder *Results*.

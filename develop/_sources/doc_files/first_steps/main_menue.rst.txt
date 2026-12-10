@@ -245,7 +245,7 @@ a block of rows may also be selected for this purpose:
    choosing fontname and fontsize;
 
 -  the "\ **mean-handling icon**\ " |format-justify-fill| allows
-   ruleinput of values of a variable and the selection of such
+   input of values of a variable and the selection of such
    variable and of the type of mean.
 
 -  The icon |Distrib_24| invokes a dialog showing the actual **parameters

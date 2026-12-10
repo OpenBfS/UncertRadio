@@ -128,14 +128,14 @@
 <h1><span class="section-number">1.2.5. </span>Preventing “hidden” covariances<a class="headerlink" href="#preventing-hidden-covariances" title="Link to this heading">¶</a></h1>
 <p>For the following, it is assumed now that the arithmetic expression for
 the output quantity <span class="math notranslate nohighlight">\(y\)</span> containing several expressions, e.g.,
-<span class="math notranslate nohighlight">\({\ a}_{1},\ a_{2},a_{3}\)</span>, each of which being functions of input
+<span class="math notranslate nohighlight">\(\ a_{1},\ a_{2},\ a_{3}\)</span>, each of which being functions of input
 quantities <span class="math notranslate nohighlight">\(x_{i}\)</span>. Often, the uncertainties
-<span class="math notranslate nohighlight">\({u(a}_{1}),\ \ u(a_{2}),{\ u(a}_{3})\)</span> are calculated first from
-which then <span class="math notranslate nohighlight">\(u(y\left( {\ a}_{1},\ a_{2},a_{3} \right))\)</span> is
+<span class="math notranslate nohighlight">\(u(a_{1}),\ u(a_{2}),\ u(a_{3})\)</span> are calculated first from
+which then <span class="math notranslate nohighlight">\(u(y\left( \ a_{1},\ a_{2},\ a_{3} \right))\)</span> is
 derived. If, however, there are some of the input quantities
 <span class="math notranslate nohighlight">\(x_{i}\)</span>, contained in more than one of the expressions
-<span class="math notranslate nohighlight">\({\ a}_{1},\ a_{2},a_{3}\)</span>, then “hidden” or “overlooked”
-covariances exist between some of the <span class="math notranslate nohighlight">\({\ a}_{1},\ a_{2},a_{3}\)</span>,
+<span class="math notranslate nohighlight">\(\ a_{1},\ a_{2},\ a_{3}\)</span>, then “hidden” or “overlooked”
+covariances exist between some of the <span class="math notranslate nohighlight">\(\ a_{1},\ a_{2},\ a_{3}\)</span>,
 which would have to be considered afterwards.</p>
 <p>This problem does not occur during the uncertainty calculations within
 UncertRadio, because there the partial derivatives in its uncertainty
@@ -143,7 +143,7 @@ propagation are always build from the equation of the output quantity.
 It is shown below, why this avoids the above problem.</p>
 <p>The ansatz for the uncertainty propagation with partial derivatives
 which refer to the output quantity
-<span class="math notranslate nohighlight">\(y = y({\ a}_{1}(\mathbf{x}),\ a_{2}(\mathbf{x}),a_{3}(\mathbf{x}))\)</span>,
+<span class="math notranslate nohighlight">\(y = y(\ a_{1}(\mathbf{x}),\ a_{2}(\mathbf{x}),\ a_{3}(\mathbf{x}))\)</span>,
 is formulated as follows with the vector <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> of input
 quantities:</p>
 <p>At first, the square within the sum is evaluated:</p>
@@ -166,7 +166,7 @@ terms, while at the same time the partial derivatives of <span class="math notra
     &amp;&amp; 2\left( \frac{\partial y}{\partial a_{1}}\frac{\partial a_{1}}{\partial x_{i}} \right)\left( \frac{\partial y}{\partial a_{3}}\frac{\partial a_{3}}{\partial x_{i}} \right)u^{2}\left( x_{i} \right) + \\
     &amp;&amp; 2\left( \frac{\partial y}{\partial a_{2}}\frac{\partial a_{2}}{\partial x_{i}} \right)\left( \frac{\partial y}{\partial a_{3}}\frac{\partial a_{3}}{\partial x_{i}} \right)u^{2}\left( x_{i} \right)
 \end{eqnarray}</div><p>Now, each individual sum over <span class="math notranslate nohighlight">\(i\)</span> is representing a variance or a
-covariance of the expressions <span class="math notranslate nohighlight">\({\ a}_{1},\ a_{2},a_{3}\)</span>:</p>
+covariance of the expressions <span class="math notranslate nohighlight">\(\ a_{1},\ a_{2},\ a_{3}\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}u^{2}(y) = &amp;\left( \frac{\partial y}{\partial a_{1}} \right)^{2}u^{2}\left( a_{1} \right) +
            \left( \frac{\partial y}{\partial a_{2}} \right)^{2}u^{2}\left( a_{2} \right) +
