@@ -1281,7 +1281,7 @@ contains
                 if(kkL == 13 .or. kkL == 14) then
                     read(text(i22+10:),*) UnitRadio(1),UnitR_effi_old,UnitRadio(2),UnitR_pgamm_old,UnitRadio(3:5)
                     WRITE(log_str,*) 'Gamspk1-Grid: legacy UnitRadio form, %-flags effi/pgamm_old:', &
-                        UnitR_effi_old, UnitR_pgamm_old, '- value /100 where flag = 1!'
+                        UnitR_effi_old, UnitR_pgamm_old, '- flags NOT applied, values must be absolute!'
                     call logger(55, log_str)
                 else
                     read(text(i22+10:),*) (UnitRadio(i),i=1,5)
@@ -1398,8 +1398,13 @@ contains
                 if(abs(SDfcoinsu(numd) - missingval) < EPS1MIN) SDfcoinsu(numd)= 0.0_rn
                 if(abs(RateBG(numd) - missingval) < EPS1MIN) RateBG(numd)= 0.0_rn
                 if(abs(SDRateBG(numd) - missingval) < EPS1MIN) SDRateBG(numd)= 0.0_rn
-                if(UnitR_effi_old == 1) effi(numd) = effi(numd)/100._rn
-                if(UnitR_pgamm_old == 1) pgamm(numd) = pgamm(numd)/100._rn
+                ! if(UnitR_effi_old == 1) effi(numd) = effi(numd)/100._rn           !  überflüssig geworden
+                ! if(UnitR_pgamm_old == 1) pgamm(numd) = pgamm(numd)/100._rn        !  überflüssig geworden
+
+                if(UnitRadio(2) == 1) SDeffi(numd) = SDeffi(numd)*effi(numd)           ! 7.12.2026 GK
+                if(UnitRadio(3) == 1) SDpgamm(numd) = SDpgamm(numd)*pgamm(numd)        !        
+                if(UnitRadio(4) == 1) SDfatt(numd) = SDfatt(numd)*fatt(numd)           !     
+                if(UnitRadio(5) == 1) SDfcoinsu(numd) = SDfcoinsu(numd)*fcoinsu(numd)  !
 
                 if(.not.batest_user) then
                     WRITE(log_str,*) 'numd=',numd,' ',real(erg(numd),8),' ',real(GNetRate(numd),8),     &
@@ -2035,6 +2040,8 @@ contains
         integer                :: i_l          ! lines(1:i_l) are read, start at 0
         integer                :: i_s, i_find, i_c, iopt
         integer                :: ncell_last, nA, nB, nios      ! 12.2026 right-anchored Kalfit line
+        integer                :: ii6, ii7, kkval, kkN          ! 10.12.2026 GK 7-cell UnitRadio form
+        integer                :: utmp5(5), utmp7(7)            ! legacy single-cell UnitRadio read
         character(:),allocatable :: ctit
         logical                :: cfirst
         logical                :: ugr,cvgr,fit,abgr,gsp1gr,gkalf
@@ -2941,20 +2948,63 @@ contains
                 if(INDEX(ucase(cell(1)%s),'UNITRADIO') > 0) then
                     UnitR_effi_old = 0
                     UnitR_pgamm_old = 0
-                    kkL = len_trim(cell(2)%s)
-                    if(kkL == 13 .or. kkL == 14) then
-                        read(cell(2)%s,*) UnitRadio(1),UnitR_effi_old,UnitRadio(2),UnitR_pgamm_old,UnitRadio(3:5)
-                        WRITE(log_str,*) 'Gamspk1 csv: legacy UnitRadio form, %-flags effi/pgamm_old:', &
-                            UnitR_effi_old, UnitR_pgamm_old, '- value /100 where flag = 1!'
-                        call logger(55, log_str)
-                    elseif(kkL == 9 .or. kkL == 10) then
-                        read(cell(2)%s,*) UnitRadio(1:5)
+                    UnitRadio = 1              ! defaults, keep valid values on unreadable input
+                    ! since 10.12.2026 GK (csv): one value per cell, cell(2..6); very old
+                    ! files give 7 values with obsolete %-flags at positions 3 and 5
+                    ! (10.12.2026 GK). No %-flag semantics anywhere anymore.
+                    kkN = 0
+                    ii6 = 1
+                    ii7 = 1
+                    if(len_trim(cell(3)%s) == 0) then
+                        ! legacy single-cell candidate from the old csv writer,
+                        ! e.g. '1 1 1 1 1' (5 values) or '1 1 1 2 1 1 1' (7 old values)
+                        utmp5 = 1
+                        read(cell(2)%s,*,iostat=ios) utmp5
+                        if(ios < 0) then
+                            UnitRadio = utmp5   ! fewer than 5 items: parsed + defaults
+                        elseif(ios == 0) then
+                            UnitRadio = utmp5   ! exactly 5 values
+                        else
+                            ! more than 5 items: expect the old 7-value form with
+                            ! obsolete %-flags at positions 3 and 5 -> reorder, no % logic
+                            utmp7 = 1
+                            read(cell(2)%s,*,iostat=ios) utmp7
+                            if(ios == 0) then
+                                UnitRadio = [ utmp7(1), utmp7(3), utmp7(5), utmp7(6), utmp7(7) ]
+                                WRITE(log_str,*) 'Gamspk1 csv: legacy single-cell 7-value UnitRadio, %-flags ignored'
+                                call logger(55, log_str)
+                            else
+                                WRITE(log_str,*) 'Gamspk1 csv: unreadable legacy UnitRadio line, defaults 1 used:', &
+                                    TRIM(cell(2)%s)
+                                call logger(55, log_str)
+                                UnitRadio = 1
+                            end if
+                        end if
                     else
-                        ! current csv writer shape: one value per cell, cell(2..6)
-                        do k=1,5
-                            read(cell(1+k)%s,*,iostat=ios) unitRadio(k)
-                            if(ios /= 0) unitRadio(k) = 1
+                        do k=1,7
+                            if(len_trim(cell(1+k)%s) == 0) exit
+                            read(cell(1+k)%s,*,iostat=ios) kkval
+                            if(ios > 0) then
+                                WRITE(log_str,*) 'Gamspk1 csv: unreadable UnitRadio cell', k+1, &
+                                    TRIM(cell(1+k)%s), '- value 1 used, parsing stopped'
+                                call logger(55, log_str)
+                                exit
+                            end if
+                            if(k <= 5) then
+                                unitRadio(k) = kkval
+                            elseif(k == 6) then
+                                ii6 = kkval
+                            else
+                                ii7 = kkval
+                            end if
+                            kkN = kkN + 1
                         end do
+                        if(kkN == 7) then
+                            ! old 7-value form: positions 3 and 5 held the obsolete %-flags
+                            unitRadio(1:5) = [ unitRadio(1), unitRadio(3), unitRadio(5), ii6, ii7 ]
+                            WRITE(log_str,*) 'Gamspk1 csv: legacy 7-cell UnitRadio form, %-flags ignored'
+                            call logger(55, log_str)
+                        end if
                     end if
                 end if
 
@@ -3059,8 +3109,13 @@ contains
                     if(abs(SDfcoinsu(numd) - missingval) < EPS1MIN) SDfcoinsu(numd)= ZERO
                     if(abs(RateBG(numd) - missingval) < EPS1MIN) RateBG(numd)= ZERO
                     if(abs(SDRateBG(numd) - missingval) < EPS1MIN) SDRateBG(numd)= ZERO
-                    if(UnitR_effi_old == 1) effi(numd) = effi(numd)/100._rn
-                    if(UnitR_pgamm_old == 1) pgamm(numd) = pgamm(numd)/100._rn
+                    ! if(UnitR_effi_old == 1) effi(numd) = effi(numd)/100._rn
+                    ! if(UnitR_pgamm_old == 1) pgamm(numd) = pgamm(numd)/100._rn
+                    
+                    if(UnitRadio(2) == 1) SDeffi(numd) = SDeffi(numd)*effi(numd)           ! 7.12.2026 GK
+                    if(UnitRadio(3) == 1) SDpgamm(numd) = SDpgamm(numd)*pgamm(numd)        !        
+                    if(UnitRadio(4) == 1) SDfatt(numd) = SDfatt(numd)*fatt(numd)           !     
+                    if(UnitRadio(5) == 1) SDfcoinsu(numd) = SDfcoinsu(numd)*fcoinsu(numd)  !
                 else
                     exit
                 end if

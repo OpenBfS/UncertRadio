@@ -6909,7 +6909,7 @@ Symbol</property>
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
                         <property name="halign">start</property>
-                        <property name="label" translatable="yes">&lt;b&gt;f TCS:&lt;/b&gt;</property>
+                        <property name="label" translatable="yes">&lt;b&gt;u(f TCS):&lt;/b&gt;</property>
                         <property name="use-markup">True</property>
                       </object>
                     </child>

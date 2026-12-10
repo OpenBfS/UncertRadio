@@ -105,9 +105,8 @@ contains
         real(rn)          :: zfact, cov
         real(rn)          :: phi,urelphi2(numd/5),t2
         real(rn)          :: gwcovy(numd/5,numd/5),gwx(1),gwcx(1,1),gwr,gwa(numd/5,1)
-        real(rn)          :: rho(numd/5,numd/5),gwpa(numd/5),u2max
-        real(rn)          :: covt,psi(numd/5),wmx,uwmx,phix(numd/5)
-        integer           :: gwlist(1),n1,n2,nr,kqt,i_arr(numd/5),nhh_arr(numd/5)
+        real(rn)          :: covt,phix(numd/5)
+        integer           :: n1,n2,nr,kqt,i_arr(numd/5),nhh_arr(numd/5)           ! 9.12.2026  
         character(len=256) :: log_str
         logical           :: prout
         !-----------------------------------------------------------------------
@@ -172,16 +171,17 @@ contains
             t2 = phix(i)**TWO * varadd_Rn(i)
 
             IF(prout) THEN
-
-                write(log_str, '(*(g0))') 'Linfg1: Gnetrate,Effi,pgamm,fatt,fcoinsu:', sngl(GnetRate(i)), &
-                    sngl(effi(i)),sngl(pgamm(i)),sngl(fatt(i)),sngl(fcoinsu(i))
-                call logger(66, log_str)
-                write(log_str, '(*(g0))') 'Linfg1: associated SD''s dazu:',sngl(SDGnetRate(i)),sngl(SDeffi(i)),  &
-                    sngl(SDpgamm(i)),sngl(SDfatt(i)),sngl(SDfcoinsu(i))
-                call logger(66, log_str)
-                write(log_str, '(*(g0))') 't2=',sngl(t2),'   varadd_Rn=',sngl(varadd_Rn(i)),'   phi=',sngl(phi),  &
-                    '  urelphi^2=',sngl(urelphi2)
-                call logger(66, log_str)
+                if(.not.upropa_on .and. .not.iteration_on .AND. .not.MCSim_on) then   ! 3.12.2026 GK
+                    write(log_str, '(*(g0))') 'Linfg1: Gnetrate,Effi,pgamm,fatt,fcoinsu:', sngl(GnetRate(i)), &
+                        sngl(effi(i)),sngl(pgamm(i)),sngl(fatt(i)),sngl(fcoinsu(i))
+                    call logger(66, log_str)
+                    write(log_str, '(*(g0))') 'Linfg1: associated SD''s dazu:',sngl(SDGnetRate(i)),sngl(SDeffi(i)),  &
+                        sngl(SDpgamm(i)),sngl(SDfatt(i)),sngl(SDfcoinsu(i))
+                    call logger(66, log_str)
+                    write(log_str, '(*(g0))') 't2=',sngl(t2),'   varadd_Rn=',sngl(varadd_Rn(i)),'   phi=',sngl(phi),  &
+                        '  urelphi^2=',sngl(urelphi2)
+                    call logger(66, log_str)
+                end if    
             end if
 
 
@@ -206,17 +206,13 @@ contains
 
             gspk_sigint = SQRT(ONE / gspk_sigint)
             gspk_xmit = gspk_xmit * gspk_sigint**TWO
-            wmx = ZERO
-            uwmx = ZERO
-            psi(i_arr) = ONE/SDAktnz(i_arr)**TWO * gspk_sigint**TWO
-            wmx = sum(psi(i_arr)*aktnz(i_arr))
-            uwmx = sum(psi(i_arr)*TWO*SDaktnz(i_arr)**TWO)
-
-            uwmx = SQRT(uwmx)
-
+                           ! 9.12.2026  GK einige Zeilen gelöscht
             cov = ZERO
             nck = 0
             IF(ncov > 0 .and. ecorruse == 1) THEN
+                ! see also:
+                ! G Ratel, C Michotte and François O Bochud, Uncertainty of combined activity estimations.
+                !  Metrologia 52 (2015) S30–S41
                 do k1=1,numd/5-1
                     do k2=k1+1,numd/5
                         nck = nck + 1
@@ -243,12 +239,6 @@ contains
                 chisq = ZERO
                 gspk_sigext = ZERO
                 chisq = sum(real(guse(i_arr),rn)*(aktnz(i_arr)-gspk_xmit)**TWO /SDaktnz(i_arr)**TWO)
-                !do i=1,numd/5
-                !  IF(guse(i) == 1) THEN
-                !    wi = one/SDaktnz(i)**two
-                !    chisq = chisq + (aktnz(i)-gspk_xmit)**two * wi
-                !  END IF
-                !end do
                 gspk_sigext = SQRT(chisq * gspk_sigint**TWO / gspk_free)
                 gspk_chisqr = chisq / gspk_free
                 IF(ISNAN(chisq)) chisq = ZERO
@@ -258,28 +248,15 @@ contains
                 gspk_chisqr = ZERO
                 gspk_sigext = gspk_sigint
             end if
-
             akt = gspk_xmit
             SDakt = gspk_sigint
             IF(WMextSD == 1) SDakt = gspk_sigext
+          
           case ('LSQMean')
             ! calculate now the least-squares mean, according to Cox et al.:
-            u2max = 0._rn
-
-            do k1=1,numd/5
-                IF(guse(k1) == 0) CYCLE
-                IF(SDAktnz(k1)**TWO > u2max) u2max = SDAktnz(k1)**TWO
-            end do
-            gwpa = ONE
-            n1 = 0
-            do k1=1,numd/5
-                IF(guse(k1) == 0) CYCLE
-                n1 = n1 + 1
-                gwpa(n1) = SDAktnz(k1)**TWO / u2max
-            end do
-
+            ! M G Cox, C Eiø, G Mana and F Pennecchi, The generalized weighted mean of
+            !  correlated quantities. Metrologia 43 (2006) S268–S275
             gwcovy = ZERO
-            rho = ZERO
             nck = 0
             n1 = 0
             n2 = 0
@@ -296,17 +273,12 @@ contains
                         IF(guse(k1) == 0 .OR. guse(k2) == 0 .OR. abs(covarval(nck)-missingval) < EPS1MIN ) CYCLE
                         n2 = n2 + 1
                         gwcovy(n1,n2) = aktnz(k1)/Effi(k1) * aktnz(k2)/Effi(k2) * covarval(nck)
-
-                        rho(n1,n2) = gwcovy(n1,n2) / u2max / gwpa(n1) /gwpa(n2)
-                        rho(n2,n1) = rho(n1,n2)
                         gwcovy(n2,n1) = gwcovy(n1,n2)
                     end do
                 end if
             end do
 
             nr = 1
-            gwlist(1) = 1
-
             call LsqCoxGWM(aktnz,gwcovy,numd/5,nr,n1,gwx,gwcx,gwr,gwa,ok)
 
             IF(.not. upropa_on .and. .not.iteration_on .and. .not.MCsim_on) then
@@ -328,14 +300,16 @@ contains
         end select
 
         IF(prout) THEN
-            write(log_str, '(*(g0))') 'Linfg1: akt=',sngl(akt),'  rel.U.% =',sngl(SDakt/akt*100._rn),'  SDakt=',sngl(SDakt)
-            call logger(66, log_str)
-            write(log_str, '(*(g0))') 'aktnz: ',(sngl(aktnz(i)),i=1,npts)
-            call logger(66, log_str)
-            write(log_str, '(*(g0))') 'SDaktnz  : ',(sngl(SDaktnz(i)),i=1,npts)
-            call logger(66, log_str)
-            write(log_str, '(*(g0))') 'SDaktnz% : ',(sngl(SDaktnz(i)/aktnz(i)*100._rn),i=1,npts)
-            call logger(66, log_str)
+            if(.not.upropa_on .and. .not.iteration_on .AND. .not.MCSim_on) then   ! 2.12.2026 GK
+                write(log_str, '(*(g0))') 'Linfg1: akt=',sngl(akt),'  rel.U.% =',sngl(SDakt/akt*100._rn),'  SDakt=',sngl(SDakt)
+                call logger(66, log_str)
+                write(log_str, '(*(g0))') 'aktnz: ',(sngl(aktnz(i)),i=1,npts)
+                call logger(66, log_str)
+                write(log_str, '(*(g0))') 'SDaktnz  : ',(sngl(SDaktnz(i)),i=1,npts)
+                call logger(66, log_str)
+                write(log_str, '(*(g0))') 'SDaktnz% : ',(sngl(SDaktnz(i)/aktnz(i)*100._rn),i=1,npts)
+                call logger(66, log_str)
+            end if     
         end if
 
         do i=1,mag
@@ -411,9 +385,9 @@ contains
 
             cspec = 'u_rels in %'
             write(text,'(11x,2x,f6.2,4x,2x,f9.6,3x,f8.6,2x,f6.4,2x,f8.4,1x,8x,1x,a)') &
-                SDGnetRate(i)*100./GNetRate(i), sdeffi(i)*100./effi(i), &
-                sdpgamm(i)*100./pgamm(i),sdfatt(i)*100./fatt(i), &
-                sdfcoinsu(i)*100./fcoinsu(i),TRIM(cspec)
+                SDGnetRate(i)*100._rn/GNetRate(i), sdeffi(i)*100._rn/effi(i), &
+                sdpgamm(i)*100._rn/pgamm(i),sdfatt(i)*100._rn/fatt(i), &
+                sdfcoinsu(i)*100._rn/fcoinsu(i),TRIM(cspec)
             call logger(22, text)
         end do
         call logger(22, ' ')
@@ -448,12 +422,14 @@ contains
             write(text, '(a,T30," = ",1pg13.5)') T("weighted mean"), gspk_xmit
             call logger(22, text)
 
-            write(text, '(a,T30,a,1pg13.5," (",f6.2," %) ",a)') &
+            ! write(text, '(a,T30,a,1pg13.5," (",f6.2," %) ",a)') &
+            write(text, '(a,T30,a,1pg13.5,0p," (",f6.2," %) ",a)') &        ! 8.12.2026 GK
                         T("int. std. dev. of the mean")," = ", gspk_sigint, (gspk_sigint/gspk_xmit*100.), cc1
             call logger(22, text)
 
             if(gspk_free > 0.) then
-                write(text, '(a,T30," = ",1pg13.5," (",f6.2," %) ",a)') &
+                ! write(text, '(a,T30," = ",1pg13.5," (",f6.2," %) ",a)') &
+                write(text, '(a,T30," = ",1pg13.5,0p," (",f6.2," %) ",a)') &       ! 8.12.2026 GK
                             T("ext. std. dev. of the mean"), gspk_sigext, (gspk_sigext/gspk_xmit*100.), cc2
                 call logger(22, text)
 
@@ -482,7 +458,8 @@ contains
             write(text, '(a,T30," = ",1pg13.5)') T("weighted mean"), gspk_xmit
             call logger(22, text)
 
-            write(text, '(a,T30,a,1pg13.5," (",f6.2," %) ",a)') &
+            ! write(text, '(a,T30,a,1pg13.5," (",f6.2," %) ",a)') &
+            write(text, '(a,T30,a,1pg13.5,0p," (",f6.2," %) ",a)') &        !  8.12.2026 GK
                        T("int. std. dev. of the mean"), " = ",gspk_sigint, (gspk_sigint/gspk_xmit*100.),cc1
             call logger(22, text)
 

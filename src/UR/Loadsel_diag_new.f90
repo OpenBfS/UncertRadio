@@ -3050,15 +3050,16 @@ contains
         ! conversion to absolute SD is multiplication with the value only --
         ! NO division by 100. (With the division, the eps correlations were
         ! nullified and the ecorruse switch ineffective in all examples.)
-        ! UnitRadio(4)/(5) (fatt, fcoinsu) keep the per-cent convention.
+        ! UnitRadio(4)/(5) (fatt, fcoinsu): since 7.12.2026 GK the SD values are
+        ! stored as fractions too, hence multiplication with the value only here.
         IF(UnitRadio(2) == 1) THEN
             SDEffi(i) = SDEffi(i)*Effi(i)
         end if
         IF(UnitRadio(3) == 1) THEN
             SDPgamm(i) = SDPgamm(i)*Pgamm(i)
         end if
-        IF(UnitRadio(4) == 1) SDfatt(i) = SDfatt(i)*fatt(i)/100._rn
-        IF(UnitRadio(5) == 1) SDfcoinsu(i) = SDfcoinsu(i)*fcoinsu(i)/100._rn
+        IF(UnitRadio(4) == 1) SDfatt(i) = SDfatt(i)*fatt(i)           ! 7.12.2026     
+        IF(UnitRadio(5) == 1) SDfcoinsu(i) = SDfcoinsu(i)*fcoinsu(i)  !
 
     end subroutine ConvertGamD
 

@@ -1675,7 +1675,7 @@ contains
         !  OF n BOOTSTRAP. Ann. Inst. Statist. Math. Vol. 57, No. 2, 279-290 (2005)
         !  Their Eq. (1.1)
         !
-        ! see also Kendall & stewart I, eq. 10.29
+        ! see also Kendall & Stewart, Advanced Theory of Statistics, Vol I (1977), eq. 10.29
 
         use Brandt,        only: sqstnr
         use UR_params,     only: ONE, TWO, PI

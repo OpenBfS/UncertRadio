@@ -90,6 +90,7 @@ contains
         real(rn),allocatable   :: rdummy(:)
         character(len=64),allocatable :: SymboleGGG(:), Scopy(:)
         character(len=1024)     :: log_str
+        real(rn),allocatable   :: wu_effi(:), wu_pgamm(:), wu_fatt(:), wu_fcoinsu(:)    ! <-- 3.12.2026 GK 
         !-----------------------------------------------------------------------
         prout = .false.
         ! prout = .true.
@@ -334,7 +335,9 @@ contains
             call WDSetComboboxAct('comboboxGMWtyp', max(1,kmwtyp))
             call WDPutEntryDouble('entry_b2LFactor', FBT,'(f6.3)')
             call WDSetCheckButton('checkbuttonGspk1EffiCov', ecorruse)
-            call WDSetCheckButton('checkbuttonMeanOpt', WMextSD)
+            !! call WDSetCheckButton('checkbuttonMeanOpt', WMextSD)     ! deactivated 8.12.2026
+            call gtk_widget_set_sensitive(idpt('checkbuttonMeanOpt'), 0_c_int)    ! 8.12.2026 GK
+
 
             call WDPutSelRadio('radiobuttonG1', unitRadio(1))
             call WDPutSelRadio('radiobuttonG5', unitRadio(2))
@@ -347,6 +350,19 @@ contains
             call WDListstoreFill_table('liststore_gspk1',6, .false.)
             if(consoleout_gtk) Write(0,*) 'nach WDListstoreFill_table(liststore_gspk1,6, .false.)'
 
+              ! 8.12.2026 GK  
+              allocate(wu_effi(numd/5),wu_pgamm(numd/5),wu_fatt(numd/5),wu_fcoinsu(numd/5) )   ! 3.12.2026 GK        
+              do i=1,numd/5                           ! 3+7.12.2026 GK
+                  wu_effi(i) = SDeffi(i)
+                  if(unitRadio(2) == 1) wu_effi(i) = SDeffi(i)/effi(i)
+                  wu_pgamm(i) = SDpgamm(i)
+                  if(unitRadio(3) == 1) wu_pgamm(i) = SDpgamm(i)/pgamm(i)
+                  wu_fatt(i) = SDfatt(i)
+                  if(unitRadio(4) == 1) wu_fatt(i) = SDfatt(i)/fatt(i)
+                  wu_fcoinsu(i) = SDfcoinsu(i)
+                  if(unitRadio(5) == 1) wu_fcoinsu(i) = SDfcoinsu(i)/fcoinsu(i)
+              end do                 
+
             call WTreeViewPutCheckArray('treeview6', 2, numd/5, guse)
             call WTreeViewPutDoubleArray('treeview6', 3, numd/5, erg)
             call WTreeViewPutDoubleArray('treeview6', 4, numd/5, GnetRate)
@@ -354,13 +370,13 @@ contains
             call WTreeViewPutDoubleArray('treeview6', 6, numd/5, RateBg)
             call WTreeViewPutDoubleArray('treeview6', 7, numd/5, SDRateBg)
             call WTreeViewPutDoubleArray('treeview6', 8, numd/5, effi)
-            call WTreeViewPutDoubleArray('treeview6', 9, numd/5, SDeffi)
+            call WTreeViewPutDoubleArray('treeview6', 9, numd/5, wu_effi)       ! 8.12.2026 GK
             call WTreeViewPutDoubleArray('treeview6', 10, numd/5, pgamm)
-            call WTreeViewPutDoubleArray('treeview6', 11, numd/5, SDpgamm)
+            call WTreeViewPutDoubleArray('treeview6', 11, numd/5, wu_pgamm)     !
             call WTreeViewPutDoubleArray('treeview6', 12, numd/5, fatt)
-            call WTreeViewPutDoubleArray('treeview6', 13, numd/5, SDfatt)
+            call WTreeViewPutDoubleArray('treeview6', 13, numd/5, wu_fatt)      !
             call WTreeViewPutDoubleArray('treeview6', 14, numd/5, fcoinsu)
-            call WTreeViewPutDoubleArray('treeview6', 15, numd/5, SDfcoinsu)
+            call WTreeViewPutDoubleArray('treeview6', 15, numd/5, wu_fcoinsu)   !
 
             do i=1,numd/5
                 call ConvertGamD(i)
