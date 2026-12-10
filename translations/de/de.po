@@ -269,7 +269,7 @@ msgid "Mean: use external SD?"
 msgstr "Mean: externe SD verwenden?"
 
 msgid "count rates:"
-msgstr "Zähraten:"
+msgstr "Zählraten:"
 
 msgid "Title of this calibration curve:"
 msgstr "Titel dieser Kalibrierkurve:"
@@ -1817,7 +1817,7 @@ msgid "In the equation for"
 msgstr "In der Gleichung für"
 
 msgid "is defined further up, in equation"
-msgstr "wird erst weiter oben definiert, in Gleichung"
+msgstr "wird weiter oben definiert, in Gleichung"
 
 msgid "The symbole defined by an equation must not occur in the right-hand side of equations following it!"
 msgstr "Das mit einer Gleichung definierte Symbol darf nicht \n auf der rechten Seite von nachfolgenden Gleichungen auftauchen!"
@@ -1988,13 +1988,13 @@ msgid "best value"
 msgstr "bester Wert"
 
 msgid "Standard deviation of the quantity"
-msgstr "Standardabweichung der der Größe"
+msgstr "Standardabweichung der Größe"
 
 msgid "obtained by"
 msgstr "bestimmt mit"
 
 msgid "File with project file names (txt)"
-msgstr "Variante der Projektdatei mit Werten (txt)"
+msgstr "Datei mit Projektdateinamen (txt)"
 
 msgid "Generate Xi formulas for decay curve fit model"
 msgstr ""
