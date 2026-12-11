@@ -502,8 +502,8 @@ msgstr "Wechseln des Budget-Typs"
 msgid "Table of uncertainty budget:"
 msgstr "Tabelle des Unsicherheiten-Budgets:"
 
-msgid "Coverage factor k:"
-msgstr "Erweiterungsfaktor k:"
+msgid "Coverage factor k"
+msgstr "Erweiterungsfaktor k"
 
 msgid "Value output quantity:"
 msgstr "Wert der Ergebnisgröße:"
@@ -517,14 +517,14 @@ msgstr "relative erw.(Std.-)Unsicherheit:"
 msgid "Best Bayesian Estimates:"
 msgstr "Beste Schätzwerte nach Bayes:"
 
-msgid "lower range limit:"
-msgstr "untere Bereichsgrenze:"
+msgid "lower range limit"
+msgstr "untere Bereichsgrenze"
 
-msgid "upper range limit:"
-msgstr "obere Bereichsgrenze:"
+msgid "upper range limit"
+msgstr "obere Bereichsgrenze"
 
-msgid "Probability (1-gamma):"
-msgstr "Wahrscheinlichkeit (1-gamma):"
+msgid "Probability (1-gamma)"
+msgstr "Wahrscheinlichkeit (1-gamma)"
 
 msgid "Final measurement result:"
 msgstr "Gesamtes Messergebnis:"
@@ -535,8 +535,8 @@ msgstr "primärer Messwert:"
 msgid "uncertainty primary estimate:"
 msgstr "Unsichh. primärer Messwert:"
 
-msgid "extendend uncertainty:"
-msgstr "erweiterte Unsicherheit:"
+msgid "extendend uncertainty"
+msgstr "erweiterte Unsicherheit"
 
 msgid "Decision threshold"
 msgstr "Erkennungsgrenze"
@@ -1817,7 +1817,7 @@ msgid "In the equation for"
 msgstr "In der Gleichung für"
 
 msgid "is defined further up, in equation"
-msgstr "wird weiter oben definiert, in Gleichung"
+msgstr "wird erst weiter oben definiert, in Gleichung"
 
 msgid "The symbole defined by an equation must not occur in the right-hand side of equations following it!"
 msgstr "Das mit einer Gleichung definierte Symbol darf nicht \n auf der rechten Seite von nachfolgenden Gleichungen auftauchen!"
@@ -1954,9 +1954,6 @@ msgstr "Symbole        Typ Einheit             Werte          Standard-     Sens
 msgid "                                                      uncertainty   coefficient     contribution"
 msgstr "                                                      Unsicherht   koeffizient      Beitrag   "
 
-msgid "lower range limit       : "
-msgstr "untere Bereichsgrenze   : "
-
 msgid "(Probabilistically symmetric)"
 msgstr "(Probabilistisch-symmetrisch)"
 
@@ -1994,7 +1991,7 @@ msgid "obtained by"
 msgstr "bestimmt mit"
 
 msgid "File with project file names (txt)"
-msgstr "Datei mit Projektdateinamen (txt)"
+msgstr "Variante der Projektdatei mit Werten (txt)"
 
 msgid "Generate Xi formulas for decay curve fit model"
 msgstr ""
@@ -2007,3 +2004,9 @@ msgstr ""
 
 msgid "Please consider reporting these problems on GitHub:"
 msgstr "Bitte melde die aufgetretenen Probleme auf GitHub:"
+
+msgid "Value"
+msgstr "Wert"
+
+msgid "Monte Carlo Simulation"
+msgstr "Monte Carlo Simulation"

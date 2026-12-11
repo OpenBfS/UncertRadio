@@ -109,11 +109,11 @@ subroutine PrepReport()
         call ProcMenu(ncitem)
     end if
 
-    if(filen > 50) i2= 50
+    if(filen > 50) i2= 80   ! 50                             ! GK
 
 
     write(unit,'(A)') T('Date') // ": " // get_formated_date_time() // &
-                      T('Project') // ": ", trim(fnamek(i1:i2))
+                      "   " // T('Project') // ": ", trim(fnamek(i1:i2))             ! GK
     do while (i2 < filen)
         i1 = i2 + 1
         i2 = i1 + 99
@@ -632,49 +632,50 @@ subroutine PrepReport()
 
     write(unit,'(1x)')
     write(unit,'(1x)')
-    write(unit,'(a,a,a)') T('Final measurement result for') //": ",trim(Symbole(kEGr)%s),':'
+    write(unit,'(a,a,a)') T('Final measurement result for'), trim(Symbole(kEGr)%s),':'
 
     write(unit,'(104a1)') ('-',i=1,104)
     write(unit,'(1x)')
     izeil = izeil + 5
-    write(unit,'(a,f7.4,/     )') T('Coverage factor k:') // " " ,coverf
+    write(unit,'(a,T25,a,f7.4,/     )') T('Coverage factor k') ,": ",coverf
 
-    write(unit,'(a,es16.9,1x,a)') T('Value') //": ", &
+    write(unit,'(a,T25,a,es16.9,1x,a)') T('Value'), ": ", &
                                   Messwert(kEGr), trim(einheit(kEGr)%s)
 
     ! Ucomb already contains the factor coverf:
-    write(unit,'(a,es16.9,1x,a,2x,a,f7.3,a)') T('extendend uncertainty:'), &
+    write(unit,'(a,T25,a,es16.9,1x,a,2x,a,f7.3,a)') T('extendend uncertainty'),": ", &
                                               Ucomb,trim(einheit(kEGr)%s),             &
                                               '(',Ucomb/Messwert(kEGr)*100.,'%)'
 
     write(unit,'(/,a)') T('Best Bayesian estimates') // ":"
 
-    write(unit,'(a,es16.9,1x,a)') T('Value') //": ", &
+    write(unit,'(a,T25,a,es16.9,1x,a)') T('Value'), ": ", &
                                   WertBayes,trim(einheit(kEGr)%s)
 
     ! UcombBayes already contains the factor coverf:
-    write(unit,'(a,es16.9,1x,a,2x,a,f7.3,a)') T('extendend uncertainty:'), &
+    write(unit,'(a,T25,a,es16.9,1x,a,2x,a,f7.3,a)') T('extendend uncertainty'), ": ", &
                                               UcombBayes,trim(einheit(kEGr)%s),           &
                                               '(',UcombBayes/WertBayes*100.,'%)'
 
-    write(unit,'(a,es16.9,1x,a,6x,a)') T('lower range limit       : '), KBgrenzu, &
+    write(unit,'(a,T25,a,es16.9,1x,a,6x,a)') T('lower range limit'),": ", KBgrenzu, &
                                          trim(einheit(kEGr)%s), &
                                          T('(Probabilistically symmetric)')
-    write(unit,'(a,es16.9,1x,a,8x,a,es16.9,a)') T('upper range limit       : '), &
+    write(unit,'(a,T25,a,es16.9,1x,a,8x,a,es16.9,a)') T('upper range limit'), ": ",&
                                                   KBgrenzo, trim(einheit(kEGr)%s), &
                                                   "(" // T('Length') // "= ", KBgrenzo-KBgrenzu, ')'
 
-    write(unit,'(a,es16.9,1x,a,6x,a)') T('lower range limit       : '), &
+    write(unit,'(a,T25,a,es16.9,1x,a,6x,a)') T('lower range limit'), ": ",&
                                        KBgrenzuSH, trim(einheit(kEGr)%s), &
                                        T('(Shortest coverage interval)')
-    write(unit,'(a,es16.9,1x,a,8x,a,es16.9,a)') T('upper range limit       : '), &
+    write(unit,'(a,T25,a,es16.9,1x,a,8x,a,es16.9,a)') T('upper range limit'), ": ", &
                                                 KBgrenzoSH, trim(einheit(kEGr)%s), &
                                                 "(" // T('Length') // "= ", KBgrenzoSH-KBgrenzuSH, ')'
 
     write(unit,'(a,f8.5)') T('Probability (1-gamma):'), W1minusG
 
-    write(unit,'(a,7x,a,es16.9,1x,a,1x,a,1x,i3)') T('Decision threshold'), &
-                                                  " (" // T('DT') // ') : ', &
+    ! write(unit,'(a,4x,a,T25,a,es16.9,1x,a,1x,a,1x,i3)') trim(T('Decision threshold')), &
+    write(unit,'(a,a,T25,a,es16.9,1x,a,1x,a,1x,i3)') T('Decision threshold'), &
+                                                  " (" // trim(T('DT')) // ')', ": ",&
                                                   decthresh, trim(einheit(kEGr)%s), &
                                                   "; " // T('Iterations') //" :", nit_decl
 
@@ -684,8 +685,8 @@ subroutine PrepReport()
     end if
 
 
-    write(unit,'(a,8x,a,es16.9,1x,a,1x,a,1x,i3,2x,a)') T('Detection limit'), &
-                                                       " (" // T('DL') // '): ',   &
+    write(unit,'(a,a,T25,a,es16.9,1x,a,1x,a,1x,i3,2x,a)') T('Detection limit'), &
+                                                       " (" // trim(T('DL')) // ')',": ",   &
                                                        detlim,trim(einheit(kEGr)%s), &
                                                        "; " // T('Iterations') //" :", nit_detl,trim(nonconv)
 
@@ -713,54 +714,54 @@ subroutine PrepReport()
         end if
 
         write(unit,'(1x)')
-        write(unit,'(a)') T('Monte Carlo Simulation:')
+        write(unit,'(a,a)') T('Monte Carlo Simulation'),":"
 
         write(unit,'(a,i8,a,i2,a,a,a)') 'Number measurem. per run' // ": ", kcmx,';  ', &
-                                        kcrun,' Runs;','  ',trim(cnegativ)
+                                        kcrun,' Runs;','  '       !   ,trim(cnegativ)
 
-        write(unit,'(a,es16.9,1x,a,2x,a,f8.5)') T('primary value') // "         : ", &
+        write(unit,'(a,T25,a,es16.9,1x,a,2x,a,f8.5)') T('primary value'), " : ", &
             xxmit1PE,trim(einheit(kEGr)%s),'rel.SD%: ',rxmit1PE
 
-        write(unit,'(a,es16.9,1x,a,2x,a,f8.5)') T('extendend uncertainty:', .true.), &
+        write(unit,'(a,T25,a,es16.9,1x,a,2x,a,f8.5)') T('extendend uncertainty', .true.),": ", &
                                                 xxsdvPE, trim(einheit(kEGr)%s), &
                                                 'rel.SD%: ', rxsdvPE
 
-        write(unit,'(a,es16.9,1x,a,2x,a,f8.5)') T('best value') // "              : ", &
+        write(unit,'(a,T25,a,es16.9,1x,a,2x,a,f8.5)') T('best value'), ": ", &
                                                 xxmit1, trim(einheit(kEGr)%s), &
                                                 'rel.SD%: ',rxmit1
 
-        write(unit,'(a,es16.9,1x,a,2x,a,f8.5)') T('extendend uncertainty:', .true.), &
+        write(unit,'(a,T25,a,es16.9,1x,a,2x,a,f8.5)') T('extendend uncertainty', .true.), ": ", &
                                                 xxsdv, trim(einheit(kEGr)%s), &
                                                 'rel.SD%: ',rxsdv
 
-        write(unit,'(a,es16.9,1x,a,2x,a,f8.5,2x,a,4x,a)') T('lower range limit       : '), &
+        write(unit,'(a,T25,a,es16.9,1x,a,2x,a,f8.5,2x,a,4x,a)') T('lower range limit'), ": ", &
                                                           xLQ,trim(einheit(kEGr)%s), &
                                                           'rel.SD%: ', &
                                                           rxLQ,trim(cbci), &
                                                           T('(Probabilistically symmetric)')
 
-        write(unit,'(a,es16.9,1x,a,2x,a,f8.5,2x,a,8x,a,es16.9,a)') T('upper range limit       : ', .true.), &
+        write(unit,'(a,T25,a,es16.9,1x,a,2x,a,f8.5,2x,a,8x,a,es16.9,a)') T('upper range limit', .true.), ": ", &
                                                                    xUQ,trim(einheit(kEGr)%s),'rel.SD%: ',rxUQ,trim(cbci), &
                                                                    "(" // T('Length') // "= ",xUQ - xLQ, ")"
 
-        write(unit,'(a,es16.9,1x,a,2x,a,f8.5,2x,a,4x,a)') T('lower range limit       : '), &
+        write(unit,'(a,T25,a,es16.9,1x,a,2x,a,f8.5,2x,a,4x,a)') T('lower range limit'), ": ", &
                                                           est1LQ_BCI,trim(einheit(kEGr)%s), &
                                                           'rel.SD%: ',rx1LQbci,trim(cbci), &
                                                           T('(Shortest coverage interval)')
 
 
-        write(unit,'(a,es16.9,1x,a,2x,a,f8.5,2x,a,8x,a,es16.9,a)') T('upper range limit       : ', .true.), &
+        write(unit,'(a,T25,a,es16.9,1x,a,2x,a,f8.5,2x,a,8x,a,es16.9,a)') T('upper range limit', .true.), ": ", &
                                                                    est1UQ_BCI,trim(einheit(kEGr)%s), &
                                                                    'rel.SD%: ',rx1UQbci,trim(cbci), &
                                                                    "(" // T('Length') // "= ", &
                                                                    est1UQ_BCI-est1LQ_BCI, ")"
 
-        write(unit,'(a,es16.9,1x,a,2x,a,f8.5)') T('Decision threshold') // &
-                                                " (" // T('DT') // "): ", &
+        write(unit,'(a,T25,a,es16.9,1x,a,2x,a,f8.5)') T('Decision threshold') // &
+                                                " (" // T('DT') // ")", ": ", &
                                                 xDT, trim(einheit(kEGr)%s), &
                                                 'rel.SD%: ', rxDT
-        write(unit,'(a,es16.9,1x,a,2x,a,f8.5)') T('Detection limit') // &
-                                                " (" // T('DL') // "): ", &
+        write(unit,'(a,T25,a,es16.9,1x,a,2x,a,f8.5)') T('Detection limit') // &
+                                                " (" // T('DL') // ")", ": ", &
                                                 xDL, trim(einheit(kEGr)%s), &
                                                 'rel.SD%: ', rxDL
     end if
