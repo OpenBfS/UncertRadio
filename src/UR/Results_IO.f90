@@ -187,7 +187,7 @@ contains
             fncsv = results_path // 'AutoReport-Result.csv'
         else
             fname = fname_getarg
-            i1 = index(ucase(fname),'.csv')
+            i1 = index(ucase(fname),'.CSV')
             if (i1 > 0) then
                 ! a bare file name (no path separators) is placed in the
                 ! results path; a name given with a path is used as it is
