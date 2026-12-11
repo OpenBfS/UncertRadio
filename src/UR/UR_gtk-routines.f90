@@ -1712,21 +1712,25 @@ contains
 
         use gtk_hl,                   only: hl_gtk_listn_get_cell
         use UR_gtk_globals,         only: toggleTypeGTK
+        use top,                    only: IntModA1
 
         implicit none
 
         character(len=*),intent(in)   :: treename              ! name of GTK-TreeView name as string
         integer   ,intent(in)         :: ncol                  ! number of the column from which the array is to be loaded
         integer   ,intent(in)         :: nvals                 ! number of values to be loaded
-        integer   ,intent(out)        :: intarr(nvals)         ! array of integers to be stored
+        integer   ,allocatable,intent(inout) :: intarr(:)      ! array of integers to be stored
 
         type(c_ptr)           :: tree
         integer(c_int)        :: irow1,icol1
-        integer               :: i
+        integer               :: i,is
         logical               :: bcheck
         character(len=1)      :: str
 
 !---------------------------------------------------
+        is = ubound(intarr,dim=1)
+        if(nvals > is .or. abs(is) > 1E+7) call IntModA1(intarr,nvals)
+
 ! get c_ptr tree from treename:
         tree = idpt(trim(treename))
 
